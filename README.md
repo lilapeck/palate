@@ -23,7 +23,7 @@ A **web app** that anyone with the link can use, built with Claude's help:
 3. **Get recommendations.** Pick a category and a spot on the familiar ↔ unexpected slider, and get a few recommendations, each with a "why this fits you."
 4. **Memory.** Palate remembers your tastes and your 👍/👎 on recommendations, so the profile improves over time.
 
-Later, if there's time: a visual map of your tastes with lines showing the connections, and a "blend" mode that finds something two friends would both like.
+Later, if there's time: a visual map of your tastes with lines showing the connections, a "blend" mode that finds something two friends would both like, and optional imports, such as connecting Spotify or uploading a Letterboxd, Goodreads, or Netflix history export, so you don't have to type everything in.
 
 **Early test:** before building most of the interface, run my own list through the profile + recommendation step and see whether the "unexpected" picks are actually interesting and the explanations hold up.
 
