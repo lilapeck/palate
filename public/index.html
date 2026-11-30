@@ -13,6 +13,11 @@
     input { flex: 1 1 200px; }
     #message { color: #b00020; min-height: 1.5rem; }
     ul { list-style: none; padding: 0; }
+    .detail { font-size: .85rem; color: #666; }
+    .choice { display: block; width: 100%; text-align: left; margin: .3rem 0; }
+    .row { display: flex; gap: .5rem; margin-top: .4rem; }
+    textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .4rem .6rem; }
+    footer { margin-top: 3rem; font-size: .8rem; color: #666; }
     li { display: flex; justify-content: space-between; align-items: center; padding: .4rem 0; border-bottom: 1px solid #eee; }
   </style>
 </head>
@@ -25,8 +30,10 @@
     <button type="submit">Add</button>
   </form>
   <div id="message" role="alert"></div>
+  <div id="step"></div>
   <h2>Your tastes (<span id="count">0</span>)</h2>
   <ul id="list"></ul>
+  <footer>Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Music data from the iTunes Search API; book data from Open Library.</footer>
   <script src="app.js"></script>
 </body>
 </html>

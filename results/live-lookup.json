@@ -1,0 +1,257 @@
+{
+  "ranAt": "2026-11-30T16:12:54.871Z",
+  "out": [
+    {
+      "label": "T3 book",
+      "item": {
+        "name": "Normal People",
+        "category": "book"
+      },
+      "status": "found",
+      "candidates": [
+        {
+          "title": "Normal People",
+          "creator": "Sally Rooney",
+          "year": 2018,
+          "source": "Open Library",
+          "sourceId": "/works/OL20150260W",
+          "summary": ""
+        },
+        {
+          "title": "Practical mysticism",
+          "creator": "Evelyn Underhill",
+          "year": 1914,
+          "source": "Open Library",
+          "sourceId": "/works/OL1101636W",
+          "summary": ""
+        },
+        {
+          "title": "Emotions of normal people",
+          "creator": "William Moulton Marston",
+          "year": 1928,
+          "source": "Open Library",
+          "sourceId": "/works/OL2286509W",
+          "summary": ""
+        },
+        {
+          "title": "Survival Prepping for Normal People",
+          "creator": "Rick Henderson",
+          "year": 2020,
+          "source": "Open Library",
+          "sourceId": "/works/OL30439892W",
+          "summary": ""
+        },
+        {
+          "title": "The war on normal people",
+          "creator": "Andrew Yang",
+          "year": 2018,
+          "source": "Open Library",
+          "sourceId": "/works/OL19747355W",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "label": "T4 artist",
+      "item": {
+        "name": "Clairo",
+        "category": "artist"
+      },
+      "status": "found",
+      "candidates": [
+        {
+          "title": "Clairo",
+          "creator": "",
+          "year": null,
+          "source": "iTunes",
+          "sourceId": "1187613837",
+          "summary": "Alternative"
+        },
+        {
+          "title": "Claire Cottrill",
+          "creator": "",
+          "year": null,
+          "source": "iTunes",
+          "sourceId": "1239374918",
+          "summary": "R&B/Soul"
+        },
+        {
+          "title": "the clairo house",
+          "creator": "",
+          "year": null,
+          "source": "iTunes",
+          "sourceId": "1511698767",
+          "summary": "Alternative"
+        },
+        {
+          "title": "Shelly",
+          "creator": "",
+          "year": null,
+          "source": "iTunes",
+          "sourceId": "1538205017",
+          "summary": "Alternative"
+        },
+        {
+          "title": "Clairo",
+          "creator": "",
+          "year": null,
+          "source": "iTunes",
+          "sourceId": "1850413841",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "label": "T4 song",
+      "item": {
+        "name": "Sofia",
+        "category": "song"
+      },
+      "status": "found",
+      "candidates": [
+        {
+          "title": "Sofia",
+          "creator": "Clairo",
+          "year": 2019,
+          "source": "iTunes",
+          "sourceId": "1893175139",
+          "summary": "Immunity"
+        },
+        {
+          "title": "Sofia",
+          "creator": "Alvaro Soler",
+          "year": 2016,
+          "source": "iTunes",
+          "sourceId": "1534111691",
+          "summary": "Eterno Agosto"
+        },
+        {
+          "title": "Sofia",
+          "creator": "vonce",
+          "year": 2025,
+          "source": "iTunes",
+          "sourceId": "1831795264",
+          "summary": "Sofia - Single"
+        },
+        {
+          "title": "Sofia...",
+          "creator": "Leland Blue",
+          "year": 2017,
+          "source": "iTunes",
+          "sourceId": "1616912767",
+          "summary": "Sofia... - Single"
+        },
+        {
+          "title": "Sofia",
+          "creator": "Quarters",
+          "year": 2020,
+          "source": "iTunes",
+          "sourceId": "1608374685",
+          "summary": "Sofia - Single"
+        }
+      ]
+    },
+    {
+      "label": "T5 ambiguous movie",
+      "item": {
+        "name": "Heat",
+        "category": "movie"
+      },
+      "status": "found",
+      "candidates": [
+        {
+          "title": "Heat",
+          "creator": "",
+          "year": 1995,
+          "source": "TMDB",
+          "sourceId": "949",
+          "summary": "Obsessive master thief Neil McCauley leads a top-notch crew on various daring heists throughout Los Angeles while determined detective Vincent Hanna pursues him without rest. Each man recognizes and …"
+        },
+        {
+          "title": "The Heat",
+          "creator": "",
+          "year": 2013,
+          "source": "TMDB",
+          "sourceId": "136795",
+          "summary": "Uptight and straight-laced, FBI Special Agent Sarah Ashburn is a methodical investigator with a reputation for excellence--and hyper-arrogance. Shannon Mullins, one of Boston P.D.'s \"finest,\" is foul…"
+        },
+        {
+          "title": "Body Heat",
+          "creator": "",
+          "year": 1981,
+          "source": "TMDB",
+          "sourceId": "14412",
+          "summary": "During an extreme heatwave, a beautiful Florida woman and a seedy lawyer engage in an affair while plotting the murder of her rich husband."
+        },
+        {
+          "title": "Red Heat",
+          "creator": "",
+          "year": 1988,
+          "source": "TMDB",
+          "sourceId": "9604",
+          "summary": "A tough Russian policeman is forced to partner up with a cocky Chicago police detective when he is sent to Chicago to apprehend a Georgian drug lord who killed his partner and fled the country."
+        },
+        {
+          "title": "Killer Heat",
+          "creator": "",
+          "year": 2024,
+          "source": "TMDB",
+          "sourceId": "1108566",
+          "summary": "An expat PI is hired to investigate a suspicious death in Crete, Greece, where jealousies run deep amongst the victim's powerful family."
+        }
+      ]
+    },
+    {
+      "label": "TV show",
+      "item": {
+        "name": "Normal People",
+        "category": "tv show"
+      },
+      "status": "found",
+      "candidates": [
+        {
+          "title": "Normal People",
+          "creator": "",
+          "year": 2020,
+          "source": "TMDB",
+          "sourceId": "89905",
+          "summary": "Marianne and Connell weave in and out of each other's lives in this exploration of sex, power and the desire to love and be loved."
+        },
+        {
+          "title": "Normal People",
+          "creator": "",
+          "year": 2021,
+          "source": "TMDB",
+          "sourceId": "126553",
+          "summary": "It tells the story of a man named \"Bardia Barazandeh\" who owns a beauty center and is rich and miserly. But soon, with the revelation of the secret of Berdia's wealth, the situation of his family wil…"
+        },
+        {
+          "title": "PANICS",
+          "creator": "",
+          "year": 2005,
+          "source": "TMDB",
+          "sourceId": "43330",
+          "summary": "PANICS or P.A.N.I.C.S., an acronym for People Acting Normal In Crazy-Ass Situations, is a comic science fiction series created by Rooster Teeth Productions and released in 2005. The series was produc…"
+        }
+      ]
+    },
+    {
+      "label": "T6 made-up item",
+      "item": {
+        "name": "qzxv blorptangle yelmoon",
+        "category": "book"
+      },
+      "status": "none",
+      "candidates": []
+    },
+    {
+      "label": "T7 place (no lookup)",
+      "item": {
+        "name": "Copenhagen",
+        "category": "place"
+      },
+      "status": "unsupported",
+      "candidates": []
+    }
+  ]
+}

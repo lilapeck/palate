@@ -1,0 +1,107 @@
+'use strict';
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { createApp } = require('../server');
+const { lookup, LookupError } = require('../lib/lookup');
+const { validateItem } = require('../lib/items');
+
+const json = (body, status = 200) => async () => ({ ok: status < 400, status, json: async () => body });
+const env = { TMDB_API_KEY: 'test-key' };
+
+test('T3: book lookup returns title, author, year', async () => {
+  const fetchImpl = json({ docs: [{ key: '/works/OL1W', title: 'Normal People', author_name: ['Sally Rooney'], first_publish_year: 2018 }] });
+  const r = await lookup({ name: 'Normal People', category: 'book' }, { fetchImpl, env });
+  assert.equal(r.status, 'found');
+  assert.deepEqual(r.candidates[0], { title: 'Normal People', creator: 'Sally Rooney', year: 2018, source: 'Open Library', sourceId: '/works/OL1W', summary: '' });
+});
+
+test('T4: artist and song lookups go to iTunes', async () => {
+  let seen;
+  const fetchImpl = async (url) => { seen = url; return { ok: true, status: 200, json: async () => ({ results: [{ artistName: 'Clairo', artistId: 7, primaryGenreName: 'Alternative' }] }) }; };
+  const r = await lookup({ name: 'Clairo', category: 'artist' }, { fetchImpl, env });
+  assert.match(seen, /itunes\.apple\.com.*entity=musicArtist/);
+  assert.equal(r.candidates[0].title, 'Clairo');
+  const s = await lookup({ name: 'Sofia', category: 'song' }, { fetchImpl: json({ results: [{ trackName: 'Sofia', artistName: 'Clairo', trackId: 9, releaseDate: '2019-05-01T00:00:00Z' }] }), env });
+  assert.deepEqual([s.candidates[0].creator, s.candidates[0].year], ['Clairo', 2019]);
+});
+
+test('T5: ambiguous movie title returns several candidates, capped at 5', async () => {
+  const results = Array.from({ length: 8 }, (_, i) => ({ id: i, title: 'Heat', release_date: `${1990 + i}-01-01`, overview: 'x' }));
+  const r = await lookup({ name: 'Heat', category: 'movie' }, { fetchImpl: json({ results }), env });
+  assert.equal(r.candidates.length, 5);
+  assert.equal(r.candidates[1].year, 1991);
+});
+
+test('TV shows use TMDB tv search and first_air_date', async () => {
+  let seen;
+  const fetchImpl = async (url) => { seen = url; return { ok: true, status: 200, json: async () => ({ results: [{ id: 1, name: 'Normal People', first_air_date: '2020-04-26' }] }) }; };
+  const r = await lookup({ name: 'Normal People', category: 'tv show' }, { fetchImpl, env });
+  assert.match(seen, /search\/tv/);
+  assert.equal(r.candidates[0].year, 2020);
+});
+
+test('T6: no results gives status none', async () => {
+  const r = await lookup({ name: 'zzqxv not a real thing', category: 'movie' }, { fetchImpl: json({ results: [] }), env });
+  assert.deepEqual(r, { status: 'none', candidates: [] });
+});
+
+test('T7: place, food and other have no lookup and never call the network', async () => {
+  const fetchImpl = async () => { throw new Error('network should not be called'); };
+  for (const category of ['place', 'food', 'other']) {
+    assert.deepEqual(await lookup({ name: 'Copenhagen', category }, { fetchImpl, env }), { status: 'unsupported', candidates: [] });
+  }
+});
+
+test('T18: 429, timeout, network failure and a missing TMDB key give plain LookupErrors', async () => {
+  await assert.rejects(lookup({ name: 'a', category: 'book' }, { fetchImpl: json({}, 429), env }), (e) => e instanceof LookupError && e.kind === 'rate_limit');
+  const timeout = async () => { const e = new Error('t'); e.name = 'TimeoutError'; throw e; };
+  await assert.rejects(lookup({ name: 'a', category: 'artist' }, { fetchImpl: timeout, env }), (e) => e.kind === 'timeout');
+  const down = async () => { throw new TypeError('fetch failed'); };
+  await assert.rejects(lookup({ name: 'a', category: 'book' }, { fetchImpl: down, env }), (e) => e.kind === 'network');
+  await assert.rejects(lookup({ name: 'a', category: 'movie' }, { fetchImpl: json({}), env: {} }), (e) => e.kind === 'not_configured');
+  await assert.rejects(lookup({ name: 'a', category: 'movie' }, { fetchImpl: json({}), env: { TMDB_API_KEY: 'your-tmdb-key-here' } }), (e) => e.kind === 'not_configured');
+});
+
+test('the TMDB key is never in an error message', async () => {
+  await assert.rejects(lookup({ name: 'a', category: 'movie' }, { fetchImpl: json({}, 500), env: { TMDB_API_KEY: 'SECRETKEY123' } }),
+    (e) => !e.message.includes('SECRETKEY123'));
+});
+
+test('manual items need a description; matched items keep canonical title', () => {
+  assert.equal(validateItem({ name: 'Tiny Zine', category: 'book', manual: true, description: '  ' }).ok, false);
+  assert.equal(validateItem({ name: 'Tiny Zine', category: 'book', manual: true, description: 'x'.repeat(301) }).ok, false);
+  const m = validateItem({ name: 'normal people', category: 'book', manual: true, description: 'a hand-made zine about quiet days' });
+  assert.deepEqual(m.item, { name: 'normal people', category: 'book', manual: true, description: 'a hand-made zine about quiet days' });
+  const matched = validateItem({ name: 'normal people', category: 'book', match: { title: 'Normal People', creator: 'Sally Rooney', year: 2018, source: 'Open Library', sourceId: '/works/OL1W' } });
+  assert.equal(matched.item.name, 'Normal People');
+  assert.equal(matched.item.match.year, 2018);
+});
+
+// HTTP layer
+let server, base, impl;
+before(async () => {
+  server = createApp({ lookupImpl: (item) => impl(item) }).listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(() => server.close());
+
+test('GET /api/lookup returns candidates, and 503 with a plain message on failure', async () => {
+  impl = async () => ({ status: 'found', candidates: [{ title: 'Heat' }] });
+  let res = await fetch(`${base}/api/lookup?name=Heat&category=movie`);
+  assert.equal((await res.json()).status, 'found');
+  impl = async () => { throw new LookupError('TMDB is busy right now. Try again in a minute.', 'rate_limit'); };
+  res = await fetch(`${base}/api/lookup?name=Heat&category=movie`);
+  assert.equal(res.status, 503);
+  assert.match((await res.json()).error, /busy/);
+  impl = async () => { throw new Error('secret internal detail at /Users/x/file.js'); };
+  res = await fetch(`${base}/api/lookup?name=Heat&category=movie`);
+  assert.equal(res.status, 503);
+  assert.doesNotMatch(JSON.stringify(await res.json()), /secret|\.js/);
+});
+
+test('GET /api/lookup rejects empty names and bad categories', async () => {
+  impl = async () => { throw new Error('should not be called'); };
+  assert.equal((await fetch(`${base}/api/lookup?name=&category=movie`)).status, 400);
+  assert.equal((await fetch(`${base}/api/lookup?name=Heat&category=podcast`)).status, 400);
+});

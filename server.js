@@ -3,8 +3,9 @@
 const path = require('path');
 const express = require('express');
 const { CATEGORIES, validateItem } = require('./lib/items');
+const { lookup, LookupError } = require('./lib/lookup');
 
-function createApp() {
+function createApp({ lookupImpl = lookup } = {}) {
   const app = express();
   app.use(express.json({ limit: '10kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
@@ -16,6 +17,18 @@ function createApp() {
     const result = validateItem(req.body);
     if (!result.ok) return res.status(400).json({ error: result.error });
     res.json({ item: result.item });
+  });
+
+  // Recognizes an item. Failures return a plain message; the client keeps the list and offers manual entry.
+  app.get('/api/lookup', async (req, res) => {
+    const check = validateItem({ name: req.query.name, category: req.query.category });
+    if (!check.ok) return res.status(400).json({ error: check.error });
+    try {
+      res.json(await lookupImpl(check.item));
+    } catch (err) {
+      const message = err instanceof LookupError ? err.message : 'Lookup failed.';
+      res.status(503).json({ error: message });
+    }
   });
 
   // Malformed JSON and other errors: plain message, no stack trace.
