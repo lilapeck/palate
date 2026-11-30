@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palate</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { margin-bottom: 0; }
+    .tag { font-size: .8rem; background: #eee; border-radius: 999px; padding: .1rem .6rem; margin-left: .5rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.5rem 0 .5rem; }
+    input, select, button { font: inherit; padding: .4rem .6rem; }
+    input { flex: 1 1 200px; }
+    #message { color: #b00020; min-height: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: .4rem 0; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1>Palate</h1>
+  <p>Add things you love, from any category.</p>
+  <form id="add-form">
+    <input id="name" placeholder="e.g. Clairo" aria-label="Name" autocomplete="off">
+    <select id="category" aria-label="Category"></select>
+    <button type="submit">Add</button>
+  </form>
+  <div id="message" role="alert"></div>
+  <h2>Your tastes (<span id="count">0</span>)</h2>
+  <ul id="list"></ul>
+  <script src="app.js"></script>
+</body>
+</html>
