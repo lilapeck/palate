@@ -11,7 +11,8 @@
     "live:early-test": "node scripts/live-early-test.js",
     "live:comparison": "node scripts/live-comparison.js",
     "compare:summary": "node scripts/compare-summary.js",
-    "live:feedback": "node scripts/live-feedback-checks.js"
+    "live:feedback": "node scripts/live-feedback-checks.js",
+    "live:distinct": "node scripts/live-distinct.js"
   },
   "engines": {
     "node": ">=20"

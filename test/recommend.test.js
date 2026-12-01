@@ -18,7 +18,7 @@ const profile = {
   summary: 'You like quiet intensity.', connection: 'partial', connection_note: 'Mostly connected.',
   qualities: [{ name: 'Quiet intensity', description: 'd', items: ['Clairo'] }, { name: 'Rituals', description: 'd', items: ['matcha'] }, { name: 'Focus', description: 'd', items: ['The Social Network'] }],
 };
-const rec = (title, o = {}) => ({ title, creator: 'Someone', year: 2001, category: 'movie', why: 'Because it shares quiet intensity.', fits: [1], ...o });
+const rec = (title, o = {}) => ({ title, creator: `Maker of ${title}`, year: 2001, category: 'movie', why: 'Because it shares quiet intensity.', fits: [1], ...o });
 const three = (cat = 'movie') => ({ recommendations: [rec('Lost in Translation', { category: cat }), rec('Her', { category: cat }), rec('Aftersun', { category: cat })] });
 const reply = (obj, status = 200) => async () => ({ ok: status < 400, status, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(obj) }] } }] }) });
 
@@ -41,6 +41,31 @@ test('T12: nothing already in the list is recommended (name, matched title, any 
     assert.throws(() => validateRecommendations(bad, { items, category: 'movie' }), /already in your list/);
   }
   assert.throws(() => validateRecommendations({ recommendations: [rec('Her'), rec('her'), rec('Aftersun')] }, { items, category: 'movie' }), /same/);
+});
+
+test('different creators: two picks by the same creator are rejected, however the creator is written', () => {
+  const two = (a, b) => ({ recommendations: [rec('One', a), rec('Two', b), rec('Three')] });
+  assert.throws(() => validateRecommendations(two({ creator: 'Phoebe Bridgers' }, { creator: 'phoebe  bridgers' }), { items, category: 'movie' }), /same creator/);
+  assert.throws(() => validateRecommendations(two({ creator: 'Joan Didion' }, { creator: 'Joan Didion.' }), { items, category: 'movie' }), /same creator/);
+  // an artist pick and another pick credited to that artist are the same maker
+  const artistAndAlbum = { recommendations: [rec('Elliott Smith', { category: 'artist', creator: '' }), rec('Either/Or', { category: 'artist', creator: 'Elliott Smith' }), rec('Three', { category: 'artist', creator: '' })] };
+  assert.throws(() => validateRecommendations(artistAndAlbum, { items, category: 'artist' }), /same creator/);
+  // similar names that are different people are fine
+  const ok = two({ creator: 'Phoebe Bridgers' }, { creator: 'Phoebe Waller-Bridge' });
+  assert.equal(validateRecommendations(ok, { items, category: 'movie' }).length, 3);
+});
+
+test('a same-creator answer is retried with feedback that names the problem, then succeeds', async () => {
+  const prompts = [];
+  const answers = [
+    { recommendations: [rec('A', { creator: 'Sufjan Stevens' }), rec('B', { creator: 'Sufjan Stevens' }), rec('C')] },
+    { recommendations: [rec('A', { creator: 'Sufjan Stevens' }), rec('B2', { creator: 'Bon Iver' }), rec('C')] },
+  ];
+  let i = 0;
+  const fetchImpl = async (u, o) => { prompts.push(JSON.parse(o.body).contents[0].parts[0].text); return reply(answers[i++])(); };
+  const out = await recommend({ items, profile, category: 'movie', slider: 30 }, { fetchImpl, env, sleep: noSleep });
+  assert.deepEqual(out.map((r) => r.creator), ['Sufjan Stevens', 'Bon Iver', 'Maker of C']);
+  assert.match(prompts[1], /was rejected: "A" and "B" are by the same creator/);
 });
 
 test('T13: each recommendation needs an explanation and valid cited items', () => {

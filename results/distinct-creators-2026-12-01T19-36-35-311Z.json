@@ -1,0 +1,112 @@
+{
+  "model": "default",
+  "runs": [
+    {
+      "category": "artist",
+      "slider": 0,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Elliott Smith / Elliott Smith [artist]",
+        "Mitski / Mitski [artist]",
+        "Iron & Wine / Iron & Wine [artist]"
+      ]
+    },
+    {
+      "category": "artist",
+      "slider": 50,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Nils Frahm / Nils Frahm [artist]",
+        "The Antlers / The Antlers [artist]",
+        "Laura Marling / Laura Marling [artist]"
+      ]
+    },
+    {
+      "category": "artist",
+      "slider": 100,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Alva Noto / Carsten Nicolai [artist]",
+        "Meredith Monk / Meredith Monk [artist]",
+        "Arvo Pärt / Arvo Pärt [artist]"
+      ]
+    },
+    {
+      "category": "random",
+      "slider": 0,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Normal People / Sally Rooney [book]",
+        "Drive My Car / Ryusuke Hamaguchi [movie]",
+        "Iceland [place]"
+      ]
+    },
+    {
+      "category": "random",
+      "slider": 50,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Drive My Car / Ryusuke Hamaguchi [movie]",
+        "A Little Life / Hanya Yanagihara [book]",
+        "Islands / The xx [artist]"
+      ]
+    },
+    {
+      "category": "random",
+      "slider": 100,
+      "count": 2,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Drive My Car / Ryusuke Hamaguchi [movie]",
+        "Le Grand Cahier / Agota Kristof [book]"
+      ]
+    },
+    {
+      "category": "book",
+      "slider": 0,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Norwegian Wood / Haruki Murakami [book]",
+        "Normal People / Sally Rooney [book]",
+        "The Bell Jar / Sylvia Plath [book]"
+      ]
+    },
+    {
+      "category": "book",
+      "slider": 50,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "Dept. of Speculation / Jenny Offill [book]",
+        "Outline / Rachel Cusk [book]",
+        "The Meadow / James Galvin [book]"
+      ]
+    },
+    {
+      "category": "book",
+      "slider": 100,
+      "count": 3,
+      "distinctTitles": true,
+      "sameCreatorPairs": 0,
+      "picks": [
+        "The Meadow / James Galvin [book]",
+        "Foster / Claire Keegan [book]",
+        "The White Book / Han Kang [book]"
+      ]
+    }
+  ]
+}

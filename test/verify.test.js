@@ -72,7 +72,7 @@ test('title and creator matching helpers', () => {
 // recommend() with verification
 const items = [{ name: 'Clairo', category: 'artist' }, { name: 'Normal People', category: 'book' }, { name: 'matcha', category: 'food', manual: true, description: 'calm' }];
 const profile = { summary: 's', connection: 'partial', connection_note: 'n', qualities: [{ name: 'q', description: 'd' }] };
-const rec = (title, creator = 'Someone') => ({ title, creator, year: 2001, category: 'book', why: 'It shares a quiet register.', fits: [1] });
+const rec = (title, creator = `Author of ${title}`) => ({ title, creator, year: 2001, category: 'book', why: 'It shares a quiet register.', fits: [1] });
 const gemini = (...answers) => { let i = 0; return async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ recommendations: answers[Math.min(i++, answers.length - 1)] }) }] } }] }) }); };
 const env = { GEMINI_API_KEY: 'k' };
 
@@ -84,9 +84,19 @@ test('an unverified pick triggers one retry with feedback naming it; the replace
   const out = await recommend({ items, profile, category: 'book', slider: 50 }, { fetchImpl, env, sleep: async () => {}, verifyImpl });
   assert.deepEqual(out.map((r) => r.title), ['Piranesi', 'Circe', 'Kindred']);
   assert.equal(prompts.length, 2);
-  assert.match(prompts[1], /could not be found as real books[\s\S]*"Either\/Or" \(book, Elliott Smith\)/);
+  assert.match(prompts[1], /items to replace: "Either\/Or" \(book, Elliott Smith\)[\s\S]*not found as a real book/);
   assert.equal(out[0].year, 1999);
   assert.equal(out[0].verified, true);
+});
+
+test('catalog authors can reveal a same-creator pair the model hid: the later pick is replaced', async () => {
+  const prompts = [];
+  const base = gemini([rec('Slouching', ''), rec('Year of Magical Thinking', ''), rec('Circe')], [rec('Slouching', ''), rec('Bluets', ''), rec('Circe')]);
+  const fetchImpl = async (u, o) => { prompts.push(JSON.parse(o.body).contents[0].parts[0].text); return base(); };
+  const verifyImpl = async (r) => ({ status: 'verified', year: null, creator: /Slouching|Year of/.test(r.title) ? 'Joan Didion' : r.title === 'Bluets' ? 'Maggie Nelson' : 'Madeline Miller' });
+  const out = await recommend({ items, profile, category: 'book', slider: 30 }, { fetchImpl, env, sleep: async () => {}, verifyImpl });
+  assert.deepEqual(out.map((r) => r.title), ['Slouching', 'Bluets', 'Circe']);
+  assert.match(prompts[1], /Year of Magical Thinking[\s\S]*same creator as another pick/);
 });
 
 test('if the retry still has a failure it is dropped; with fewer than 2 verified picks it errors plainly', async () => {
