@@ -75,6 +75,18 @@ Palate won one list and two tied. The gaps are at most 0.33 points, which on thr
 - **Privacy and cost:** the whole list is sent to Google Gemini and the lookup services each time. Google may use free-tier prompts to improve its products, so I only use my own or fictional lists. The free tier is rate limited and sometimes returns "high demand," so the app retries a couple of times and then shows a plain message.
 - **Tested in one browser** (the built-in preview), not Safari or Firefox.
 
+## Collaborative filtering (suggested at my consult)
+
+At my consult I was pointed to a tutorial on [building a recommendation engine with collaborative filtering](https://www.geeksforgeeks.org/machine-learning/build-a-recommendation-engine-with-collaborative-filtering/). It builds an *item-item* recommender: a table of which users rated which items, a similarity score between items, and the top few most similar items to one you pick. Its example uses a book-ratings dataset of about 1.1 million ratings from roughly 280,000 users.
+
+I did **not** build or test this, so I can't say how it would perform on my lists. I didn't use it as Palate's core because the setup is different:
+
+- **No crowd to learn from.** It needs many people's ratings. Palate starts from one person's list, has no accounts, and keeps tastes in that person's browser, so there is no ratings table.
+- **One catalog at a time.** It works inside a set of rated items (books in the tutorial). Palate connects music, films, places and food, and no shared ratings exist across those.
+- **It finds more of the same, by design.** It suggests what people with similar histories liked. The problem I set out to work on is getting *past* "more of the same," and the method gives no sentence on why an item fits or a way to reach for the unexpected.
+
+Where it could fit later: once enough people use Palate and give 👍/👎 (not built), that data could add a collaborative signal next to the model's, or support the "blend" idea. It is also the kind of single-category recommender I planned to compare against, and that comparison is **not done**.
+
 ## How to try it
 
 Needs Node 20 or newer.

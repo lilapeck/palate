@@ -1,0 +1,88 @@
+# Palate: final write-up
+
+*AI 1010 final project, Lila Peck. Repository: https://github.com/vanderbilt-ai-studies/palate*
+
+## What I made
+
+**Palate** is a small web app that builds one taste profile out of things you love from *any* category (a song, a city, a bowl of something) and recommends what to try next, with a "why this fits you" for each pick and a three-stop slider from *familiar* to *unexpected*. It works end to end on my computer. It is **not online**: a public link would put every visitor's requests on my Gemini free-tier quota, so I chose to run and demonstrate it locally.
+
+- **To try it:** the steps are in the [README](README.md#how-to-try-it) (`npm install`, add your own keys to `.env`, `npm start`, open http://localhost:3000). I can also demonstrate it live.
+- **Not built:** the 👍/👎 memory, the visual taste map, blend mode, imports, accounts and hosting. My tastes do persist in the browser.
+
+## The problem and what I wanted to prove
+
+Recommenders feed me more of the same, and each one sees only one slice of my taste. The stretch was getting a model to recommend something *outside* what I already consume and still explain a real hidden connection, not generic "indie aesthetic" filler. I wrote down in advance how I would know: I like the familiar picks, at least some unexpected picks are ones I would not have found but am glad to see, a list with nothing in common is not given an invented theme, obscure items are handled gracefully, and Palate beats plain AI given the same list. Those became the acceptance criteria in [SPEC.md](SPEC.md).
+
+## How I directed the agent
+
+I used Claude (in Claude Code) as my development agent, and worked in the course's three phases rather than asking for the whole app at once.
+
+- **Set up:** a specification with observable criteria tied to test cases (AC1 to AC10, T1 to T20), including my comparison and my three hard cases; a short [CLAUDE.md](CLAUDE.md) (how to run and test, what not to change, keep keys out of the repo, and stop and tell me when blocked); and four bounded issues for the core path, each with acceptance criteria and a stop condition: [#1](https://github.com/vanderbilt-ai-studies/palate/issues/1), [#2](https://github.com/vanderbilt-ai-studies/palate/issues/2), [#3](https://github.com/vanderbilt-ai-studies/palate/issues/3), [#4](https://github.com/vanderbilt-ai-studies/palate/issues/4).
+- **Build:** one issue at a time. For each, the agent built it, ran real tests, showed me the output, and fixed what failed. Nothing was committed or pushed until I had looked at it.
+- **Test and improve:** I used the site myself and reported problems; each became a fix with evidence.
+
+**Decisions that were mine,** which the agent asked me about instead of choosing: the stack (Node + Express, plain HTML/JS), where tastes live (my browser only, no accounts), hosting (local for now), what to do when I did not want to pay for the Claude API (switch to Gemini's free tier, and update the spec and issues to match), and moving the project folder out of iCloud when it kept freezing git. The agent stopped when it was blocked on things only I could do: my `.env` file was missing, and the TMDB account had to be created by me. I also directed the look of the site (an editorial, Scandinavian-minimal design) and judged the outputs myself.
+
+## Source judgment
+
+- **Which sources, and why:** Palate recognizes things with free catalogs (TMDB for movies and TV, the iTunes Search API for music, Open Library for books). Those were chosen so the app knows *which* thing I mean instead of guessing. I applied for TMDB's free key as a personal, non-commercial project and credit TMDB on the page.
+- **Not trusting the model:** text from catalogs and from users is treated as data, never instructions. The most important lesson was that the model's own labels cannot be trusted: it called an album a book. Recommendations are now checked against the real catalogs.
+- **Catalogs are not perfect either:** Open Library's publication years are unreliable (it gave one novel as 2008), an entry with no author must not count as a match, and a real book can be filed under another-language title. I handled each of those and documented the ones I could not fix.
+- **Privacy and cost:** every list is sent to Google Gemini and the lookup services; Google may use free-tier prompts, so I only use my own or fictional lists, and my keys live only in a git-ignored file (I scanned the project for the real key values during development and found none in the repository).
+
+## Tests and what they showed
+
+The detailed results are in the [README](README.md#what-the-tests-showed) and in [`results/`](results/). 65 automated tests pass using fake Gemini and lookup responses (free, offline, repeatable); live checks call the real services.
+
+| Criterion | Evidence | Result |
+| --- | --- | --- |
+| AC1 add, tag, remove, persist | automated tests; browser walkthrough | met |
+| AC2 recognize, choose among matches | mocked tests; live lookups; browser | met |
+| AC3 unrecognized item handled | made-up item and food/place/other; browser | met (later improved: Palate now writes the description) |
+| AC4 profile cites real items | schema tests; live runs | met; I have not recorded my own judgment of how much the profile sounds like me |
+| AC5 list with nothing in common | live run saved in `results/` | **partial**: flagged the connection as weak, but the summary still reached for a loose theme |
+| AC6 three picks, right category, no repeats, a reason each | mocked and live | met, after fixes below |
+| AC7 unexpected differs from familiar | 0 shared titles on 3 lists; blind guess 3 of 3 | met on a small sample (one judge) |
+| AC8 Palate vs plain model | blind ratings on 3 lists | **near tie**: Palate slightly better on surprise and explanation, slightly worse on fit; gaps are at most 0.33 points |
+| AC9 failures handled plainly | mocked tests; live run with no key | met |
+| AC10 key stays out of repo and browser | key scans; header-only requests | met |
+
+I kept the unflattering results: Palate was not clearly better than plain Gemini, and the planned comparison with the claude.ai chat was not completed (no answers were pasted), so it is excluded.
+
+## Revisions the evidence caused
+
+Full detail is in [`results/user-testing-2026-12-01.md`](results/user-testing-2026-12-01.md).
+
+1. **A "book" recommendation was an album** (*Either/Or* by Elliott Smith). The app trusted the model's category label. The first fix passed its tests but let the exact case through when I checked against the real catalog, because an entry with no author counted as a match. Only real data exposed that, and mocked tests did not. Fixed, with the case now in the tests.
+2. **The slider** became three clearly different stops, with a rewritten middle band.
+3. **Describing sushi was a chore,** so Palate now writes a description for items without a catalog and I can edit it, and it declines items it does not recognize instead of inventing.
+4. **Two of three picks were by the same artist.** The duplicate check only compared titles. Now three different creators are required, and nine live sets afterwards had no repeats.
+
+Smaller catches along the way: a title-matching bug that made every title look identical (a missing regex flag, found by a test), and a tooling problem where iCloud kept evicting my project files and freezing git.
+
+## What is still unresolved
+
+- Recommendations can still be wrong or thin: places and food are not verified, a real translated book can be wrongly rejected, and rarely a set has two picks or asks me to try again.
+- The evidence is small: one judge, three lists per test, one made-up list, no friends' lists. The blind A/B sets came out "B" every time, which is probably luck.
+- The early test and the Palate-vs-plain comparison ran *before* the fixes above and have not been rerun.
+- A comparison with a single-category (collaborative filtering) recommender, which I planned, was not done.
+- Not online, and tested in one browser only.
+
+## Collaborative filtering (from my consult)
+
+My consultant pointed me to a [collaborative filtering tutorial](https://www.geeksforgeeks.org/machine-learning/build-a-recommendation-engine-with-collaborative-filtering/): an item-item method over a large book-ratings dataset (about 1.1 million ratings from roughly 280,000 users). I read it and decided not to build it into Palate, for reasons of fit rather than effort. It needs many people's ratings, while Palate starts from one person's list with no accounts or ratings database. It works within one catalog (books), while Palate crosses music, film, places and food. And it surfaces what similar users liked, which is the "more of the same" I wanted to get past, with no explanation of why something fits me. I did not build or test it, so I make no claim about how it would perform. It could become useful if Palate gathers 👍/👎 from many users, and it is the single-category recommender I planned to compare against, which remains undone ([README](README.md#collaborative-filtering-suggested-at-my-consult)).
+
+## What I learned
+
+*[Lila: this section is a draft from the evidence. Replace it with what you actually took away; the course grades your reasoning.]*
+
+- A language model sounds confident when it is wrong, so anything checkable (a title, a creator, a category) should be checked against something outside the model.
+- Fake data in tests can pass while real data fails; running the real thing was what found the worst bug.
+- A plain prompt to the same model was a stronger baseline than I expected. Palate's extra structure helped most with surprise and explanations, not with raw fit.
+- Subjective "taste" can still be tested if I decide the criteria first, compare blind, and keep the results that do not flatter the idea.
+
+## Credits, AI use and people's information
+
+- **AI use:** Claude (via Claude Code) was my development agent for the spec, issues, code, tests and documentation, under my direction and review. Inside the app, Google Gemini writes profiles, recommendations and descriptions.
+- **Sources:** movie and TV data from [TMDB](https://www.themoviedb.org) (this product uses the TMDB API but is not endorsed or certified by TMDB), music data from the iTunes Search API, book data from [Open Library](https://openlibrary.org). Fonts: Cormorant Garamond and DM Sans via Google Fonts.
+- **People's information:** tests and results use my own list or fictional ones. No friends' lists are stored in the repository, and no keys are committed.
