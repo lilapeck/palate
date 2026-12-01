@@ -135,3 +135,37 @@ test('POST /api/describe returns a description, rejects bad input, and hides int
     assert.doesNotMatch(JSON.stringify(await (await post({ name: 'sushi', category: 'food' })).json()), /boom|\.js/);
   } finally { srv.close(); }
 });
+
+test('describing a catalog match includes its creator and year, so the right thing is described', async () => {
+  const { describeItem } = require('../lib/describe');
+  let prompt;
+  const fetchImpl = async (u, o) => { prompt = JSON.parse(o.body).contents[0].parts[0].text; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ recognized: true, description: 'Patient crime drama.' }) }] } }] }) }; };
+  await describeItem({ name: 'Heat', category: 'movie', match: { creator: 'Michael Mann', year: 1995 } }, { fetchImpl, env: { GEMINI_API_KEY: 'k' } });
+  assert.match(prompt, /<item>Heat \(Michael Mann, 1995\)<\/item>/);
+});
+
+test('a decline is tried once more before it is believed (the model is not consistent)', async () => {
+  const { describeItem } = require('../lib/describe');
+  const answers = [{ recognized: false, description: '' }, { recognized: true, description: 'A vast, varied nation.' }];
+  let calls = 0;
+  const fetchImpl = async () => ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(answers[Math.min(calls++, 1)]) }] } }] }) });
+  const r = await describeItem({ name: 'united states of america', category: 'place' }, { fetchImpl, env: { GEMINI_API_KEY: 'k' } });
+  assert.deepEqual(r, { recognized: true, description: 'A vast, varied nation.' });
+  assert.equal(calls, 2);
+  // two declines in a row are believed, and cost exactly two calls
+  calls = 0;
+  const declined = await describeItem({ name: 'xqzv', category: 'other' }, { fetchImpl: async () => { calls++; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ recognized: false, description: '' }) }] } }] }) }; }, env: { GEMINI_API_KEY: 'k' } });
+  assert.deepEqual(declined, { recognized: false, description: '' });
+  assert.equal(calls, 2);
+});
+
+test('the describe prompt allows broad things and only declines what it truly does not know', () => {
+  const { describeItem } = require('../lib/describe');
+  let system;
+  const fetchImpl = async (u, o) => { system = JSON.parse(o.body).systemInstruction.parts[0].text; return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ recognized: true, description: 'x' }) }] } }] }) }; };
+  return describeItem({ name: 'x', category: 'other' }, { fetchImpl, env: { GEMINI_API_KEY: 'k' } }).then(() => {
+    assert.match(system, /countries, cities, cuisines/);
+    assert.match(system, /ONLY when you genuinely do not know/);
+    assert.doesNotMatch(system, /too vague/);
+  });
+});

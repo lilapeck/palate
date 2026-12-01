@@ -7,10 +7,14 @@ const buildBtn = $('build'), buildHint = $('build-hint'), profileBox = $('profil
 const MIN_FOR_PROFILE = 3;
 const recsPanel = $('recs-panel'), recCategory = $('rec-category'), slider = $('slider'), recommendBtn = $('recommend'), recsBox = $('recs');
 const REC_CATEGORIES = ['movie', 'tv show', 'book', 'artist', 'place', 'food', 'random'];
+const MAX_ITEMS = 30; // the most the profile step can read at once
 let currentProfile = null;
+let shown = {}; // picks already shown, per category, so each move of the slider gives new ones
+const describing = new Set(); // list items whose description is being written right now
 
 function clearProfile() {
   currentProfile = null;
+  shown = {};
   delete document.body.dataset.stage;
   profileBox.replaceChildren();
   recsBox.replaceChildren();
@@ -57,18 +61,27 @@ function loading(text) {
 
 function render() {
   count.textContent = tastes.length;
+  downloadBtn.disabled = clearBtn.disabled = !tastes.length;
   buildBtn.disabled = tastes.length < MIN_FOR_PROFILE;
   buildHint.textContent = tastes.length < MIN_FOR_PROFILE ? `Add at least ${MIN_FOR_PROFILE} items (you have ${tastes.length}).` : '';
   list.replaceChildren(...tastes.map((t, i) => {
-    const detail = t.match
-      ? [t.match.creator, t.match.year].filter(Boolean).join(', ')
-      : t.manual ? `${t.aiWritten ? 'written by Palate' : 'described manually'}: ${t.description}` : '';
+    const who = t.match ? [t.match.creator, t.match.year].filter(Boolean).join(', ') : '';
     const label = el('div', {}, el('span', { className: 'taste-name' }, t.name), el('span', { className: 'tag' }, t.category));
-    if (detail) label.append(el('div', { className: 'detail' }, detail));
+    if (who) label.append(el('div', { className: 'detail' }, who));
+    if (t.description) label.append(el('div', { className: 'detail' }, `${t.aiWritten ? 'written by Palate' : 'described manually'}: ${t.description}`));
+    else if (describing.has(t)) label.append(loading('Writing a description\u2026'));
+    const actions = el('div', { className: 'taste-actions' });
+    if (!t.description && !describing.has(t)) {
+      const add = el('button', { type: 'button', className: 'btn btn-ghost' }, 'Add description');
+      add.setAttribute('aria-label', `Write a description for ${t.name}`);
+      add.addEventListener('click', () => writeDescription(t, true));
+      actions.append(add);
+    }
     const remove = el('button', { type: 'button', className: 'btn btn-ghost' }, icon('x'), 'Remove');
     remove.setAttribute('aria-label', `Remove ${t.name}`);
-    remove.addEventListener('click', () => { tastes.splice(i, 1); save(); clearProfile(); render(); });
-    return el('li', {}, label, remove);
+    remove.addEventListener('click', () => { tastes = tastes.filter((x) => x !== t); save(); clearProfile(); render(); });
+    actions.append(remove);
+    return el('li', {}, label, actions);
   }));
 }
 
@@ -78,11 +91,39 @@ async function api(path, options) {
   return { ok: res.ok, data };
 }
 
+// Asks Palate to write a short description for a list item, then saves it on the item.
+// Never silent: if it cannot, it says why (busy, rate limit, or not recognized).
+async function writeDescription(item, userClicked = false) {
+  if (describing.has(item)) return;
+  describing.add(item);
+  render();
+  let result;
+  try {
+    result = await api('/api/describe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: item.name, category: item.category, ...(item.match ? { match: item.match } : {}) }) });
+  } catch { result = { ok: false, data: { error: 'Could not reach the Palate server.' } }; }
+  describing.delete(item);
+  if (result.ok && result.data.recognized) {
+    item.description = result.data.description;
+    item.aiWritten = true;
+    if (tastes.includes(item)) save(); // a late description must not wipe a profile that was just built
+  } else if (userClicked || !result.ok) {
+    message.textContent = result.ok
+      ? `Palate couldn\u2019t write a description for "${item.name}" this time. Try "Add description" again.`
+      : `No description for "${item.name}": ${result.data.error || 'something went wrong.'} Use "Add description" to try again.`;
+  }
+  render();
+}
+
 async function saveItem(payload) {
+  if (tastes.length >= MAX_ITEMS) {
+    message.textContent = `You have ${MAX_ITEMS} items, the most Palate can read at once. Remove one to add another.`;
+    return null;
+  }
   const { ok, data } = await api('/api/items/validate', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
   });
-  if (!ok) { message.textContent = data.error || 'Could not save that item.'; return false; }
+  if (!ok) { message.textContent = data.error || 'Could not save that item.'; return null; }
   tastes.push(data.item);
   save();
   clearProfile();
@@ -90,7 +131,7 @@ async function saveItem(payload) {
   step.replaceChildren();
   nameInput.value = '';
   nameInput.focus();
-  return true;
+  return tastes[tastes.length - 1];
 }
 
 function showChoices(pending, candidates) {
@@ -98,7 +139,10 @@ function showChoices(pending, candidates) {
     const text = [c.title, [c.creator, c.year].filter(Boolean).join(', ')].filter(Boolean).join(' — ');
     const b = el('button', { type: 'button', className: 'choice' }, text);
     if (c.summary) b.append(el('div', { className: 'detail' }, c.summary));
-    b.addEventListener('click', () => saveItem({ ...pending, match: c }));
+    b.addEventListener('click', async () => {
+      const item = await saveItem({ ...pending, match: c });
+      if (item) writeDescription(item); // catalog matches get a description too
+    });
     return b;
   });
   const none = el('button', { type: 'button', textContent: 'None of these: I’ll describe it myself' });
@@ -138,7 +182,7 @@ function showDescribe(pending, intro, { autoWrite = false } = {}) {
     } else {
       aiWritten = false;
       status.textContent = result.ok
-        ? 'Palate isn\u2019t sure what that is. Please describe it yourself.'
+        ? 'Palate couldn\u2019t write a description for that this time. Try "Write it for me" again, or write your own.'
         : `${result.data.error || 'Could not write a description.'} You can write your own.`;
     }
     box.focus();
@@ -183,6 +227,7 @@ form.addEventListener('submit', async (e) => {
 
 function showProfile(p) {
   currentProfile = p;
+  shown = {};
   document.body.dataset.stage = 'profile';
   recsPanel.hidden = false;
   recsBox.replaceChildren();
@@ -226,6 +271,7 @@ function sliderLabel(n) { return n <= 25 ? 'familiar' : n <= 75 ? 'a step furthe
 function showRecs(recs, n) {
   recsBox.replaceChildren(
     el('p', { className: 'wander' }, `Wandering: ${sliderLabel(n)}`),
+    el('p', { className: 'detail' }, 'Every time you wander, Palate skips anything it has already shown you for this list.'),
     el('div', { className: 'rec-grid' }, ...recs.map((r, i) => el('article', { className: 'rec' },
       el('div', { className: 'rec-top' }, el('span', { className: 'tag' }, r.category), el('span', { className: 'rec-no' }, `No. ${i + 1}`)),
       el('h3', {}, r.title),
@@ -240,14 +286,18 @@ recommendBtn.addEventListener('click', async () => {
   if (!currentProfile) return;
   recommendBtn.disabled = true;
   const n = Number(slider.value);
+  const category = recCategory.value;
   recsBox.replaceChildren(loading('Finding recommendations\u2026 this can take up to a minute.'));
   try {
     const { ok, data } = await api('/api/recommend', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: tastes, profile: currentProfile, category: recCategory.value, slider: n }),
+      body: JSON.stringify({ items: tastes, profile: currentProfile, category, slider: n, avoid: (shown[category] || []).slice(-40) }),
     });
     if (!ok) { recsBox.replaceChildren(); message.textContent = data.error || 'Could not get recommendations.'; }
-    else showRecs(data.recommendations, n);
+    else {
+      shown[category] = [...(shown[category] || []), ...data.recommendations.map((r) => ({ title: r.title, creator: r.creator, category: r.category }))];
+      showRecs(data.recommendations, n);
+    }
   } catch {
     recsBox.replaceChildren();
     message.textContent = 'Could not reach the Palate server.';
@@ -265,6 +315,60 @@ for (const b of document.querySelectorAll('.stop-labels button')) {
   b.addEventListener('click', () => { slider.value = b.dataset.v; paintSlider(); });
 }
 paintSlider();
+
+const downloadBtn = $('download'), uploadBtn = $('upload'), uploadFile = $('upload-file'), clearBtn = $('clear-all');
+
+downloadBtn.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ app: 'palate', version: 1, exportedAt: new Date().toISOString(), tastes }, null, 2)], { type: 'application/json' });
+  const link = el('a', { href: URL.createObjectURL(blob), download: 'palate-tastes.json' });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+
+uploadBtn.addEventListener('click', () => uploadFile.click());
+uploadFile.addEventListener('change', async () => {
+  const file = uploadFile.files[0];
+  uploadFile.value = ''; // so the same file can be chosen again later
+  if (!file) return;
+  message.textContent = '';
+  if (file.size > 45000) { message.textContent = 'That file is too big to be a Palate list.'; return; }
+  let parsed;
+  try { parsed = JSON.parse(await file.text()); }
+  catch { message.textContent = 'That file is not a Palate list (it could not be read as JSON).'; return; }
+  try {
+    const { ok, data } = await api('/api/items/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsed) });
+    if (!ok) { message.textContent = data.error || 'Could not read that file.'; return; }
+    const key = (t) => `${t.category}|${t.name.toLowerCase()}`;
+    const have = new Set(tastes.map(key));
+    let added = 0, duplicates = 0, full = 0;
+    for (const item of data.items) {
+      if (have.has(key(item))) { duplicates++; continue; }
+      if (tastes.length >= MAX_ITEMS) { full++; continue; }
+      tastes.push(item); have.add(key(item)); added++;
+    }
+    save();
+    clearProfile();
+    render();
+    const notes = [duplicates && `${duplicates} already in your list`, (data.skipped || 0) && `${data.skipped} unreadable`, (full + (data.truncated || 0)) && `${full + (data.truncated || 0)} left out (the limit is ${MAX_ITEMS})`].filter(Boolean);
+    message.textContent = `Added ${added} item${added === 1 ? '' : 's'} from your file${notes.length ? ` (${notes.join(', ')})` : ''}.`;
+  } catch {
+    message.textContent = 'Could not reach the Palate server.';
+  }
+});
+
+clearBtn.addEventListener('click', () => {
+  if (!tastes.length) return;
+  if (!window.confirm(`Remove all ${tastes.length} items from your list? You can download it first to keep a copy.`)) return;
+  tastes = [];
+  describing.clear();
+  save();
+  clearProfile();
+  step.replaceChildren();
+  message.textContent = '';
+  render();
+});
 
 async function init() {
   try {

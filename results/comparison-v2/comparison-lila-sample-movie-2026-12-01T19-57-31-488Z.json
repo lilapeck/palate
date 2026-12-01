@@ -1,0 +1,106 @@
+{
+  "ranAt": "2026-12-01T19:57:31.488Z",
+  "model": "default",
+  "list": "lila-sample.json",
+  "category": "movie",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Clairo",
+      "category": "artist"
+    },
+    {
+      "name": "The Social Network",
+      "category": "movie"
+    },
+    {
+      "name": "Normal People",
+      "category": "book"
+    },
+    {
+      "name": "matcha",
+      "category": "food",
+      "manual": true,
+      "description": "earthy, calm, a small daily ritual"
+    },
+    {
+      "name": "Copenhagen",
+      "category": "place",
+      "manual": true,
+      "description": "bike-filled, cozy, design-obsessed city"
+    },
+    {
+      "name": "rainy days",
+      "category": "other",
+      "manual": true,
+      "description": "gray quiet afternoons indoors with the window open"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "The Worst Person in the World",
+        "creator": "Joachim Trier",
+        "year": 2021,
+        "why": "Set against the backdrop of Oslo, this film captures the exact cozy, design-forward, bike-friendly Scandinavian aesthetic of Copenhagen, paired with a moody, reflective indie soundtrack and a relatable narrative about quiet modern longing."
+      },
+      {
+        "title": "Frances Ha",
+        "creator": "Noah Baumbach",
+        "year": 2012,
+        "why": "Shot in gorgeous black-and-white, it mirrors the rainy-day indoor aesthetic, the introspective young adult mood of Normal People, and features an intimate, comforting pacing that feels like sipping a warm matcha on a slow afternoon."
+      },
+      {
+        "title": "Before Sunrise",
+        "creator": "Richard Linklater",
+        "year": 1995,
+        "why": "Captures the intimate, dialogue-driven intellectual chemistry found in The Social Network, combined with the romantic, wandering-through-European-streets vibe and the gentle, calming acoustic warmth of a Clairo album."
+      }
+    ],
+    "B": [
+      {
+        "title": "Frances Ha",
+        "creator": "Noah Baumbach",
+        "year": 2013,
+        "why": "This film captures the same youthful, melancholic transition into adulthood found in your books and music, though filtered through a brisk, black-and-white urban rhythm. You will appreciate how it balances crisp comedic timing with a quiet, tender vulnerability about modern loneliness."
+      },
+      {
+        "title": "The Worst Person in the World",
+        "creator": "Joachim Trier",
+        "year": 2021,
+        "why": "Set against the cool, contemporary streets of Oslo, this modern European romance mirrors the design-conscious aesthetic and introspective mood you love. It explores the bittersweet weight of relationship indecision with an intellectual sharpness that matches your favorite analytical dramas."
+      },
+      {
+        "title": "Past Lives",
+        "creator": "Celine Song",
+        "year": 2023,
+        "why": "This deeply tender story offers a quiet space for reflection on missed connections, echoing the gentle, earthy rituals found in your daily habits. It honors modern melancholy with a soft, restrained visual palette that lets the emotional weight linger long after the credits."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Clairo, The Social Network, Normal People, matcha (earthy, calm, a small daily ritual), Copenhagen (bike-filled, cozy, design-obsessed city), rainy days (gray quiet afternoons indoors with the window open). Recommend me 3 movies and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+    "A": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "B": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "claudeChat": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    }
+  }
+}

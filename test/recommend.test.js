@@ -146,3 +146,85 @@ test('POST /api/recommend turns failures into a plain 503 without keys or intern
   res = await post(good);
   assert.doesNotMatch(JSON.stringify(await res.json()), /SECRET|\.js|boom/);
 });
+
+// ---- picks already shown (unique results each time the slider moves) ----
+const shown = [{ title: 'Drive My Car', creator: 'Ryusuke Hamaguchi', category: 'movie' }, { title: 'Her', creator: 'Spike Jonze', category: 'movie' }];
+
+test('already-shown picks are listed in the prompt, with their creators', () => {
+  const p = buildPrompt({ items, profile, category: 'movie', slider: 100, avoid: shown });
+  assert.match(p, /ALREADY SHOWN[\s\S]*"Drive My Car" by Ryusuke Hamaguchi; "Her" by Spike Jonze/);
+  assert.doesNotMatch(buildPrompt({ items, profile, category: 'movie', slider: 100 }), /ALREADY SHOWN/);
+});
+
+test('a pick that was already shown is rejected, even with different case or punctuation', () => {
+  const bad = { recommendations: [rec('drive my car!'), rec('Two'), rec('Three')] };
+  assert.throws(() => validateRecommendations(bad, { items, category: 'movie', avoid: shown }), /already shown/);
+});
+
+test('a new pick by a creator who was already shown is rejected', () => {
+  const bad = { recommendations: [rec('Wheel of Fortune and Fantasy', { creator: 'Ryusuke Hamaguchi' }), rec('Two'), rec('Three')] };
+  assert.throws(() => validateRecommendations(bad, { items, category: 'movie', avoid: shown }), /creator already shown/);
+});
+
+test('an artist already shown cannot come back under a new title either', () => {
+  const avoidArtists = [{ title: 'Big Thief', creator: '', category: 'artist' }];
+  const bad = { recommendations: [rec('Masterpiece', { category: 'artist', creator: 'Big Thief' }), rec('B', { category: 'artist' }), rec('C', { category: 'artist' })] };
+  assert.throws(() => validateRecommendations(bad, { items, category: 'artist', avoid: avoidArtists }), /creator already shown/);
+});
+
+test('a repeat is retried with the reason in the prompt, then the fresh set is accepted', async () => {
+  const prompts = [];
+  const answers = [{ recommendations: [rec('Her'), rec('Two'), rec('Three')] }, { recommendations: [rec('Perfect Days'), rec('Two'), rec('Three')] }];
+  let i = 0;
+  const fetchImpl = async (u, o) => { prompts.push(JSON.parse(o.body).contents[0].parts[0].text); return reply(answers[i++])(); };
+  const out = await recommend({ items, profile, category: 'movie', slider: 100, avoid: shown }, { fetchImpl, env, sleep: noSleep });
+  assert.equal(out[0].title, 'Perfect Days');
+  assert.match(prompts[1], /was rejected: "Her" was already shown earlier/);
+});
+
+test('three slider stops in a row never repeat a title or a creator when each call avoids the earlier results', async () => {
+  const sets = [['A1', 'A2', 'A3'], ['B1', 'B2', 'B3'], ['C1', 'C2', 'C3']];
+  const given = [];
+  let avoid = [];
+  for (let k = 0; k < 3; k++) {
+    const fetchImpl = reply({ recommendations: sets[k].map((t) => rec(t)) });
+    const out = await recommend({ items, profile, category: 'movie', slider: [0, 50, 100][k], avoid }, { fetchImpl, env, sleep: noSleep });
+    given.push(...out);
+    avoid = given.map((r) => ({ title: r.title, creator: r.creator, category: r.category }));
+  }
+  assert.equal(new Set(given.map((r) => r.title)).size, 9);
+  assert.equal(new Set(given.map((r) => r.creator)).size, 9);
+});
+
+test('POST /api/recommend passes avoid through and rejects malformed or oversized avoid lists', async () => {
+  let got;
+  impl = async (a) => { got = a; return [{ title: 'x' }]; };
+  assert.equal((await post({ ...good, avoid: [{ title: '  Her ', creator: 'Spike Jonze', category: 'movie' }] })).status, 200);
+  assert.deepEqual(got.avoid, [{ title: 'Her', creator: 'Spike Jonze', category: 'movie' }]);
+  assert.deepEqual((await (async () => { await post(good); return got.avoid; })()), []);
+  for (const bad of ['nope', Array.from({ length: 41 }, (_, i) => ({ title: `t${i}` })), [{ title: '' }], [{ title: 'ok', creator: 5 }], [null]]) {
+    assert.equal((await post({ ...good, avoid: bad })).status, 400);
+  }
+});
+
+test('lenient (the final try) drops conflicting picks instead of failing, but still needs at least 2 good ones', () => {
+  const owned = { recommendations: [rec('Normal People', { category: 'movie' }), rec('Two'), rec('Three')] };
+  const ownedItems = [...items, { name: 'Normal People', category: 'book' }];
+  assert.throws(() => validateRecommendations(owned, { items: ownedItems, category: 'movie' }), /already in your list/);
+  const kept = validateRecommendations(owned, { items: ownedItems, category: 'movie', lenient: true });
+  assert.deepEqual(kept.map((r) => r.title), ['Two', 'Three']);
+  const two = { recommendations: [rec('Normal People'), rec('Her', { creator: 'Spike Jonze' }), rec('Her 2', { creator: 'Spike Jonze' })] };
+  assert.throws(() => validateRecommendations(two, { items: ownedItems, category: 'movie', lenient: true }), /enough new recommendations/);
+  // format problems are never forgiven
+  assert.throws(() => validateRecommendations({ recommendations: [rec('A', { why: '' }), rec('B'), rec('C')] }, { items, category: 'movie', lenient: true }), /explanation/);
+});
+
+test('a model that keeps suggesting something already in the list still yields a result on the third try', async () => {
+  const ownedItems = [...items, { name: 'Normal People', category: 'book' }];
+  const answer = { recommendations: [rec('Normal People'), rec('Two'), rec('Three')] };
+  let calls = 0;
+  const fetchImpl = async () => { calls++; return reply(answer)(); };
+  const out = await recommend({ items: ownedItems, profile, category: 'movie', slider: 50 }, { fetchImpl, env, sleep: noSleep });
+  assert.equal(calls, 3);
+  assert.deepEqual(out.map((r) => r.title), ['Two', 'Three']);
+});

@@ -12,7 +12,8 @@
     "live:comparison": "node scripts/live-comparison.js",
     "compare:summary": "node scripts/compare-summary.js",
     "live:feedback": "node scripts/live-feedback-checks.js",
-    "live:distinct": "node scripts/live-distinct.js"
+    "live:distinct": "node scripts/live-distinct.js",
+    "live:unique": "node scripts/live-unique.js"
   },
   "engines": {
     "node": ">=20"

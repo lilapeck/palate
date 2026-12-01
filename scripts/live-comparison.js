@@ -16,6 +16,7 @@ const { plainPrompt, plainRecommendations, blindShape, alreadyInList } = require
 const { validateItem } = require('../lib/items');
 
 const SLIDER = 50;
+const OUT_DIR = process.env.OUT_DIR || 'results'; // e.g. OUT_DIR=results/comparison-v2
 const blank = () => ({ fit: null, surprise: null, explanation: null, note: '' });
 
 (async () => {
@@ -36,20 +37,20 @@ const blank = () => ({ fit: null, surprise: null, explanation: null, note: '' })
   const sets = palateIsA ? { A: palate.map(blindShape), B: plain.map(blindShape) } : { A: plain.map(blindShape), B: palate.map(blindShape) };
   const prompt = plainPrompt(items, category);
   const base = `comparison-${path.basename(file, '.json')}-${category.replace(/\s+/g, '')}-${ranAt.replace(/[:.]/g, '-')}`;
-  fs.mkdirSync('results', { recursive: true });
-  fs.writeFileSync(path.join('results', `${base}.json`), JSON.stringify({
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, `${base}.json`), JSON.stringify({
     ranAt, model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), category, paletteSlider: SLIDER,
     instructions: 'Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.',
     items, sets,
     claudeChat: { prompt, answer: '' },
     ratings: { A: blank(), B: blank(), claudeChat: blank() },
   }, null, 2));
-  fs.writeFileSync(path.join('results', `${base}-key.json`), JSON.stringify({ palateIs: palateIsA ? 'A' : 'B', plainRecsAlreadyInYourList: plainDuplicates }, null, 2));
+  fs.writeFileSync(path.join(OUT_DIR, `${base}-key.json`), JSON.stringify({ palateIs: palateIsA ? 'A' : 'B', plainRecsAlreadyInYourList: plainDuplicates }, null, 2));
 
   for (const k of ['A', 'B']) {
     console.log(`=== Set ${k} ===`);
     for (const r of sets[k]) console.log(`- ${r.title}${r.year ? ` (${r.year})` : ''} ${r.creator}\n    ${r.why}`);
   }
   console.log(`\nPrompt for claude.ai (baseline C):\n${prompt}`);
-  console.log(`\nSaved results/${base}.json (key in ...-key.json: don't open until you've rated)`);
+  console.log(`\nSaved ${OUT_DIR}/${base}.json (key in ...-key.json: don't open until you've rated)`);
 })().catch((e) => { console.error('ERROR:', e.message); process.exit(2); });

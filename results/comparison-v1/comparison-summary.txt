@@ -1,5 +1,5 @@
 {
-  "summarizedAt": "2026-12-01T18:05:37.467Z",
+  "summarizedAt": "2026-12-01T19:57:26.909Z",
   "means": {
     "palate": {
       "fit": 4,

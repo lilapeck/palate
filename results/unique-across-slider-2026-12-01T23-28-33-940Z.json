@@ -1,0 +1,118 @@
+{
+  "model": "default",
+  "results": [
+    {
+      "category": "movie",
+      "rounds": [
+        {
+          "slider": 0,
+          "picks": [
+            "Before Sunset / Richard Linklater",
+            "Frances Ha / Noah Baumbach",
+            "Lost in Translation / Sofia Coppola"
+          ]
+        },
+        {
+          "slider": 50,
+          "picks": [
+            "Drive My Car / Ryusuke Hamaguchi",
+            "First Cow / Kelly Reichardt",
+            "The Worst Person in the World / Joachim Trier"
+          ]
+        },
+        {
+          "slider": 100,
+          "picks": [
+            "Chungking Express / Wong Kar-wai",
+            "Caché / Michael Haneke",
+            "La Notte / Michelangelo Antonioni"
+          ]
+        },
+        {
+          "slider": 0,
+          "picks": [
+            "Past Lives / Celine Song",
+            "Her / Spike Jonze",
+            "Aftersun / Charlotte Wells"
+          ]
+        }
+      ],
+      "picks": 12,
+      "repeatedTitles": 0
+    },
+    {
+      "category": "tv show",
+      "rounds": [
+        {
+          "slider": 0,
+          "picks": [
+            "Fleabag / Phoebe Waller-Bridge",
+            "Borgen / Adam Price",
+            "Conversations with Friends / Lenny Abrahamson"
+          ]
+        },
+        {
+          "slider": 50,
+          "error": "\"Normal People\" is already in your list. Try again."
+        },
+        {
+          "slider": 100,
+          "picks": [
+            "Midnight Diner / Joji Matsuoka",
+            "Dekalog / Krzysztof Kieslowski",
+            "Pen15 / Maya Erskine"
+          ]
+        },
+        {
+          "slider": 0,
+          "picks": [
+            "Succession / Jesse Armstrong",
+            "High Maintenance / Katja Blichfeld and Ben Sinclair",
+            "Girls / Lena Dunham"
+          ]
+        }
+      ],
+      "picks": 9,
+      "repeatedTitles": 0
+    },
+    {
+      "category": "artist",
+      "rounds": [
+        {
+          "slider": 0,
+          "picks": [
+            "Arlo Parks / Arlo Parks",
+            "Phoebe Bridgers / Phoebe Bridgers",
+            "The Japanese House / Amber Bain"
+          ]
+        },
+        {
+          "slider": 50,
+          "picks": [
+            "Samia / Samia",
+            "Men I Trust / Men I Trust",
+            "beabadoobee / Beatrice Laus"
+          ]
+        },
+        {
+          "slider": 100,
+          "picks": [
+            "Nils Frahm / Nils Frahm",
+            "Susanne Sundfør / Susanne Sundfør",
+            "The Durutti Column / Vini Reilly"
+          ]
+        },
+        {
+          "slider": 0,
+          "picks": [
+            "Soccer Mommy / Sophie Allison",
+            "Japanese Breakfast / Michelle Zauner",
+            "Snail Mail / Lindsey Jordan"
+          ]
+        }
+      ],
+      "picks": 12,
+      "repeatedTitles": 0
+    }
+  ]
+}

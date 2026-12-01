@@ -1,0 +1,98 @@
+{
+  "ranAt": "2026-12-01T19:57:36.491Z",
+  "model": "default",
+  "list": "hard-no-common.json",
+  "category": "movie",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Hereditary",
+      "category": "movie"
+    },
+    {
+      "name": "Kind of Blue",
+      "category": "other",
+      "manual": true,
+      "description": "Miles Davis jazz album, cool and spacious"
+    },
+    {
+      "name": "Tokyo",
+      "category": "place",
+      "manual": true,
+      "description": "huge, neon, fast-moving city"
+    },
+    {
+      "name": "streetwear",
+      "category": "other",
+      "manual": true,
+      "description": "sneakers, graphic tees and limited drops"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "Blade Runner 2049",
+        "creator": "Denis Villeneuve",
+        "year": 2017,
+        "why": "This film captures the neon-drenched, colossal scale of Tokyo while maintaining a cool, spacious, and atmospheric mood that mirrors the modal jazz vibes of Kind of Blue."
+      },
+      {
+        "title": "Drive My Car",
+        "creator": "Ryusuke Hamaguchi",
+        "year": 2021,
+        "why": "Set largely in Tokyo and Hiroshima, this movie matches the meditative, slow-burn pacing of cool jazz, while its stylish protagonist embodies an effortless, minimalist aesthetic appreciated in streetwear culture."
+      },
+      {
+        "title": "Enter the Void",
+        "creator": "Gaspar Noé",
+        "year": 2009,
+        "why": "The neon-lit, psychedelic visuals and overwhelming Tokyo setting share the intense psychological dread and hypnotic atmosphere found in Hereditary."
+      }
+    ],
+    "B": [
+      {
+        "title": "Enter the Void",
+        "creator": "Gaspar Noé",
+        "year": 2010,
+        "why": "This film matches the overwhelming urban velocity of Tokyo and the intense, sensory-shattering dread of Hereditary. It takes you on a neon-drenched, high-speed trip through a pulsing city that demands your complete surrender."
+      },
+      {
+        "title": "Le Samouraï",
+        "creator": "Jean-Pierre Melville",
+        "year": 1967,
+        "why": "You will appreciate the meticulous control and cool restraint here, mirroring the spacious atmosphere of Miles Davis and the calculated identity found in streetwear. It offers a stylish, silent precision where every visual choice feels deliberate and exclusive."
+      },
+      {
+        "title": "Thief",
+        "creator": "Michael Mann",
+        "year": 1981,
+        "why": "This neo-noir classic blends the cold, calculating nature of specialized curation with the nocturnal, neon-lit velocity of urban life. It captures both the high-pressure tension of your darker favorites and the slick presentation of streetwear culture."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Hereditary, Kind of Blue (Miles Davis jazz album, cool and spacious), Tokyo (huge, neon, fast-moving city), streetwear (sneakers, graphic tees and limited drops). Recommend me 3 movies and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+    "A": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "B": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "claudeChat": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    }
+  }
+}

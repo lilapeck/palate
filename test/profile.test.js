@@ -152,3 +152,8 @@ test('AI-written descriptions are labeled as written by Palate in the prompt', (
   const p = buildPrompt([{ name: 'sushi', category: 'food', manual: true, description: 'rice and fish', aiWritten: true }, items[0], items[1]]);
   assert.match(p, /1\. \[food\] sushi — description written by Palate: rice and fish/);
 });
+
+test('a catalog-matched item with a description sends both to the model', () => {
+  const p = buildPrompt([{ name: 'Heat', category: 'movie', match: { title: 'Heat', creator: '', year: 1995 }, description: 'Patient crime drama.', aiWritten: true }, items[0], items[1]]);
+  assert.match(p, /1\. \[movie\] Heat \(1995\) — description written by Palate: Patient crime drama\./);
+});

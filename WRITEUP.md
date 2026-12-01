@@ -32,7 +32,7 @@ I used Claude (in Claude Code) as my development agent, and worked in the course
 
 ## Tests and what they showed
 
-The detailed results are in the [README](README.md#what-the-tests-showed) and in [`results/`](results/). 65 automated tests pass using fake Gemini and lookup responses (free, offline, repeatable); live checks call the real services.
+The detailed results are in the [README](README.md#what-the-tests-showed) and in [`results/`](results/). 81 automated tests pass using fake Gemini and lookup responses (free, offline, repeatable); live checks call the real services.
 
 | Criterion | Evidence | Result |
 | --- | --- | --- |

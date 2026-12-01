@@ -63,3 +63,37 @@ test('aiWritten is kept only on manual items that have a description', () => {
   assert.equal(v({ name: 'sushi', category: 'food', manual: true, description: 'raw fish and rice' }).item.aiWritten, undefined);
   assert.equal(v({ name: 'sushi', category: 'food', aiWritten: true }).item.aiWritten, undefined);
 });
+
+test('a catalog match can carry a description, and it is labeled when Palate wrote it', () => {
+  const { validateItem: v } = require('../lib/items');
+  const m = { title: 'Heat', creator: '', year: 1995, source: 'TMDB', sourceId: '1' };
+  const a = v({ name: 'Heat', category: 'movie', match: m, description: 'Cool, patient crime drama.', aiWritten: true }).item;
+  assert.equal(a.description, 'Cool, patient crime drama.');
+  assert.equal(a.aiWritten, true);
+  assert.equal(v({ name: 'Heat', category: 'movie', match: m }).item.description, undefined);
+  assert.equal(v({ name: 'Heat', category: 'movie', match: m, description: 'x'.repeat(400) }).item.description.length, 300);
+});
+
+const importPost = (body) => fetch(`${base}/api/items/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+test('import accepts a downloaded Palate file (wrapped or a plain array), keeps valid items and counts skipped ones', async () => {
+  const good = [{ name: 'Clairo', category: 'artist' }, { name: 'matcha', category: 'food', manual: true, description: 'earthy' }];
+  let res = await importPost({ app: 'palate', version: 1, tastes: [...good, { name: '', category: 'book' }, { name: 'x', category: 'nope' }] });
+  let data = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(data.items.length, 2);
+  assert.equal(data.skipped, 2);
+  res = await importPost(good);
+  assert.equal((await res.json()).items.length, 2);
+});
+
+test('import rejects things that are not a Palate list and caps very long lists at 30', async () => {
+  assert.equal((await importPost({ hello: 'world' })).status, 400);
+  assert.equal((await importPost('text')).status, 400);
+  assert.equal((await importPost({ tastes: [] })).status, 400);
+  assert.equal((await importPost({ tastes: [{ nope: 1 }] })).status, 400);
+  const many = Array.from({ length: 35 }, (_, i) => ({ name: `Item ${i}`, category: 'other' }));
+  const data = await (await importPost({ tastes: many })).json();
+  assert.equal(data.items.length, 30);
+  assert.equal(data.truncated, 5);
+});

@@ -1,0 +1,100 @@
+{
+  "ranAt": "2026-12-01T19:57:41.201Z",
+  "model": "default",
+  "list": "persona-bold.json",
+  "category": "book",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Beyoncé",
+      "category": "artist"
+    },
+    {
+      "name": "Parasite",
+      "category": "movie"
+    },
+    {
+      "name": "Circe",
+      "category": "book"
+    },
+    {
+      "name": "Mexico City",
+      "category": "place",
+      "manual": true,
+      "description": "loud, colorful, endlessly layered city with incredible food and art"
+    },
+    {
+      "name": "spicy mango",
+      "category": "food",
+      "manual": true,
+      "description": "sweet, sour, hot and bright all at once"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "Mexican Gothic",
+        "creator": "Silvia Moreno-Garcia",
+        "year": 2020,
+        "why": "This atmospheric historical horror novel captures the lush, decadent, and eerie beauty of rural Mexico, blending vibrant cultural texture with a dark, layered plot that matches the complex storytelling in Parasite."
+      },
+      {
+        "title": "The Undocumented Americans",
+        "creator": "Karla Cornejo Villavicencio",
+        "year": 2020,
+        "why": "A fierce, poetic, and unapologetically bold piece of nonfiction that mirrors the fierce artistry and empowerment of Beyonce while celebrating the resilient, vibrant lives of people connected to Mexico and Latin America."
+      },
+      {
+        "title": "Gods of Jade and Shadow",
+        "creator": "Silvia Moreno-Garcia",
+        "year": 2019,
+        "why": "Like a spicy mango, this book is sweet, sharp, and intensely colorful, weaving Mexican folklore and Jazz Age glamour into a dazzling, hot, and bright adventure across the Mexican landscape."
+      }
+    ],
+    "B": [
+      {
+        "title": "The Shadow of the Wind",
+        "creator": "Carlos Ruiz Zafón",
+        "year": 2001,
+        "why": "This sprawling gothic mystery captures the intricate architectural drama and layered historical secrets you love. You will find yourself immersed in a labyrinthine Barcelona that matches the intense, sensory atmosphere of your favorite cities."
+      },
+      {
+        "title": "The Palm-Wine Drinkard",
+        "creator": "Amos Tutuola",
+        "year": 1952,
+        "why": "This surreal and vibrant quest offers the same mythic, larger-than-life scale found in your favorite epic storytelling. Its hallucinatory imagery and bold narrative swings deliver a sensory punch as bright and unexpected as your favorite treats."
+      },
+      {
+        "title": "The House of the Spirits",
+        "creator": "Isabel Allende",
+        "year": 1982,
+        "why": "This sweeping family saga blends sharp social satire with grand, theatrical drama across decades of political upheaval. It mirrors the vivid color, heightened emotions, and powerhouse ambition that drive your favorite artistic experiences."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Beyoncé, Parasite, Circe, Mexico City (loud, colorful, endlessly layered city with incredible food and art), spicy mango (sweet, sour, hot and bright all at once). Recommend me 3 books and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+    "A": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "B": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    },
+    "claudeChat": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null,
+      "note": ""
+    }
+  }
+}

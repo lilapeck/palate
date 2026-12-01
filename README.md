@@ -20,10 +20,10 @@ Before generative AI, linking a song to a city to a novel would have needed hand
 
 A **web app**, built with an AI development agent's help (Claude, in Claude Code). Inside the app, a language model (**Google Gemini's free tier**; I planned Claude but chose not to pay for API credit) does the profile and recommendations.
 
-1. **Add your tastes.** *Built.* Type an item and tag it (movie, TV show, song, artist, book, place, food, other). Palate checks movies and TV against TMDB, music against the iTunes Search API, and books against Open Library, so it knows *which* thing you mean; if several match, you choose. For food, places and "other" there is no catalog, so Palate writes a short description for you, which you can edit or replace with your own. If a lookup finds nothing, it says so and offers the same choice.
+1. **Add your tastes.** *Built.* Type an item and tag it (movie, TV show, song, artist, book, place, food, other). Palate checks movies and TV against TMDB, music against the iTunes Search API, and books against Open Library, so it knows *which* thing you mean; if several match, you choose. For food, places and "other" there is no catalog, so Palate writes a short description for you, which you can edit or replace with your own. Catalog matches get a written description too, and any item missing one has an "Add description" button. If a lookup finds nothing, it says so and offers the same choice.
 2. **Build the taste profile.** *Built.* The model reads the full list and describes the qualities that connect it, each tied to the items it came from, and says how strongly the items connect. If they don't, it is supposed to say so.
-3. **Get recommendations.** *Built.* Pick a category and one of three stops (Familiar, A step further, Unexpected) and get three recommendations by three different creators, each with a "why this fits you" and the items it connects to. Each pick is checked against a real catalog so it isn't invented or in the wrong category.
-4. **Memory.** *Partly built.* Your tastes are saved in your own browser, so they survive a reload. The 👍/👎 feedback that was meant to improve the profile over time was **not built**.
+3. **Get recommendations.** *Built.* Pick a category and one of three stops (Familiar, A step further, Unexpected) and get three recommendations by three different creators, each with a "why this fits you" and the items it connects to. Moving the slider never repeats a pick: Palate skips anything it already showed you for that list. Each pick is checked against a real catalog so it isn't invented or in the wrong category.
+4. **Memory.** *Partly built.* Your tastes are saved in your own browser, so they survive a reload, and you can download your list as a file, upload it again (on another device or browser), or clear it. The 👍/👎 feedback that was meant to improve the profile over time was **not built**.
 
 **Not built** (the "later, if there's time" ideas): the visual taste map, "blend" mode, and Spotify / Letterboxd / Goodreads / Netflix imports. There are also no accounts and no hosting.
 
@@ -42,7 +42,7 @@ What I set out to show, from the proposal:
 
 Every criterion and test case is in [SPEC.md](SPEC.md). Raw outputs, ratings and keys are in [`results/`](results/).
 
-**Automated:** 65 tests pass (`npm test`), using fake Gemini and lookup responses so they run free, offline and repeatably.
+**Automated:** 81 tests pass (`npm test`), using fake Gemini and lookup responses so they run free, offline and repeatably.
 
 **Recognition (live):** "Normal People" found Sally Rooney's book; "Clairo" and "Sofia" found the right music; "Heat" returned five candidates for me to choose from; a made-up title found nothing and went to the description step. Lookups are fuzzy: an invented artist name still returned real artists, so Palate asks you to confirm rather than assuming.
 
@@ -104,7 +104,7 @@ Keys go in `.env`:
 - `GEMINI_API_KEY`: a free key from Google AI Studio. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; bigger models can be slow or busy on the free tier.
 - `TMDB_API_KEY`: a free key from themoviedb.org (movie and TV lookup). Without it, movies and TV fall back to writing a description.
 
-Live checks (real services, use quota; save to `results/`): `npm run live:lookup`, `live:profile`, `live:early-test`, `live:comparison`, `compare:summary`, `live:feedback`, `live:distinct`.
+Live checks (real services, use quota; save to `results/`): `npm run live:lookup`, `live:profile`, `live:early-test`, `live:comparison`, `compare:summary`, `live:feedback`, `live:distinct`, `live:unique`.
 
 ## Decisions, and how I directed the work
 
