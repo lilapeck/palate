@@ -87,10 +87,13 @@
           </label>
           <div class="field grow">
             <span class="field-label">How far to wander</span>
-            <div class="slider">
-              <span class="slider-end">Familiar</span>
-              <input id="slider" type="range" min="0" max="100" value="30" aria-label="Familiar to unexpected">
-              <span class="slider-end">Unexpected</span>
+            <div class="stops">
+              <input id="slider" type="range" min="0" max="100" step="50" value="50" aria-label="How far to wander: familiar, a step further, or unexpected">
+              <div class="stop-labels">
+                <button type="button" data-v="0"><span>Familiar</span><small>close to what you love</small></button>
+                <button type="button" data-v="50"><span>A step further</span><small>new, but same mood</small></button>
+                <button type="button" data-v="100"><span>Unexpected</span><small>a real risk</small></button>
+              </div>
             </div>
           </div>
           <button id="recommend" type="button" class="btn btn-primary">

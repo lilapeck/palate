@@ -67,7 +67,9 @@ test('slider position changes the instructions sent to the model, at both ends',
   assert.match(hi, /UNEXPECTED \(slider 100\/100\)/);
   assert.match(hi, /OUTSIDE what the person already consumes/);
   assert.doesNotMatch(lo, /UNEXPECTED/);
-  assert.match(sliderGuidance(50), /ADJACENT/);
+  assert.match(sliderGuidance(50), /A STEP FURTHER/);
+  // three distinct stops: 0, 50 and 100 each get different instructions
+  assert.equal(new Set([sliderGuidance(0), sliderGuidance(50), sliderGuidance(100)].map((g) => g.split(' ')[0] + g.split(' ')[1])).size, 3);
 });
 
 test('the prompt includes the full list (with manual descriptions) and the profile as fenced data', () => {

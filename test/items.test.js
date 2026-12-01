@@ -56,3 +56,10 @@ test('T2: overlong names and malformed JSON are rejected without a stack trace',
 test('validateItem handles non-objects', () => {
   assert.equal(validateItem(null).ok, false);
 });
+
+test('aiWritten is kept only on manual items that have a description', () => {
+  const { validateItem: v } = require('../lib/items');
+  assert.equal(v({ name: 'sushi', category: 'food', manual: true, description: 'raw fish and rice', aiWritten: true }).item.aiWritten, true);
+  assert.equal(v({ name: 'sushi', category: 'food', manual: true, description: 'raw fish and rice' }).item.aiWritten, undefined);
+  assert.equal(v({ name: 'sushi', category: 'food', aiWritten: true }).item.aiWritten, undefined);
+});

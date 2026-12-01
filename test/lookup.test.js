@@ -32,6 +32,14 @@ test('T5: ambiguous movie title returns several candidates, capped at 5', async 
   assert.equal(r.candidates[1].year, 1991);
 });
 
+test('book lookups can include the author and ask for more candidates', async () => {
+  let seen;
+  const fetchImpl = async (url) => { seen = new URL(url); return { ok: true, status: 200, json: async () => ({ docs: [] }) }; };
+  await lookup({ name: 'The Rings of Saturn', category: 'book', creator: 'W.G. Sebald' }, { fetchImpl, env, limit: 20 });
+  assert.equal(seen.searchParams.get('q'), 'The Rings of Saturn W.G. Sebald');
+  assert.equal(seen.searchParams.get('limit'), '20');
+});
+
 test('TV shows use TMDB tv search and first_air_date', async () => {
   let seen;
   const fetchImpl = async (url) => { seen = url; return { ok: true, status: 200, json: async () => ({ results: [{ id: 1, name: 'Normal People', first_air_date: '2020-04-26' }] }) }; };
@@ -104,4 +112,26 @@ test('GET /api/lookup rejects empty names and bad categories', async () => {
   impl = async () => { throw new Error('should not be called'); };
   assert.equal((await fetch(`${base}/api/lookup?name=&category=movie`)).status, 400);
   assert.equal((await fetch(`${base}/api/lookup?name=Heat&category=podcast`)).status, 400);
+});
+
+test('POST /api/describe returns a description, rejects bad input, and hides internals on failure', async () => {
+  const { createApp: make } = require('../server');
+  const { GeminiError } = require('../lib/gemini');
+  let impl;
+  const srv = make({ describeImpl: (i) => impl(i) }).listen(0);
+  await new Promise((r) => srv.once('listening', r));
+  const url = `http://127.0.0.1:${srv.address().port}/api/describe`;
+  const post = (b) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+  try {
+    impl = async (i) => ({ recognized: true, description: `about ${i.name}` });
+    assert.deepEqual(await (await post({ name: 'sushi', category: 'food' })).json(), { recognized: true, description: 'about sushi' });
+    assert.equal((await post({ name: '', category: 'food' })).status, 400);
+    assert.equal((await post({ name: 'x', category: 'nope' })).status, 400);
+    impl = async () => { throw new GeminiError('Gemini is very busy right now. Please try again in a minute.', 'overloaded'); };
+    const busy = await post({ name: 'sushi', category: 'food' });
+    assert.equal(busy.status, 503);
+    assert.match((await busy.json()).error, /busy/);
+    impl = async () => { throw new Error('boom /Users/x/y.js'); };
+    assert.doesNotMatch(JSON.stringify(await (await post({ name: 'sushi', category: 'food' })).json()), /boom|\.js/);
+  } finally { srv.close(); }
 });

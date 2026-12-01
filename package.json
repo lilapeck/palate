@@ -10,7 +10,8 @@
     "live:profile": "node scripts/live-profile.js",
     "live:early-test": "node scripts/live-early-test.js",
     "live:comparison": "node scripts/live-comparison.js",
-    "compare:summary": "node scripts/compare-summary.js"
+    "compare:summary": "node scripts/compare-summary.js",
+    "live:feedback": "node scripts/live-feedback-checks.js"
   },
   "engines": {
     "node": ">=20"

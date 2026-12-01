@@ -249,3 +249,21 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Three-stop slider ---------- */
+.stops { min-width: 17rem; }
+.stops input[type="range"] { width: 100%; }
+.stop-labels { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .3rem; }
+.stop-labels button { background: none; border: 0; padding: .3rem 0; cursor: pointer; font: inherit; color: var(--gray-text); text-align: center; transition: color .25s var(--ease); }
+.stop-labels button:first-child { text-align: left; }
+.stop-labels button:last-child { text-align: right; }
+.stop-labels span { display: inline-block; font: italic 500 1.15rem/1.2 var(--serif); }
+.stop-labels small { display: block; font-size: .72rem; letter-spacing: .02em; opacity: .85; }
+.stop-labels button:hover { color: var(--ink); }
+.stop-labels button.on { color: var(--ink); }
+.stop-labels button.on span { background: linear-gradient(transparent 70%, var(--rose-tint) 70%); }
+
+/* ---------- Description editor ---------- */
+.editor { margin-top: .9rem; }
+.editor textarea { margin-bottom: .4rem; }
+.editor .loading { padding: .3rem 0; font-size: 1.05rem; }

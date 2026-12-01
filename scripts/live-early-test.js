@@ -9,6 +9,7 @@ const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
 const { buildProfile } = require('../lib/profile');
 const { recommend, sharedTitles } = require('../lib/recommend');
+const { verifyRecommendation } = require('../lib/verify');
 const { validateItem } = require('../lib/items');
 
 (async () => {
@@ -21,8 +22,8 @@ const { validateItem } = require('../lib/items');
   });
   const ranAt = new Date().toISOString();
   const profile = await buildProfile(items);
-  const familiar = await recommend({ items, profile, category, slider: 0 });
-  const unexpected = await recommend({ items, profile, category, slider: 100 });
+  const familiar = await recommend({ items, profile, category, slider: 0 }, { verifyImpl: verifyRecommendation });
+  const unexpected = await recommend({ items, profile, category, slider: 100 }, { verifyImpl: verifyRecommendation });
   const shared = sharedTitles(familiar, unexpected);
 
   const unexpectedIsA = Math.random() < 0.5;

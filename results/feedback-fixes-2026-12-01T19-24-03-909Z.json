@@ -1,0 +1,91 @@
+{
+  "ranAt": "2026-12-01T19:24:03.909Z",
+  "model": "default",
+  "slider": {
+    "0": [
+      {
+        "title": "Norwegian Wood",
+        "creator": "Haruki Murakami",
+        "year": 1987,
+        "verified": true,
+        "why": "This novel captures the exact same quiet heartbreak and cold-weather isolation found in your favorite music. It reads like a long, melancholic confession filled with solitary walks through frosty landscapes and deep emotional vulnerability."
+      },
+      {
+        "title": "Normal People",
+        "creator": "Sally Rooney",
+        "year": 2018,
+        "verified": true,
+        "why": "You will find a familiar brand of sharp self-deprecation and intimate dialogue that mirrors the complex emotional exposure of your favorite television show. It explores fractured relationships with a piercing vulnerability that never slips into sentimentality."
+      }
+    ],
+    "50": [
+      {
+        "title": "Dept. of Speculation",
+        "creator": "Jenny Offill",
+        "year": 2014,
+        "verified": true,
+        "why": "This novel captures the exact kind of fractured, intimate confession found in your favorite music. It balances heartbreaking marital strain with a sharp, self-deprecating wit that keeps the grief grounded and real."
+      },
+      {
+        "title": "The Meadow",
+        "creator": "James Galvin",
+        "year": 1992,
+        "verified": true,
+        "why": "This lyrical book evokes the same cold weather isolation and tactile seasonal landscape as your solitary walks. Its poetic prose reads like a sprawling acoustic arrangement that slowly builds into a rich, melancholic portrait of a place."
+      },
+      {
+        "title": "Winter in Sokcho",
+        "creator": "Elisa Shua Dusapin",
+        "year": 2016,
+        "verified": true,
+        "why": "Set in a chilly, mist-shrouded tourist town, this novel leans heavily into quiet introspection and a sense of emotional drift. You will recognize the crisp, biting air and the unspoken weight of fragile human connections."
+      }
+    ],
+    "100": [
+      {
+        "title": "The Meadow",
+        "creator": "James Galvin",
+        "year": 1992,
+        "verified": true,
+        "why": "This haunting lyrical portrait of an isolated patch of the American West shares the stark, cold-weather isolation of your autumn walks. It captures a profound sense of human transience against an indifferent landscape, mirroring the poetic vulnerability found in your favorite music."
+      },
+      {
+        "title": "The Cost of Living",
+        "creator": "Deborah Levy",
+        "year": 2018,
+        "verified": true,
+        "why": "This sharp, witty memoir slices through domestic heartbreak with a dry, self-deprecating humor that directly mirrors the biting voice of Fleabag. You will find comfort in its intimate confessions of starting over, delivered without an ounce of self-pity."
+      },
+      {
+        "title": "Bluets",
+        "creator": "Maggie Nelson",
+        "year": 2009,
+        "verified": true,
+        "why": "Written as a sequence of piercing prose fragments, this book explores grief and longing with the same late-night confessional intensity found in Phoebe Bridgers. It blends intellectual detachment with raw emotional exposure, capturing a deep, solitary ache."
+      }
+    ]
+  },
+  "describe": {
+    "sushi": {
+      "recognized": true,
+      "description": "Sushi is a Japanese dish of vinegared rice combined with fresh seafood, vegetables, and sometimes tropical fruits. It offers a delicate balance of clean flavors, tender textures, and artistic presentation."
+    },
+    "pasta": {
+      "recognized": true,
+      "description": "Pasta is a versatile staple of Italian cuisine made from unleavened dough, celebrated for its comforting textures and ability to hold rich, savory sauces."
+    },
+    "Copenhagen": {
+      "recognized": true,
+      "description": "Copenhagen is a vibrant Danish capital known for its sleek design, cycling culture, and cozy hygge atmosphere. It blends historic charm with a progressive culinary and artistic scene."
+    },
+    "qzxv blorp yelmoon": {
+      "recognized": false,
+      "description": ""
+    }
+  },
+  "sharedTitles": {
+    "0_vs_50": 0,
+    "50_vs_100": 1,
+    "0_vs_100": 0
+  }
+}

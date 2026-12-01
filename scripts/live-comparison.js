@@ -11,6 +11,7 @@ const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
 const { buildProfile } = require('../lib/profile');
 const { recommend } = require('../lib/recommend');
+const { verifyRecommendation } = require('../lib/verify');
 const { plainPrompt, plainRecommendations, blindShape, alreadyInList } = require('../lib/compare');
 const { validateItem } = require('../lib/items');
 
@@ -27,7 +28,7 @@ const blank = () => ({ fit: null, surprise: null, explanation: null, note: '' })
   });
   const ranAt = new Date().toISOString();
   const profile = await buildProfile(items);
-  const palate = await recommend({ items, profile, category, slider: SLIDER });
+  const palate = await recommend({ items, profile, category, slider: SLIDER }, { verifyImpl: verifyRecommendation });
   const plain = await plainRecommendations(items, category);
   const plainDuplicates = alreadyInList(plain, items);
 

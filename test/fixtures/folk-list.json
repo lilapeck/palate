@@ -1,0 +1,7 @@
+[
+  { "name": "Phoebe Bridgers", "category": "artist" },
+  { "name": "Sufjan Stevens", "category": "artist" },
+  { "name": "Bon Iver", "category": "artist" },
+  { "name": "Fleabag", "category": "tv show" },
+  { "name": "autumn walks", "category": "other", "manual": true, "description": "slow walks among fallen leaves, cold air, wool sweaters" }
+]

@@ -7,8 +7,10 @@ const { lookup, LookupError } = require('./lib/lookup');
 const { buildProfile, MAX_ITEMS } = require('./lib/profile');
 const { GeminiError } = require('./lib/gemini');
 const { recommend, REC_CATEGORIES } = require('./lib/recommend');
+const { verifyRecommendation } = require('./lib/verify');
+const { describeItem } = require('./lib/describe');
 
-function createApp({ lookupImpl = lookup, profileImpl = buildProfile, recommendImpl = recommend } = {}) {
+function createApp({ lookupImpl = lookup, profileImpl = buildProfile, recommendImpl = (a) => recommend(a, { verifyImpl: verifyRecommendation }), describeImpl = describeItem } = {}) {
   const app = express();
   app.use(express.json({ limit: '50kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
@@ -31,6 +33,18 @@ function createApp({ lookupImpl = lookup, profileImpl = buildProfile, recommendI
     } catch (err) {
       const message = err instanceof LookupError ? err.message : 'Lookup failed.';
       res.status(503).json({ error: message });
+    }
+  });
+
+  // Writes a short description for an item that has no catalog (food, place, other) or was not found.
+  app.post('/api/describe', async (req, res) => {
+    const check = validateItem(req.body);
+    if (!check.ok) return res.status(400).json({ error: check.error });
+    try {
+      res.json(await describeImpl(check.item));
+    } catch (err) {
+      const plain = err instanceof GeminiError;
+      res.status(503).json({ error: plain ? err.message : 'Could not write a description.' });
     }
   });
 

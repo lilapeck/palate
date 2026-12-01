@@ -147,3 +147,8 @@ test('T17: model failures become a plain 503 with no key, stack or internals', a
   assert.equal(res.status, 503);
   assert.doesNotMatch(text, /SECRET|\.js|boom/);
 });
+
+test('AI-written descriptions are labeled as written by Palate in the prompt', () => {
+  const p = buildPrompt([{ name: 'sushi', category: 'food', manual: true, description: 'rice and fish', aiWritten: true }, items[0], items[1]]);
+  assert.match(p, /1\. \[food\] sushi — description written by Palate: rice and fish/);
+});

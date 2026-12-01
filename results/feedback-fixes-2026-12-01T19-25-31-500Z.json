@@ -1,0 +1,98 @@
+{
+  "ranAt": "2026-12-01T19:25:31.500Z",
+  "model": "default",
+  "slider": {
+    "0": [
+      {
+        "title": "Normal People",
+        "creator": "Sally Rooney",
+        "year": 2018,
+        "verified": true,
+        "why": "This novel captures the same agonizing vulnerability and messy romantic communication that defines your favorite television and music. It traces how two people can deeply love each other while remaining fundamentally isolated by their own emotional defenses."
+      },
+      {
+        "title": "Milk and Honey",
+        "creator": "Rupi Kaur",
+        "year": 2014,
+        "verified": true,
+        "why": "These raw, devastating confessional poems strip away artifice to sit quietly in the pain of heartbreak and healing. They echo the intimate, late-night emotional register of your favorite acoustic records."
+      },
+      {
+        "title": "The Bell Jar",
+        "creator": "Sylvia Plath",
+        "year": 1963,
+        "verified": true,
+        "why": "Plath's semi-autobiographical masterpiece uses sharp wit and unflinching honesty to navigate depression and emotional isolation. It explores the feeling of watching your own life fall apart with the same cold clarity you find in your favorite autumn walks."
+      }
+    ],
+    "50": [
+      {
+        "title": "Dept. of Speculation",
+        "creator": "Jenny Offill",
+        "year": 2014,
+        "verified": true,
+        "why": "This novel captures the same fragmented, witty self-examination found in your favorite television show and devastating confessionals. It uses sharp, defensive humor to process the slow unraveling of a relationship against a chilly urban backdrop."
+      },
+      {
+        "title": "The Meadow",
+        "creator": "James Galvin",
+        "year": 1992,
+        "verified": true,
+        "why": "The stark, cold landscape of this poetic book mirrors the isolated atmosphere of your favorite winter-tinged indie folk albums and autumn walks. It dwells quietly in the passage of time and the beauty of things falling apart."
+      },
+      {
+        "title": "Playback",
+        "creator": "Raymond Chandler",
+        "year": 1958,
+        "verified": true,
+        "why": "This noir novel brings a sharp, cynical wit and a chilly physical setting that match your taste for defensive humor and tactile seasonal melancholy. It observes human isolation with a detached yet deeply atmospheric lens."
+      }
+    ],
+    "100": [
+      {
+        "title": "The Meadow",
+        "creator": "James Galvin",
+        "year": 1992,
+        "verified": true,
+        "why": "This poetic chronicle of an isolated landscape captures the same tactile, freezing atmosphere as your autumn walks and the haunting acoustics of Bon Iver. It looks at human endurance and quiet decay through the lens of a harsh, cold terrain that feels remarkably close to home."
+      },
+      {
+        "title": "The Cost of Living",
+        "creator": "Deborah Levy",
+        "year": 2018,
+        "verified": true,
+        "why": "You will find the same sharp, defensive wit and devastating confessionals here that make Fleabag so compelling. It examines the messy reality of emotional isolation and mid-life dismantling with a brilliant refusal to offer easy consolations."
+      },
+      {
+        "title": "The Snows of Yesteryear",
+        "creator": "Gregor von Rezzori",
+        "year": 1989,
+        "verified": true,
+        "why": "This memoir uses biting self-examination and atmospheric, chilly European settings to process the lingering weight of the past. It shares the same delicate emotional register of romantic regret and quiet melancholy found in Phoebe Bridgers and Sufjan Stevens."
+      }
+    ]
+  },
+  "describe": {
+    "sushi": {
+      "recognized": true,
+      "description": "Sushi is a delicate Japanese dish of vinegared rice paired with fresh seafood and vegetables. It offers a clean, savory taste and a harmonious contrast of soft and firm textures."
+    },
+    "pasta": {
+      "recognized": true,
+      "description": "Pasta is a versatile staple of Italian cuisine made from unleavened dough, celebrated for its comforting textures and ability to absorb rich, savory sauces."
+    },
+    "Copenhagen": {
+      "recognized": true,
+      "description": "Copenhagen is a vibrant Danish capital known for its sleek modernist design, cozy hygge culture, and picturesque canals. It offers a relaxed yet sophisticated urban pace rooted in world-class culinary innovation."
+    },
+    "qzxv blorp yelmoon": {
+      "recognized": false,
+      "description": ""
+    }
+  },
+  "sharedTitles": {
+    "0_vs_50": 0,
+    "50_vs_100": 1,
+    "0_vs_100": 0
+  }
+}

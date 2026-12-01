@@ -62,7 +62,7 @@ function render() {
   list.replaceChildren(...tastes.map((t, i) => {
     const detail = t.match
       ? [t.match.creator, t.match.year].filter(Boolean).join(', ')
-      : t.manual ? `described manually: ${t.description}` : '';
+      : t.manual ? `${t.aiWritten ? 'written by Palate' : 'described manually'}: ${t.description}` : '';
     const label = el('div', {}, el('span', { className: 'taste-name' }, t.name), el('span', { className: 'tag' }, t.category));
     if (detail) label.append(el('div', { className: 'detail' }, detail));
     const remove = el('button', { type: 'button', className: 'btn btn-ghost' }, icon('x'), 'Remove');
@@ -102,24 +102,54 @@ function showChoices(pending, candidates) {
     return b;
   });
   const none = el('button', { type: 'button', textContent: 'None of these: I’ll describe it myself' });
-  none.addEventListener('click', () => showDescribe(pending, 'No problem. Add a short description instead.'));
+  none.addEventListener('click', () => showDescribe(pending, 'No problem. Let Palate write a description, or write your own.'));
   step.replaceChildren(
     el('p', {}, candidates.length === 1 ? `Is this "${pending.name}"?` : `Which one is "${pending.name}"?`),
     ...buttons, none);
 }
 
-function showDescribe(pending, intro) {
+function showDescribe(pending, intro, { autoWrite = false } = {}) {
+  let aiWritten = false;
   const box = el('textarea', { id: 'description', rows: 3, maxLength: 300, placeholder: 'A short description, e.g. "quiet indie folk, feels like a rainy Sunday"' });
   box.setAttribute('aria-label', 'Description');
+  box.addEventListener('input', () => { aiWritten = false; }); // once edited, it is the user's own wording
+  const status = el('div', { className: 'detail', role: 'status' });
   const saveBtn = el('button', { type: 'button', textContent: 'Save with description' });
   saveBtn.addEventListener('click', () => {
     message.textContent = '';
-    saveItem({ ...pending, manual: true, description: box.value });
+    saveItem({ ...pending, manual: true, description: box.value, aiWritten });
   });
   const cancel = el('button', { type: 'button', textContent: 'Cancel' });
   cancel.addEventListener('click', () => { step.replaceChildren(); message.textContent = ''; });
-  step.replaceChildren(el('p', {}, intro), box, el('div', { className: 'row' }, saveBtn, cancel));
-  box.focus();
+  const editor = el('div', { className: 'editor', hidden: true }, box, status, el('div', { className: 'row' }, saveBtn, cancel));
+
+  async function writeForMe() {
+    aiBtn.disabled = true;
+    editor.hidden = false;
+    status.replaceChildren(loading('Writing a description\u2026'));
+    let result;
+    try { result = await api('/api/describe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: pending.name, category: pending.category }) }); }
+    catch { result = { ok: false, data: { error: 'Could not reach the Palate server.' } }; }
+    aiBtn.disabled = false;
+    if (result.ok && result.data.recognized) {
+      box.value = result.data.description;
+      aiWritten = true;
+      status.textContent = 'Written by Palate. Change it if it\u2019s off, then save.';
+    } else {
+      aiWritten = false;
+      status.textContent = result.ok
+        ? 'Palate isn\u2019t sure what that is. Please describe it yourself.'
+        : `${result.data.error || 'Could not write a description.'} You can write your own.`;
+    }
+    box.focus();
+  }
+
+  const aiBtn = el('button', { type: 'button', textContent: 'Write it for me' });
+  aiBtn.addEventListener('click', writeForMe);
+  const ownBtn = el('button', { type: 'button', textContent: 'I\u2019ll write my own' });
+  ownBtn.addEventListener('click', () => { aiWritten = false; box.value = ''; status.textContent = ''; editor.hidden = false; box.focus(); });
+  step.replaceChildren(el('p', {}, intro), el('div', { className: 'row' }, aiBtn, ownBtn), editor);
+  if (autoWrite) writeForMe();
 }
 
 form.addEventListener('submit', async (e) => {
@@ -135,16 +165,16 @@ form.addEventListener('submit', async (e) => {
     pending.name = check.data.item.name;
 
     if (NO_LOOKUP.includes(pending.category)) {
-      showDescribe(pending, `Palate can't look up ${pending.category === 'other' ? 'this kind of item' : pending.category + 's'}. Add a short description so it knows what you mean.`);
+      showDescribe(pending, `There's no catalog for ${pending.category === 'other' ? 'this kind of item' : pending.category + 's'}, so Palate will write a short description for you. Change it if it's off, or write your own.`, { autoWrite: true });
       return;
     }
     const found = await api(`/api/lookup?${new URLSearchParams(pending)}`);
     if (!found.ok) {
-      showDescribe(pending, `${found.data.error || 'Lookup failed.'} Your list is safe. You can describe it yourself instead.`);
+      showDescribe(pending, `${found.data.error || 'Lookup failed.'} Your list is safe. Let Palate write a description, or write your own.`);
     } else if (found.data.status === 'found') {
       showChoices(pending, found.data.candidates);
     } else {
-      showDescribe(pending, `Couldn't recognize "${pending.name}". Add a short description so Palate knows what it is.`);
+      showDescribe(pending, `Couldn't find "${pending.name}" in the catalog. Let Palate write a description, or write your own.`);
     }
   } catch {
     message.textContent = 'Could not reach the Palate server.';
@@ -191,11 +221,11 @@ buildBtn.addEventListener('click', async () => {
 
 recCategory.replaceChildren(...REC_CATEGORIES.map((c) => new Option(c, c)));
 
-function sliderLabel(n) { return n <= 25 ? 'familiar' : n <= 60 ? 'adjacent' : 'unexpected'; }
+function sliderLabel(n) { return n <= 25 ? 'familiar' : n <= 75 ? 'a step further' : 'unexpected'; }
 
 function showRecs(recs, n) {
   recsBox.replaceChildren(
-    el('p', { className: 'wander' }, `Wandering: ${sliderLabel(n)} (${n} of 100)`),
+    el('p', { className: 'wander' }, `Wandering: ${sliderLabel(n)}`),
     el('div', { className: 'rec-grid' }, ...recs.map((r, i) => el('article', { className: 'rec' },
       el('div', { className: 'rec-top' }, el('span', { className: 'tag' }, r.category), el('span', { className: 'rec-no' }, `No. ${i + 1}`)),
       el('h3', {}, r.title),
@@ -226,8 +256,14 @@ recommendBtn.addEventListener('click', async () => {
   }
 });
 
-function paintSlider() { slider.style.setProperty('--pct', `${slider.value}%`); }
+function paintSlider() {
+  slider.style.setProperty('--pct', `${slider.value}%`);
+  for (const b of document.querySelectorAll('.stop-labels button')) b.classList.toggle('on', b.dataset.v === slider.value);
+}
 slider.addEventListener('input', paintSlider);
+for (const b of document.querySelectorAll('.stop-labels button')) {
+  b.addEventListener('click', () => { slider.value = b.dataset.v; paintSlider(); });
+}
 paintSlider();
 
 async function init() {
