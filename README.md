@@ -1,6 +1,8 @@
 # Palate
 
-*AI 1010 final project proposal: Lila Peck*
+*AI 1010 final project: Lila Peck*
+
+**Status (Dec 1, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
 
 ## The ambition
 
@@ -8,7 +10,7 @@ Every app I use knows one slice of my taste. Spotify knows my music, Netflix kno
 
 You type in things like *Clairo*, *The Social Network*, *Normal People*, matcha, Copenhagen, and rainy days. Palate figures out the less obvious thread connecting them, something like *"intimate, understated, a little nostalgic, makes ordinary life feel cinematic"*, and turns that into a **taste profile**. Then you choose what you want (a movie, a book, an artist, a place, food, or something random) and it recommends things that fit the profile, not just things similar to one item.
 
-It's for people like me, who have a strong sense of what they like but find that recommendation algorithms keep feeding them more of the same. **The stretch** is getting AI to recommend something *outside* what you already consume and still explain the hidden connection convincingly. A "surprise me" slider lets you move from *familiar* (almost guaranteed to like it) to *unexpected* (take a risk).
+It's for people like me, who have a strong sense of what they like but find that recommendation algorithms keep feeding them more of the same. **The stretch** is getting AI to recommend something *outside* what you already consume and still explain the hidden connection convincingly. A slider lets you move from *familiar* (almost guaranteed to like it) to *unexpected* (take a risk).
 
 ## The opportunity
 
@@ -16,31 +18,101 @@ Before generative AI, linking a song to a city to a novel would have needed hand
 
 ## The approach
 
-A **web app** that anyone with the link can use, built with Claude's help:
+A **web app**, built with an AI development agent's help (Claude, in Claude Code). Inside the app, a language model (**Google Gemini's free tier**; I planned Claude but chose not to pay for API credit) does the profile and recommendations.
 
-1. **Add your tastes.** Type an item and tag it (movie, TV show, song, artist, book, place, food, other). Palate checks it against existing databases so it knows *which* thing you mean. Free lookup services like the iTunes Search API or TMDB cover music, movies, and TV, and Open Library covers books. If it can't find the item, it says so and lets you add a short description yourself.
-2. **Build the taste profile.** Claude reads the full set and describes the qualities that connect them.
-3. **Get recommendations.** Pick a category and a spot on the familiar ↔ unexpected slider, and get a few recommendations, each with a "why this fits you."
-4. **Memory.** Palate remembers your tastes and your 👍/👎 on recommendations, so the profile improves over time.
+1. **Add your tastes.** *Built.* Type an item and tag it (movie, TV show, song, artist, book, place, food, other). Palate checks movies and TV against TMDB, music against the iTunes Search API, and books against Open Library, so it knows *which* thing you mean; if several match, you choose. For food, places and "other" there is no catalog, so Palate writes a short description for you, which you can edit or replace with your own. If a lookup finds nothing, it says so and offers the same choice.
+2. **Build the taste profile.** *Built.* The model reads the full list and describes the qualities that connect it, each tied to the items it came from, and says how strongly the items connect. If they don't, it is supposed to say so.
+3. **Get recommendations.** *Built.* Pick a category and one of three stops (Familiar, A step further, Unexpected) and get three recommendations by three different creators, each with a "why this fits you" and the items it connects to. Each pick is checked against a real catalog so it isn't invented or in the wrong category.
+4. **Memory.** *Partly built.* Your tastes are saved in your own browser, so they survive a reload. The 👍/👎 feedback that was meant to improve the profile over time was **not built**.
 
-Later, if there's time: a visual map of your tastes with lines showing the connections, a "blend" mode that finds something two friends would both like, and optional imports, such as connecting Spotify or uploading a Letterboxd, Goodreads, or Netflix history export, so you don't have to type everything in.
+**Not built** (the "later, if there's time" ideas): the visual taste map, "blend" mode, and Spotify / Letterboxd / Goodreads / Netflix imports. There are also no accounts and no hosting.
 
-**Early test:** before building most of the interface, run my own list through the profile + recommendation step and see whether the "unexpected" picks are actually interesting and the explanations hold up.
+**Early test:** I ran my own list through profile + recommendations at both ends of the slider before most of the interface existed (`npm run live:early-test`). Results below.
 
 ## The evidence
 
+What I set out to show, from the proposal:
+
 - **Success looks like:** given a mixed list, the profile describes something real rather than vague praise. I like most of the "familiar" recommendations, and at least some of the "unexpected" ones are things I wouldn't have found but am glad to see, with explanations I find convincing. Typed items are recognized correctly, and unknown ones are handled gracefully.
-- **Comparison:** the same request to plain Claude ("recommend me a book, I like X, Y, Z") without Palate's taste profile and structure. I'll also look at what a single-category recommender suggests for the same inputs.
-- **A case that could expose weakness:** a list with little in common (e.g. horror movies, jazz, Tokyo, streetwear), where the model may invent a connection that isn't there. Another is an ambiguous or obscure item it can't look up. I also want to test whether the "unexpected" end really is different or just relabels the familiar picks.
-- **Who judges:** me, and a few friends trying it with their own lists.
+- **Comparison:** the same request to a plain model ("recommend me a book, I like X, Y, Z") without Palate's taste profile and structure.
+- **A case that could expose weakness:** a list with little in common (horror movies, jazz, Tokyo, streetwear), an obscure item it can't look up, and whether the "unexpected" end really differs from the familiar one.
+- **Who judges:** me. (I planned a few friends too; that didn't happen.)
 
-## Time
+## What the tests showed
 
-About 3 weeks until December 11, at roughly 8 hours a week.
+Every criterion and test case is in [SPEC.md](SPEC.md). Raw outputs, ratings and keys are in [`results/`](results/).
 
-## Questions for the consult
+**Automated:** 65 tests pass (`npm test`), using fake Gemini and lookup responses so they run free, offline and repeatably.
 
-1. **Letting other people use it:** if I put it online, every visitor's request costs money through my Claude API key. What's a sensible way to handle that for a class project (a usage limit, a shared course key, or a demo with a few test users)?
-2. **Memory:** is saving tastes in the browser enough, or do I need real user accounts?
-3. **Scope:** with ~24 hours, should I push for the surprise slider or the visual taste map first?
-4. **Evaluating "taste":** how do I test whether recommendations are *good* when quality is subjective?
+**Recognition (live):** "Normal People" found Sally Rooney's book; "Clairo" and "Sofia" found the right music; "Heat" returned five candidates for me to choose from; a made-up title found nothing and went to the description step. Lookups are fuzzy: an invented artist name still returned real artists, so Palate asks you to confirm rather than assuming.
+
+**Does "unexpected" really differ from "familiar"?** Yes, in this test. On three lists, the slider's two ends shared **0 titles**, and in a blind side-by-side I picked the unexpected set correctly **3 out of 3 times**, each time naming a pick I was glad to see (*Chungking Express*, *The Rings of Saturn*, *Cure*). Caveats: one judge, three lists, and the unexpected set happened to be "B" every time.
+
+**The hard case (a list with nothing in common):** the profile did say the connection was **weak** and split the items into separate groups instead of inventing one theme. But its summary sentence still reached for a loose shared theme ("absolute focus"), so it's a partial pass, not a clean one.
+
+**Palate vs plain Gemini (my ratings, 1 to 5, three lists, blind):**
+
+| | Fit | Surprise | Explanation |
+| --- | --- | --- | --- |
+| Palate | 4.00 | 4.00 | 4.67 |
+| Plain Gemini (same model, one-line prompt) | 4.33 | 3.67 | 4.33 |
+
+Palate won one list and two tied. The gaps are at most 0.33 points, which on three lists and one judge I can't tell from noise. Palate was slightly more surprising and better explained; plain Gemini fit me slightly better. On the hard list, both gave two of the same three movies. The planned comparison with the claude.ai chat was **not completed**: no answers were pasted, so it is excluded. One of the three lists is a made-up person, so its "fit" ratings are weaker evidence. This comparison used the middle slider stop with the wording from before the redesign below.
+
+**What using the site turned up (all fixed, see [`results/user-testing-2026-12-01.md`](results/user-testing-2026-12-01.md)):**
+1. A "book" recommendation was an album (*Either/Or* by Elliott Smith). Cause: the app trusted the model's own category label. Fix: picks are now checked against real catalogs, and my first fix still let the case through because a catalog entry with no author counted as a match. Real data exposed that, and the mocked tests did not.
+2. The slider needed three clearly different stops, so it now snaps to three, with a rewritten middle band.
+3. Having to describe sushi or pasta felt like a chore, so Palate now writes the description and I can edit it.
+4. Two of the three picks were by the same artist. Cause: the duplicate check only compared titles. Fix: three different creators are now required. Across 9 live sets afterwards, none repeated a creator.
+
+## Limits and what is unresolved
+
+- **Recommendations can still be wrong or thin.** The catalog check only covers movies, TV, books and artists. Places and food are not verified. It can wrongly reject a real book filed under another title (Sebald's *The Rings of Saturn* is listed under its German name), which makes Palate choose a replacement. Rarely it returns only two picks, or says it couldn't confirm the picks and asks you to try again.
+- **The profile can be generic.** On my own list every quality cited real items from my list, but the wording leaned on stock phrasing ("modern melancholy"). Whether it feels like *me* is my call, and I haven't recorded that judgment yet.
+- **The evidence is small:** one judge (me), three lists per test, no friends' lists, one made-up list. The A/B runs came out "B" every time, which is probably luck but I can't rule out something odd in the shuffle.
+- **Older results predate the fixes.** The early test and the Palate-vs-plain comparison were run before catalog checking, the three-stop slider and the different-creators rule, and they haven't been rerun.
+- **Not online.** Putting it on the web would need a host, a per-visitor limit, and someone's API quota. I decided to keep it local and demo from my laptop.
+- **Privacy and cost:** the whole list is sent to Google Gemini and the lookup services each time. Google may use free-tier prompts to improve its products, so I only use my own or fictional lists. The free tier is rate limited and sometimes returns "high demand," so the app retries a couple of times and then shows a plain message.
+- **Tested in one browser** (the built-in preview), not Safari or Firefox.
+
+## How to try it
+
+Needs Node 20 or newer.
+
+```bash
+git clone https://github.com/vanderbilt-ai-studies/palate.git
+cd palate
+npm install
+cp .env.example .env     # then add your own keys (below); never commit .env
+npm start                # http://localhost:3000
+npm test                 # automated tests, no network, no cost
+```
+
+Keys go in `.env`:
+- `GEMINI_API_KEY`: a free key from Google AI Studio. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; bigger models can be slow or busy on the free tier.
+- `TMDB_API_KEY`: a free key from themoviedb.org (movie and TV lookup). Without it, movies and TV fall back to writing a description.
+
+Live checks (real services, use quota; save to `results/`): `npm run live:lookup`, `live:profile`, `live:early-test`, `live:comparison`, `compare:summary`, `live:feedback`, `live:distinct`.
+
+## Decisions, and how I directed the work
+
+I worked from a written plan rather than asking for the whole app at once:
+
+- [SPEC.md](SPEC.md): the user need, sources, boundaries, and observable acceptance criteria (AC1 to AC10) tied to test cases (T1 to T20), including my comparison and hard cases.
+- [CLAUDE.md](CLAUDE.md): short guidance for the development agent: how to run and test, what not to change, never touch keys, and to stop and ask when blocked or when a decision is mine.
+- Four bounded issues for the core path, each with acceptance criteria and a stop condition: [#1 add and tag tastes](https://github.com/vanderbilt-ai-studies/palate/issues/1), [#2 recognize or describe](https://github.com/vanderbilt-ai-studies/palate/issues/2), [#3 taste profile](https://github.com/vanderbilt-ai-studies/palate/issues/3), [#4 recommendations and slider](https://github.com/vanderbilt-ai-studies/palate/issues/4). For each, the agent built it, ran real tests, and showed me the evidence; I reviewed before anything was committed.
+
+Decisions I made: Node + Express with plain HTML/JS; tastes in the browser only (no accounts); local only for now; **Gemini free tier instead of paying for Claude**; the editorial visual redesign; checking recommendations against real catalogs; and judging and rating the outputs myself. Problems I found while using the site became fixes with evidence, not silent patches.
+
+## Questions I started with, and where I landed
+
+1. **Letting other people use it:** I kept it local, with my key on my own machine only, and used the free Gemini tier so a mistake costs nothing. Hosting would also need a per-visitor limit.
+2. **Memory:** the browser is enough for now (tastes survive a reload). No accounts. Feedback-driven memory wasn't built.
+3. **Scope:** I built the slider (now three stops) and not the taste map.
+4. **Evaluating "taste":** blind A/B sets, my 1 to 5 ratings on fit, surprise and explanation with a note each, hard cases on purpose, and keeping failures in `results/`.
+
+## Credits, sources and AI use
+
+- **Built with AI:** Claude (Claude Code) was my development agent for the specification, issues, code, tests and this README, under my direction and review. **Inside the app,** Google Gemini writes the profiles, recommendations and descriptions.
+- **Data:** movie and TV data from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Music data from the iTunes Search API. Book data from [Open Library](https://openlibrary.org). Fonts: Cormorant Garamond and DM Sans via Google Fonts.
+- **People's information:** tests and results use my own list or fictional ones. No friends' lists are stored in this repo.
