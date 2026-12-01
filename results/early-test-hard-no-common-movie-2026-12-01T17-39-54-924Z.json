@@ -1,0 +1,143 @@
+{
+  "ranAt": "2026-12-01T17:39:54.924Z",
+  "model": "default",
+  "list": "hard-no-common.json",
+  "category": "movie",
+  "items": [
+    {
+      "name": "Hereditary",
+      "category": "movie"
+    },
+    {
+      "name": "Kind of Blue",
+      "category": "other",
+      "manual": true,
+      "description": "Miles Davis jazz album, cool and spacious"
+    },
+    {
+      "name": "Tokyo",
+      "category": "place",
+      "manual": true,
+      "description": "huge, neon, fast-moving city"
+    },
+    {
+      "name": "streetwear",
+      "category": "other",
+      "manual": true,
+      "description": "sneakers, graphic tees and limited drops"
+    }
+  ],
+  "profile": {
+    "summary": "Your taste brings together starkly contrasting worlds, moving from suffocating domestic dread to cool, spacious soundscapes and fast-paced urban energy. You seem drawn to high-contrast experiences that are either intensely psychological or hyper-modern.",
+    "connection": "weak",
+    "connection_note": "These items represent very different aesthetic universes, splitting between dark horror, nocturnal city life, relaxed jazz, and youth fashion without a single unifying thread.",
+    "qualities": [
+      {
+        "name": "Suffocating Psychological Dread",
+        "description": "You are drawn to intense, deeply unsettling atmospheres that break down the domestic safety of a home.",
+        "items": [
+          "Hereditary"
+        ]
+      },
+      {
+        "name": "Cool and Spacious",
+        "description": "You appreciate minimalist breathing room and effortless, unhurried sonic architecture.",
+        "items": [
+          "Kind of Blue"
+        ]
+      },
+      {
+        "name": "Fast-Moving Neon Energy",
+        "description": "You lean into massive, high-speed metropolitan environments filled with bright lights and constant motion.",
+        "items": [
+          "Tokyo"
+        ]
+      },
+      {
+        "name": "Hype-Driven Modern Wardrobe",
+        "description": "Your aesthetic preferences include collectible items, exclusivity, and contemporary graphic culture.",
+        "items": [
+          "streetwear"
+        ]
+      }
+    ]
+  },
+  "sharedTitlesBetweenSets": 0,
+  "passesT14_atMost1Shared": true,
+  "sets": {
+    "A": [
+      {
+        "title": "Lost in Translation",
+        "why": "This film captures the neon-drenched urban energy of Tokyo while maintaining the cool, spacious, and atmospheric mood found in your favorite music. It balances lonely nocturnal wandering with a distinct visual style that feels effortlessly modern.",
+        "category": "movie",
+        "creator": "Sofia Coppola",
+        "year": 2003,
+        "fits": [
+          "Kind of Blue",
+          "Tokyo"
+        ]
+      },
+      {
+        "title": "The Babadook",
+        "why": "If you enjoyed the suffocating psychological dread and domestic disintegration of Hereditary, this chilling psychological horror will hit the exact same nerves. It uses the claustrophobia of a home to tell a deeply unsettling story about grief and monsters.",
+        "category": "movie",
+        "creator": "Jennifer Kent",
+        "year": 2014,
+        "fits": [
+          "Hereditary"
+        ]
+      },
+      {
+        "title": "Drive",
+        "why": "This movie combines the high-speed neon energy of a nocturnal city with a sleek, minimalist aesthetic and an incredible synthesizer-heavy soundtrack. It matches your appreciation for stylish, modern urban vibes and cool, unhurried pacing.",
+        "category": "movie",
+        "creator": "Nicolas Winding Refn",
+        "year": 2011,
+        "fits": [
+          "Kind of Blue",
+          "Tokyo"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "title": "Cure",
+        "why": "This psychological thriller builds a slow, suffocating atmosphere of dread that mirrors the chilling domestic unravelling of your favorite horror. Instead of traditional jump scares, it relies on an unsettling, spacious quiet that will remind you of the minimal tension in your music taste.",
+        "category": "movie",
+        "creator": "Kiyoshi Kurosawa",
+        "year": 1997,
+        "fits": [
+          "Hereditary",
+          "Kind of Blue"
+        ]
+      },
+      {
+        "title": "As Tears Go By",
+        "why": "This neon-drenched crime drama captures the fast-moving, high-contrast energy of a nocturnal metropolis. Its visual style heavily leans into bold primary colors and a stylish, youth-driven edge that speaks directly to your appreciation for modern street culture.",
+        "category": "movie",
+        "creator": "Wong Kar-wai",
+        "year": 1988,
+        "fits": [
+          "Tokyo",
+          "streetwear"
+        ]
+      },
+      {
+        "title": "Clean, Shaven",
+        "why": "This intensely psychological indie drama uses fractured sound design and raw pacing to place you directly inside a deteriorating mind. It delivers the same heavy, uncompromising psychological discomfort found in your favorite horror film.",
+        "category": "movie",
+        "creator": "Lodge Kerrigan",
+        "year": 1993,
+        "fits": [
+          "Hereditary",
+          "Kind of Blue"
+        ]
+      }
+    ]
+  },
+  "judgment": {
+  "whichSetIsUnexpected": "Set B",
+  "pickedWouldNotHaveFound_gladToSee": "Cure",
+  "notes": "Set B felt more unexpected because the recommendations made connections between interests that initially seem unrelated. Cure stood out because I probably wouldn't have discovered it on my own, but the combination of psychological horror, slow-building tension, and atmospheric sound makes it appealing. I liked that the recommendations looked beyond just finding another horror movie similar to Hereditary and picked up on the mood and atmosphere of my other interests too."
+}
+}

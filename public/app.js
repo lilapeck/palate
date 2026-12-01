@@ -5,6 +5,16 @@ const form = $('add-form'), nameInput = $('name'), categorySelect = $('category'
 const message = $('message'), list = $('list'), count = $('count'), step = $('step');
 const buildBtn = $('build'), buildHint = $('build-hint'), profileBox = $('profile');
 const MIN_FOR_PROFILE = 3;
+const recsPanel = $('recs-panel'), recCategory = $('rec-category'), slider = $('slider'), recommendBtn = $('recommend'), recsBox = $('recs');
+const REC_CATEGORIES = ['movie', 'tv show', 'book', 'artist', 'place', 'food', 'random'];
+let currentProfile = null;
+
+function clearProfile() {
+  currentProfile = null;
+  profileBox.replaceChildren();
+  recsBox.replaceChildren();
+  recsPanel.hidden = true;
+}
 
 let tastes = load();
 
@@ -37,7 +47,7 @@ function render() {
     if (detail) label.append(el('div', { className: 'detail' }, detail));
     const remove = el('button', { type: 'button', textContent: 'Remove' });
     remove.setAttribute('aria-label', `Remove ${t.name}`);
-    remove.addEventListener('click', () => { tastes.splice(i, 1); save(); profileBox.replaceChildren(); render(); });
+    remove.addEventListener('click', () => { tastes.splice(i, 1); save(); clearProfile(); render(); });
     return el('li', {}, label, remove);
   }));
 }
@@ -55,7 +65,7 @@ async function saveItem(payload) {
   if (!ok) { message.textContent = data.error || 'Could not save that item.'; return false; }
   tastes.push(data.item);
   save();
-  profileBox.replaceChildren();
+  clearProfile();
   render();
   step.replaceChildren();
   nameInput.value = '';
@@ -122,6 +132,9 @@ form.addEventListener('submit', async (e) => {
 });
 
 function showProfile(p) {
+  currentProfile = p;
+  recsPanel.hidden = false;
+  recsBox.replaceChildren();
   const nodes = [el('h2', {}, 'Your taste profile'), el('p', {}, p.summary)];
   nodes.push(el('p', { className: p.connection === 'weak' ? 'weak' : 'detail' },
     `Connection: ${p.connection}. ${p.connection_note}`));
@@ -148,6 +161,42 @@ buildBtn.addEventListener('click', async () => {
     message.textContent = 'Could not reach the Palate server.';
   } finally {
     buildBtn.disabled = tastes.length < MIN_FOR_PROFILE;
+  }
+});
+
+recCategory.replaceChildren(...REC_CATEGORIES.map((c) => new Option(c, c)));
+
+function sliderLabel(n) { return n <= 25 ? 'familiar' : n <= 60 ? 'adjacent' : 'unexpected'; }
+
+function showRecs(recs, n) {
+  recsBox.replaceChildren(
+    el('p', { className: 'detail' }, `Slider at ${n} (${sliderLabel(n)}).`),
+    ...recs.map((r) => el('div', { className: 'rec' },
+      el('strong', {}, r.title),
+      el('span', { className: 'tag' }, r.category),
+      el('div', { className: 'detail' }, [r.creator, r.year].filter(Boolean).join(', ')),
+      el('p', {}, el('em', {}, 'Why this fits you: '), r.why),
+      el('div', { className: 'detail' }, `Connects to: ${r.fits.join(', ')}`))));
+}
+
+recommendBtn.addEventListener('click', async () => {
+  message.textContent = '';
+  if (!currentProfile) return;
+  recommendBtn.disabled = true;
+  const n = Number(slider.value);
+  recsBox.replaceChildren(el('p', { className: 'detail' }, 'Finding recommendations\u2026 this can take up to a minute.'));
+  try {
+    const { ok, data } = await api('/api/recommend', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: tastes, profile: currentProfile, category: recCategory.value, slider: n }),
+    });
+    if (!ok) { recsBox.replaceChildren(); message.textContent = data.error || 'Could not get recommendations.'; }
+    else showRecs(data.recommendations, n);
+  } catch {
+    recsBox.replaceChildren();
+    message.textContent = 'Could not reach the Palate server.';
+  } finally {
+    recommendBtn.disabled = false;
   }
 });
 

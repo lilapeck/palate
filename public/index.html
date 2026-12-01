@@ -20,6 +20,9 @@
     #profile { margin: 1rem 0; }
     #profile .quality { border-left: 3px solid #ccc; padding-left: .8rem; margin: .8rem 0; }
     #profile .weak { background: #fff6e5; padding: .5rem .8rem; }
+    .slider { display: flex; align-items: center; gap: .6rem; margin: .8rem 0; }
+    .slider input { flex: 1; }
+    .rec { border: 1px solid #ddd; border-radius: 8px; padding: .6rem .9rem; margin: .8rem 0; }
     footer { margin-top: 3rem; font-size: .8rem; color: #666; }
     li { display: flex; justify-content: space-between; align-items: center; padding: .4rem 0; border-bottom: 1px solid #eee; }
   </style>
@@ -40,6 +43,19 @@
     <button id="build" type="button" disabled>Build my profile</button>
     <span id="build-hint" class="detail"></span>
     <div id="profile" aria-live="polite"></div>
+    <div id="recs-panel" hidden>
+      <h2>Get recommendations</h2>
+      <div class="row">
+        <label>I want a <select id="rec-category" aria-label="Recommendation category"></select></label>
+      </div>
+      <div class="slider">
+        <span>Familiar</span>
+        <input id="slider" type="range" min="0" max="100" value="30" aria-label="Familiar to unexpected">
+        <span>Unexpected</span>
+      </div>
+      <button id="recommend" type="button">Recommend</button>
+      <div id="recs" aria-live="polite"></div>
+    </div>
     <p class="detail">Your list is sent to Google Gemini to build the profile. Only use items you are comfortable sharing.</p>
   </section>
   <footer>Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Music data from the iTunes Search API; book data from Open Library.</footer>

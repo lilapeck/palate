@@ -1,0 +1,149 @@
+{
+  "ranAt": "2026-12-01T17:39:37.846Z",
+  "model": "default",
+  "list": "lila-sample.json",
+  "category": "movie",
+  "items": [
+    {
+      "name": "Clairo",
+      "category": "artist"
+    },
+    {
+      "name": "The Social Network",
+      "category": "movie"
+    },
+    {
+      "name": "Normal People",
+      "category": "book"
+    },
+    {
+      "name": "matcha",
+      "category": "food",
+      "manual": true,
+      "description": "earthy, calm, a small daily ritual"
+    },
+    {
+      "name": "Copenhagen",
+      "category": "place",
+      "manual": true,
+      "description": "bike-filled, cozy, design-obsessed city"
+    },
+    {
+      "name": "rainy days",
+      "category": "other",
+      "manual": true,
+      "description": "gray quiet afternoons indoors with the window open"
+    }
+  ],
+  "profile": {
+    "summary": "You are drawn to a specific brand of modern melancholy that feels both intimate and clean. Your favorite things create a world of muted tones, sharp dialogue, and quiet introspection.",
+    "connection": "strong",
+    "connection_note": "Nearly every item shares a crisp, contemporary aesthetic defined by emotional restraint and a preference for understated atmospheres.",
+    "qualities": [
+      {
+        "name": "Soft-spoken contemporary melancholy",
+        "description": "You gravitate toward art that handles modern loneliness and romance with a gentle, confessional touch rather than melodrama.",
+        "items": [
+          "Clairo",
+          "Normal People"
+        ]
+      },
+      {
+        "name": "Design-forward chill",
+        "description": "Your physical spaces and daily rituals favor minimalism, intentional aesthetics, and a calm, hushed environment.",
+        "items": [
+          "matcha",
+          "Copenhagen"
+        ]
+      },
+      {
+        "name": "Sharp rhythm and cool tones",
+        "description": "Whether through snappy pacing or overcast weather, you appreciate a brisk intellectual coolness over blazing warmth.",
+        "items": [
+          "The Social Network",
+          "rainy days"
+        ]
+      }
+    ]
+  },
+  "sharedTitlesBetweenSets": 0,
+  "passesT14_atMost1Shared": true,
+  "sets": {
+    "A": [
+      {
+        "title": "Lost in Translation",
+        "why": "This film captures the exact quiet, contemporary melancholy found in your favorite music and books. Its muted color palette and focus on modern isolation mirror the cozy, introspective mood of your daily rituals.",
+        "category": "movie",
+        "creator": "Sofia Coppola",
+        "year": 2003,
+        "fits": [
+          "Clairo",
+          "Normal People",
+          "rainy days"
+        ]
+      },
+      {
+        "title": "Past Lives",
+        "why": "The movie handles modern romance with the same gentle, confessional restraint you appreciate in Normal People. Its cool tones and thoughtful pacing feel like a natural extension of your minimalist aesthetic.",
+        "category": "movie",
+        "creator": "Celine Song",
+        "year": 2023,
+        "fits": [
+          "Normal People",
+          "Copenhagen"
+        ]
+      },
+      {
+        "title": "Before Sunset",
+        "why": "Driven entirely by sharp, intelligent conversation and a walking tour through a beautiful urban backdrop, this film matches your love for crisp pacing. It offers an intimate, design-forward atmosphere that feels wonderfully calm.",
+        "category": "movie",
+        "creator": "Richard Linklater",
+        "year": 2004,
+        "fits": [
+          "The Social Network",
+          "Copenhagen"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "title": "Drive My Car",
+        "why": "This patient Japanese drama mirrors your taste for soft-spoken contemporary melancholy and quiet introspection. It shares the deliberate, hushed pacing of your favorite reading and listening habits, unpacking grief with a gentle touch.",
+        "category": "movie",
+        "creator": "Ryusuke Hamaguchi",
+        "year": 2021,
+        "fits": [
+          "Normal People",
+          "rainy days"
+        ]
+      },
+      {
+        "title": "chungking express",
+        "why": "Though older and far more vibrant than your usual palette, this film captures the exact brand of urban loneliness found in your daily rituals. It treats solitary moments with a cool, rhythmic distance that matches your preference for intentional aesthetics.",
+        "category": "movie",
+        "creator": "wong kar-wai",
+        "year": 1994,
+        "fits": [
+          "Clairo",
+          "matcha"
+        ]
+      },
+      {
+        "title": "certain women",
+        "why": "The frosty, overcast landscapes and understated human interactions will instantly remind you of your favorite quiet afternoons and Scandinavian cityscapes. It avoids melodrama entirely, favoring a design-forward chill and emotional restraint.",
+        "category": "movie",
+        "creator": "kelly reichardt",
+        "year": 2016,
+        "fits": [
+          "Copenhagen",
+          "rainy days"
+        ]
+      }
+    ]
+  },
+  "judgment": {
+  "whichSetIsUnexpected": "Set B",
+  "pickedWouldNotHaveFound_gladToSee": "Chungking Express",
+  "notes": "Set B felt more unexpected and pushed beyond the obvious recommendations. Chungking Express stood out because it's a little different from the muted, contemporary films I would normally gravitate toward, but its exploration of urban loneliness, relationships, and everyday moments sounds really interesting. I liked that the recommendations picked up on the emotional atmosphere of my interests rather than just matching the same aesthetic or genre."
+}
+}

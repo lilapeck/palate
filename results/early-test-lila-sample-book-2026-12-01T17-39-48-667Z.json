@@ -1,0 +1,150 @@
+{
+  "ranAt": "2026-12-01T17:39:48.667Z",
+  "model": "default",
+  "list": "lila-sample.json",
+  "category": "book",
+  "items": [
+    {
+      "name": "Clairo",
+      "category": "artist"
+    },
+    {
+      "name": "The Social Network",
+      "category": "movie"
+    },
+    {
+      "name": "Normal People",
+      "category": "book"
+    },
+    {
+      "name": "matcha",
+      "category": "food",
+      "manual": true,
+      "description": "earthy, calm, a small daily ritual"
+    },
+    {
+      "name": "Copenhagen",
+      "category": "place",
+      "manual": true,
+      "description": "bike-filled, cozy, design-obsessed city"
+    },
+    {
+      "name": "rainy days",
+      "category": "other",
+      "manual": true,
+      "description": "gray quiet afternoons indoors with the window open"
+    }
+  ],
+  "profile": {
+    "summary": "You are drawn to a specific brand of modern melancholy that feels both intimate and clean. Your favorite things favor subdued emotional processing, quiet spaces, and a muted, atmospheric aesthetic.",
+    "connection": "strong",
+    "connection_note": "Nearly all items share a distinct mood of contemporary introspection, gentle melancholy, and polished minimalism.",
+    "qualities": [
+      {
+        "name": "Intimate Emotional Vulnerability",
+        "description": "You gravitate toward stories and sounds that explore the quiet, sometimes painful complexities of modern relationships and personal isolation.",
+        "items": [
+          "Clairo",
+          "The Social Network",
+          "Normal People"
+        ]
+      },
+      {
+        "name": "Polished Minimalist Aesthetics",
+        "description": "You appreciate environments and creations marked by clean lines, thoughtful design, and a restrained, sophisticated palette.",
+        "items": [
+          "The Social Network",
+          "Copenhagen"
+        ]
+      },
+      {
+        "name": "Contemplative Quietude",
+        "description": "You seek out calming, low-stimulus environments and routines that allow for internal reflection on gray afternoons.",
+        "items": [
+          "matcha",
+          "rainy days"
+        ]
+      }
+    ]
+  },
+  "sharedTitlesBetweenSets": 0,
+  "passesT14_atMost1Shared": true,
+  "sets": {
+    "A": [
+      {
+        "title": "Conversations with Friends",
+        "why": "This novel captures the exact same quiet emotional vulnerability and intricate relationship dynamics found in Normal People. You will recognize the familiar modern introspection and delicate, restrained prose that mirror your taste for intimate storytelling.",
+        "category": "book",
+        "creator": "Sally Rooney",
+        "year": 2017,
+        "fits": [
+          "Normal People"
+        ]
+      },
+      {
+        "title": "Convenience Store Woman",
+        "why": "The clean, minimalist style and subdued protagonist echo the contemplative quietude you appreciate in your daily rituals and aesthetic spaces. It offers a gentle, unassuming look at personal isolation and finding comfort in quiet routines.",
+        "category": "book",
+        "creator": "Sayaka Murata",
+        "year": 2016,
+        "fits": [
+          "matcha",
+          "rainy days"
+        ]
+      },
+      {
+        "title": "The Year of Magical Thinking",
+        "why": "Didion's sharp, polished prose and unflinching processing of grief align with your preference for emotional depth delivered through a sophisticated, controlled aesthetic. It is an intimate exploration of inner solitude that matches the rainy day mood you love.",
+        "category": "book",
+        "creator": "Joan Didion",
+        "year": 2005,
+        "fits": [
+          "The Social Network",
+          "rainy days"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "title": "The Street of Crocodiles",
+        "why": "This surrealist prose captures the exact same hushed, atmospheric isolation found in your gray afternoons indoors. It transforms everyday mundane spaces into quiet, dreamlike reveries that mirror your appreciation for muted introspection.",
+        "category": "book",
+        "creator": "Bruno Schulz",
+        "year": 1934,
+        "fits": [
+          "matcha",
+          "rainy days"
+        ]
+      },
+      {
+        "title": "The Makioka Sisters",
+        "why": "This classic novel moves with a deliberate, subdued rhythm that honors the restrained elegance you enjoy in design and daily rituals. It observes the subtle shifts in relationships with an intimate emotional vulnerability that feels deeply personal.",
+        "category": "book",
+        "creator": "Junichiro Tanizaki",
+        "year": 1948,
+        "fits": [
+          "Normal People",
+          "matcha",
+          "Copenhagen"
+        ]
+      },
+      {
+        "title": "The Rings of Saturn",
+        "why": "The wandering, contemplative tone of this walking narrative mirrors the quiet, low-stimulus spaces you seek out for reflection. Its melancholic exploration of memory shares the polished, minimalist restraint present in your favorite music and cities.",
+        "category": "book",
+        "creator": "W.G. Sebald",
+        "year": 1995,
+        "fits": [
+          "Clairo",
+          "Copenhagen",
+          "rainy days"
+        ]
+      }
+    ]
+  },
+  "judgment": {
+  "whichSetIsUnexpected": "Set B",
+  "pickedWouldNotHaveFound_gladToSee": "The Rings of Saturn by W.G. Sebald",
+  "notes": "Set B felt more unexpected and introduced me to books I probably wouldn't have discovered on my own. The Rings of Saturn especially stood out because it's not an obvious match for my interests, but the combination of travel, memory, melancholy, and atmospheric writing sounds really appealing. I also liked that the recommendations weren't all contemporary relationship novels like Normal People. They explored different forms of introspection and quietness while still feeling connected to my overall taste."
+}
+}
