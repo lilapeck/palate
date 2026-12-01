@@ -1,0 +1,46 @@
+{
+  "summarizedAt": "2026-12-01T18:05:37.467Z",
+  "means": {
+    "palate": {
+      "fit": 4,
+      "surprise": 4,
+      "explanation": 4.67
+    },
+    "plainGemini": {
+      "fit": 4.33,
+      "surprise": 3.67,
+      "explanation": 4.33
+    },
+    "claudeChat": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null
+    }
+  },
+  "perList": [
+    {
+      "label": "hard-no-common-movie",
+      "scores": {
+        "palate": 12,
+        "plainGemini": 12
+      },
+      "winner": "tie"
+    },
+    {
+      "label": "lila-sample-movie",
+      "scores": {
+        "palate": 14,
+        "plainGemini": 13
+      },
+      "winner": "palate"
+    },
+    {
+      "label": "persona-bold-book",
+      "scores": {
+        "palate": 12,
+        "plainGemini": 12
+      },
+      "winner": "tie"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "name": "Beyoncé", "category": "artist" },
+  { "name": "Parasite", "category": "movie" },
+  { "name": "Circe", "category": "book" },
+  { "name": "Mexico City", "category": "place", "manual": true, "description": "loud, colorful, endlessly layered city with incredible food and art" },
+  { "name": "spicy mango", "category": "food", "manual": true, "description": "sweet, sour, hot and bright all at once" }
+]

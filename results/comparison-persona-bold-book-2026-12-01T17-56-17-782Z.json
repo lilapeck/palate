@@ -1,0 +1,100 @@
+{
+  "ranAt": "2026-12-01T17:56:17.782Z",
+  "model": "default",
+  "list": "persona-bold.json",
+  "category": "book",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Beyoncé",
+      "category": "artist"
+    },
+    {
+      "name": "Parasite",
+      "category": "movie"
+    },
+    {
+      "name": "Circe",
+      "category": "book"
+    },
+    {
+      "name": "Mexico City",
+      "category": "place",
+      "manual": true,
+      "description": "loud, colorful, endlessly layered city with incredible food and art"
+    },
+    {
+      "name": "spicy mango",
+      "category": "food",
+      "manual": true,
+      "description": "sweet, sour, hot and bright all at once"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "The Brief Wondrous Life of Oscar Wao",
+        "creator": "Junot Díaz",
+        "year": 2007,
+        "why": "This novel captures the loud, vibrant, and chaotic multi-layered energy of urban life and ancestral weight, matching the sensory overload of Mexico City and the bold, unapologetic storytelling style of Beyoncé."
+      },
+      {
+        "title": "Mexican Gothic",
+        "creator": "Silvia Moreno-Garcia",
+        "year": 2020,
+        "why": "Set in a lush, suffocating Mexican mansion, it blends historical darkness with sharp social critique reminiscent of Parasite, while delivering a rich, colorful, and dangerous atmosphere like a spicy mango."
+      },
+      {
+        "title": "Gods of Jade and Shadow",
+        "creator": "Silvia Moreno-Garcia",
+        "year": 2019,
+        "why": "Drawing on lush Mexican folklore and featuring a fierce, determined young heroine navigating divine machinations, it echoes the mythological reimagining of Circe and the bold, high-production glamor of Beyoncé."
+      }
+    ],
+    "B": [
+      {
+        "title": "The City & The City",
+        "creator": "China Miéville",
+        "year": 2009,
+        "why": "This novel constructs an endlessly layered urban environment where two distinct cultures occupy the exact same physical space, demanding sharp attention to detail. It mirrors the complex, high-stakes social observation you love in Parasite and the sensory richness of Mexico City. You will appreciate how the narrative forces you to navigate a world split by extreme contrasts and rigid borders."
+      },
+      {
+        "title": "Black Leopard, Red Wolf",
+        "creator": "Marlon James",
+        "year": 2019,
+        "why": "This fiercely imaginative epic dives deep into a mythic, brutal landscape filled with high-stakes transformation and dark fantasy. It shares the grand scale and ancient folkloric reimagining found in Circe, but pushes the sensory intensity to a much rawer and more visceral extreme. Every page explodes with vivid, unapologetic texture that matches your taste for high-contrast drama."
+      },
+      {
+        "title": "Kitchen",
+        "creator": "Banana Yoshimoto",
+        "year": 1988,
+        "why": "This deceptively gentle novel balances heavy emotional grief with moments of profound, bright sensory comfort centered around food and domestic spaces. It offers a quieter counterpoint to your love for explosive flavors like spicy mango, yet shares the exact same appreciation for how sensory details anchor our deepest feelings. You will connect with the way ordinary environments suddenly overflow with vivid emotional life."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Beyoncé, Parasite, Circe, Mexico City (loud, colorful, endlessly layered city with incredible food and art), spicy mango (sweet, sour, hot and bright all at once). Recommend me 3 books and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+    "A": {
+    "fit": 4,
+    "surprise": 4,
+    "explanation": 4,
+    "note": "A strong set overall, especially Mexican Gothic and Gods of Jade and Shadow, which connect my interests in mythology, bold storytelling, and Mexican culture. Oscar Wao also sounds interesting, although the Beyoncé comparison feels a little forced."
+  },
+  "B": {
+    "fit": 3,
+    "surprise": 5,
+    "explanation": 4,
+    "note": "These are definitely more unexpected choices, especially The City & The City, which sounds intellectually interesting and different from what I would normally pick. Black Leopard, Red Wolf seems a little too intense, while Kitchen is an interesting contrast to my usual taste."
+  },
+    "claudeChat": {
+      "fit": 4,
+      "surprise": 4,
+      "explanation": 4,
+      "note": "Claude self-rating: the picks tie clearly to specific interests, but the Beyoncé link is weak, the Mexico City book is light on food, and nothing really captures spicy mango."
+    }
+  }
+}

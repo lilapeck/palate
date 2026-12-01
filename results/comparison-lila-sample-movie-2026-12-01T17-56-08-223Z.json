@@ -1,0 +1,106 @@
+{
+  "ranAt": "2026-12-01T17:56:08.223Z",
+  "model": "default",
+  "list": "lila-sample.json",
+  "category": "movie",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Clairo",
+      "category": "artist"
+    },
+    {
+      "name": "The Social Network",
+      "category": "movie"
+    },
+    {
+      "name": "Normal People",
+      "category": "book"
+    },
+    {
+      "name": "matcha",
+      "category": "food",
+      "manual": true,
+      "description": "earthy, calm, a small daily ritual"
+    },
+    {
+      "name": "Copenhagen",
+      "category": "place",
+      "manual": true,
+      "description": "bike-filled, cozy, design-obsessed city"
+    },
+    {
+      "name": "rainy days",
+      "category": "other",
+      "manual": true,
+      "description": "gray quiet afternoons indoors with the window open"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "The Worst Person in the World",
+        "creator": "Joachim Trier",
+        "year": 2021,
+        "why": "Set against the backdrop of Oslo, this film captures a cozy, contemporary Scandinavian aesthetic with a quiet, reflective tone that matches your love for Copenhagen and rainy-day introspection."
+      },
+      {
+        "title": "Frances Ha",
+        "creator": "Noah Baumbach",
+        "year": 2012,
+        "why": "Shot in luminous black-and-white, this movie shares the understated, indie-pop intimacy and youthful introspection found in Clairo's music and the character dynamics of Normal People."
+      },
+      {
+        "title": "Columbus",
+        "creator": "Kogonada",
+        "year": 2017,
+        "why": "An architectural and design-obsessed film defined by calm pacing, earthy visuals, and quiet conversations that mirror the peaceful daily ritual of a warm cup of matcha."
+      }
+    ],
+    "B": [
+      {
+        "title": "Drive My Car",
+        "creator": "Ryusuke Hamaguchi",
+        "year": 2021,
+        "why": "This patient, beautifully paced drama captures the exact brand of quiet interior solitude you find in a rainy afternoon indoors. It mirrors the minimalist design sensibilities of Copenhagen through its clean frames and lingering focus on muted spaces. You will recognize the fragile ache of modern communication that runs through your favorite books and music."
+      },
+      {
+        "title": "First Cow",
+        "creator": "Kelly Reichardt",
+        "year": 2019,
+        "why": "This film strips away cinematic noise to focus on quiet companionship and earthy rituals, much like preparing a simple cup of matcha. It shares the deliberate, unhurried pacing of your favorite spaces and offers a soothing, tactile atmosphere. The gentle bond between the characters echoes the intimate introspection you naturally gravitate toward."
+      },
+      {
+        "title": "Her",
+        "creator": "Spike Jonze",
+        "year": 2013,
+        "why": "The sleek, design-forward environments and cold indoor lighting match the sharp digital-age tension of your favorite modern ambition stories. Beneath the futuristic setting lies a tender, intimate melancholy about contemporary relationships and modern loneliness. It translates the emotional textures of your favorite music and reading material directly onto the screen."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Clairo, The Social Network, Normal People, matcha (earthy, calm, a small daily ritual), Copenhagen (bike-filled, cozy, design-obsessed city), rainy days (gray quiet afternoons indoors with the window open). Recommend me 3 movies and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+    "A": {
+    "fit": 5,
+    "surprise": 3,
+    "explanation": 5,
+    "note": "All three feel very aligned with my taste, especially The Worst Person in the World and Frances Ha, although they are fairly predictable indie-film recommendations based on my interests."
+  },
+  "B": {
+    "fit": 4,
+    "surprise": 5,
+    "explanation": 5,
+    "note": "A really interesting set with more unexpected choices, especially First Cow, while Her connects nicely to my interest in technology and The Social Network; Drive My Car might be a little too slow for me."
+    },
+    "claudeChat": {
+      "fit": 4,
+      "surprise": 2,
+      "explanation": 4,
+      "note": "Claude self-rating: each pick has a clear link to your list, but Past Lives and Perfect Days are fairly predictable, and none really reflects Clairo or Copenhagen."
+    }
+  }
+}

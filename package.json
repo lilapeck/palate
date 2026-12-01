@@ -8,7 +8,9 @@
     "test": "node --test \"test/*.test.js\"",
     "live:lookup": "node scripts/live-lookup.js",
     "live:profile": "node scripts/live-profile.js",
-    "live:early-test": "node scripts/live-early-test.js"
+    "live:early-test": "node scripts/live-early-test.js",
+    "live:comparison": "node scripts/live-comparison.js",
+    "compare:summary": "node scripts/compare-summary.js"
   },
   "engines": {
     "node": ">=20"

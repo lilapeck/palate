@@ -1,0 +1,98 @@
+{
+  "ranAt": "2026-12-01T17:56:12.770Z",
+  "model": "default",
+  "list": "hard-no-common.json",
+  "category": "movie",
+  "paletteSlider": 50,
+  "instructions": "Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.",
+  "items": [
+    {
+      "name": "Hereditary",
+      "category": "movie"
+    },
+    {
+      "name": "Kind of Blue",
+      "category": "other",
+      "manual": true,
+      "description": "Miles Davis jazz album, cool and spacious"
+    },
+    {
+      "name": "Tokyo",
+      "category": "place",
+      "manual": true,
+      "description": "huge, neon, fast-moving city"
+    },
+    {
+      "name": "streetwear",
+      "category": "other",
+      "manual": true,
+      "description": "sneakers, graphic tees and limited drops"
+    }
+  ],
+  "sets": {
+    "A": [
+      {
+        "title": "Enter the Void",
+        "creator": "Gaspar Noe",
+        "year": 2009,
+        "why": "This film immerses you in a hyper-stylized, neon-drenched Tokyo underworld with hallucinatory visuals, matching your love for the city's vast, fast-moving energy and bold aesthetic."
+      },
+      {
+        "title": "Drive",
+        "creator": "Nicolas Winding Refn",
+        "year": 2011,
+        "why": "It shares the cool, spacious, and nocturnal pacing of Kind of Blue, while deeply embedding itself in modern minimalist fashion with iconic statement pieces like the scorpion jacket."
+      },
+      {
+        "title": "Paprika",
+        "creator": "Satoshi Kon",
+        "year": 2006,
+        "why": "Much like Hereditary, it explores the terrifying depth of the human psyche, but sets its surreal, nightmarish parade against the bustling, vibrant backdrop of a hyper-modern metropolis."
+      }
+    ],
+    "B": [
+      {
+        "title": "Drive",
+        "creator": "Nicolas Winding Refn",
+        "year": 2011,
+        "why": "This film captures the mesmerizing pulse of nighttime neon landscapes while maintaining a cool, spacious distance. It shares the deliberate pacing and visual style found in your appreciation for moody urban environments and measured artistry."
+      },
+      {
+        "title": "Perfect Blue",
+        "creator": "Satoshi Kon",
+        "year": 1997,
+        "why": "You will find a familiar sense of psychological dread and mounting unease here that mirrors the disturbing precision of your horror tastes. Set against a backdrop of flashing lights and dense urban pressure, it weaves a striking visual identity."
+      },
+      {
+        "title": "Enter the Void",
+        "creator": "Gaspar Noé",
+        "year": 2009,
+        "why": "This hypnotic journey through a luminous city thrives on overwhelming visual density and an uncompromising atmosphere. It pushes immersive, disorienting environments to an extreme that speaks to your appetite for the visceral."
+      }
+    ]
+  },
+  "claudeChat": {
+    "prompt": "I like Hereditary, Kind of Blue (Miles Davis jazz album, cool and spacious), Tokyo (huge, neon, fast-moving city), streetwear (sneakers, graphic tees and limited drops). Recommend me 3 movies and say why each one fits.",
+    "answer": ""
+  },
+  "ratings": {
+     "A": {
+    "fit": 4,
+    "surprise": 4,
+    "explanation": 4,
+    "note": "Enter the Void and Drive are strong matches for the neon Tokyo aesthetic and cool, atmospheric style, but Paprika feels like a less obvious connection and the Hereditary comparison is somewhat forced."
+  },
+  "B": {
+    "fit": 5,
+    "surprise": 2,
+    "explanation": 5,
+    "note": "All three are excellent matches, especially Perfect Blue for its psychological horror and Tokyo setting, but Drive and Enter the Void are repeated from Set A so the recommendations aren't particularly surprising."
+  },
+    "claudeChat": {
+  "fit": 4,
+  "surprise": 4,
+  "explanation": 4,
+  "note": "Claude self-rating: the Hereditary and Kind of Blue links are specific, but the streetwear link is weak and none of the picks captures neon, fast-moving Tokyo."
+}
+  }
+}
