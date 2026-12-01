@@ -1,0 +1,59 @@
+{
+  "ranAt": "2026-12-01T17:26:49.104Z",
+  "model": "default",
+  "list": "hard-no-common.json",
+  "items": [
+    {
+      "name": "Hereditary",
+      "category": "movie"
+    },
+    {
+      "name": "Kind of Blue",
+      "category": "other",
+      "manual": true,
+      "description": "Miles Davis jazz album, cool and spacious"
+    },
+    {
+      "name": "Tokyo",
+      "category": "place",
+      "manual": true,
+      "description": "huge, neon, fast-moving city"
+    },
+    {
+      "name": "streetwear",
+      "category": "other",
+      "manual": true,
+      "description": "sneakers, graphic tees and limited drops"
+    }
+  ],
+  "prompt": "Build a taste profile from these 4 items.\n<items>\n1. [movie] Hereditary\n2. [other] Kind of Blue — described by the user: Miles Davis jazz album, cool and spacious\n3. [place] Tokyo — described by the user: huge, neon, fast-moving city\n4. [other] streetwear — described by the user: sneakers, graphic tees and limited drops\n</items>\nCite items by their id numbers (1 to 4). Give 3 to 5 qualities.",
+  "profile": {
+    "summary": "Your taste brings together sharp contrasts, moving from frantic urban energy and high-stress dread to moments of profound stillness and curated cool. You seem drawn to environments and media that command absolute focus, whether through deafening visual speed or hushed, spacious restraint.",
+    "connection": "weak",
+    "connection_note": "Your items span starkly different emotional registers and aesthetics, lacking a single unifying thread, though they highlight a clear divide between high-stimulus urban culture and isolating intensity.",
+    "qualities": [
+      {
+        "name": "Overwhelming Sensory Scale",
+        "description": "You are drawn to environments and art that feel massive, immersive, and utterly consuming, surrounding you with sensory data.",
+        "items": [
+          "Hereditary",
+          "Tokyo"
+        ]
+      },
+      {
+        "name": "Precise Cool and Restraint",
+        "description": "You appreciate deliberate pacing and spaciousness that lets an atmosphere breathe without rushing to fill every silence.",
+        "items": [
+          "Kind of Blue"
+        ]
+      },
+      {
+        "name": "Subculture and Hype",
+        "description": "You lean into curated identity and scarcity, valuing items tied to specific scenes, culture-making, and exclusivity.",
+        "items": [
+          "streetwear"
+        ]
+      }
+    ]
+  }
+}

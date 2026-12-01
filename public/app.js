@@ -3,6 +3,8 @@ const NO_LOOKUP = ['place', 'food', 'other'];
 const $ = (id) => document.getElementById(id);
 const form = $('add-form'), nameInput = $('name'), categorySelect = $('category');
 const message = $('message'), list = $('list'), count = $('count'), step = $('step');
+const buildBtn = $('build'), buildHint = $('build-hint'), profileBox = $('profile');
+const MIN_FOR_PROFILE = 3;
 
 let tastes = load();
 
@@ -25,6 +27,8 @@ function el(tag, props = {}, ...children) {
 
 function render() {
   count.textContent = tastes.length;
+  buildBtn.disabled = tastes.length < MIN_FOR_PROFILE;
+  buildHint.textContent = tastes.length < MIN_FOR_PROFILE ? `Add at least ${MIN_FOR_PROFILE} items (you have ${tastes.length}).` : '';
   list.replaceChildren(...tastes.map((t, i) => {
     const detail = t.match
       ? [t.match.creator, t.match.year].filter(Boolean).join(', ')
@@ -33,7 +37,7 @@ function render() {
     if (detail) label.append(el('div', { className: 'detail' }, detail));
     const remove = el('button', { type: 'button', textContent: 'Remove' });
     remove.setAttribute('aria-label', `Remove ${t.name}`);
-    remove.addEventListener('click', () => { tastes.splice(i, 1); save(); render(); });
+    remove.addEventListener('click', () => { tastes.splice(i, 1); save(); profileBox.replaceChildren(); render(); });
     return el('li', {}, label, remove);
   }));
 }
@@ -51,6 +55,7 @@ async function saveItem(payload) {
   if (!ok) { message.textContent = data.error || 'Could not save that item.'; return false; }
   tastes.push(data.item);
   save();
+  profileBox.replaceChildren();
   render();
   step.replaceChildren();
   nameInput.value = '';
@@ -113,6 +118,36 @@ form.addEventListener('submit', async (e) => {
     }
   } catch {
     message.textContent = 'Could not reach the Palate server.';
+  }
+});
+
+function showProfile(p) {
+  const nodes = [el('h2', {}, 'Your taste profile'), el('p', {}, p.summary)];
+  nodes.push(el('p', { className: p.connection === 'weak' ? 'weak' : 'detail' },
+    `Connection: ${p.connection}. ${p.connection_note}`));
+  for (const q of p.qualities) {
+    nodes.push(el('div', { className: 'quality' },
+      el('strong', {}, q.name), el('div', {}, q.description),
+      el('div', { className: 'detail' }, `From: ${q.items.join(', ')}`)));
+  }
+  profileBox.replaceChildren(...nodes);
+}
+
+buildBtn.addEventListener('click', async () => {
+  message.textContent = '';
+  buildBtn.disabled = true;
+  profileBox.replaceChildren(el('p', { className: 'detail' }, 'Reading your list\u2026 this can take up to a minute.'));
+  try {
+    const { ok, data } = await api('/api/profile', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: tastes }),
+    });
+    if (!ok) { profileBox.replaceChildren(); message.textContent = data.error || 'Could not build the profile.'; }
+    else showProfile(data.profile);
+  } catch {
+    profileBox.replaceChildren();
+    message.textContent = 'Could not reach the Palate server.';
+  } finally {
+    buildBtn.disabled = tastes.length < MIN_FOR_PROFILE;
   }
 });
 

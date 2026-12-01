@@ -1,0 +1,8 @@
+[
+  { "name": "Clairo", "category": "artist" },
+  { "name": "The Social Network", "category": "movie" },
+  { "name": "Normal People", "category": "book" },
+  { "name": "matcha", "category": "food", "manual": true, "description": "earthy, calm, a small daily ritual" },
+  { "name": "Copenhagen", "category": "place", "manual": true, "description": "bike-filled, cozy, design-obsessed city" },
+  { "name": "rainy days", "category": "other", "manual": true, "description": "gray quiet afternoons indoors with the window open" }
+]

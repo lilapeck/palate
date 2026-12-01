@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test \"test/*.test.js\"",
-    "live:lookup": "node scripts/live-lookup.js"
+    "live:lookup": "node scripts/live-lookup.js",
+    "live:profile": "node scripts/live-profile.js"
   },
   "engines": {
     "node": ">=20"

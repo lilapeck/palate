@@ -4,10 +4,12 @@ const path = require('path');
 const express = require('express');
 const { CATEGORIES, validateItem } = require('./lib/items');
 const { lookup, LookupError } = require('./lib/lookup');
+const { buildProfile, MAX_ITEMS } = require('./lib/profile');
+const { GeminiError } = require('./lib/gemini');
 
-function createApp({ lookupImpl = lookup } = {}) {
+function createApp({ lookupImpl = lookup, profileImpl = buildProfile } = {}) {
   const app = express();
-  app.use(express.json({ limit: '10kb' }));
+  app.use(express.json({ limit: '50kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
 
   app.get('/api/categories', (req, res) => res.json({ categories: CATEGORIES }));
@@ -28,6 +30,27 @@ function createApp({ lookupImpl = lookup } = {}) {
     } catch (err) {
       const message = err instanceof LookupError ? err.message : 'Lookup failed.';
       res.status(503).json({ error: message });
+    }
+  });
+
+  // Builds the taste profile from the user's whole list (sent by the browser; nothing is stored here).
+  app.post('/api/profile', async (req, res) => {
+    const raw = req.body && req.body.items;
+    if (!Array.isArray(raw) || raw.length > MAX_ITEMS) {
+      return res.status(400).json({ error: `Send between 3 and ${MAX_ITEMS} items.` });
+    }
+    const items = [];
+    for (const r of raw) {
+      const v = validateItem(r);
+      if (!v.ok) return res.status(400).json({ error: v.error });
+      items.push(v.item);
+    }
+    try {
+      res.json({ profile: await profileImpl(items) });
+    } catch (err) {
+      if (err && err.kind === 'too_few') return res.status(400).json({ error: err.message });
+      const plain = err instanceof GeminiError || (err && err.kind === 'bad_output');
+      res.status(503).json({ error: plain ? err.message : 'Could not build the profile.' });
     }
   });
 

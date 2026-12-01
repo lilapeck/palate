@@ -1,0 +1,69 @@
+{
+  "ranAt": "2026-12-01T17:26:44.939Z",
+  "model": "default",
+  "list": "lila-sample.json",
+  "items": [
+    {
+      "name": "Clairo",
+      "category": "artist"
+    },
+    {
+      "name": "The Social Network",
+      "category": "movie"
+    },
+    {
+      "name": "Normal People",
+      "category": "book"
+    },
+    {
+      "name": "matcha",
+      "category": "food",
+      "manual": true,
+      "description": "earthy, calm, a small daily ritual"
+    },
+    {
+      "name": "Copenhagen",
+      "category": "place",
+      "manual": true,
+      "description": "bike-filled, cozy, design-obsessed city"
+    },
+    {
+      "name": "rainy days",
+      "category": "other",
+      "manual": true,
+      "description": "gray quiet afternoons indoors with the window open"
+    }
+  ],
+  "prompt": "Build a taste profile from these 6 items.\n<items>\n1. [artist] Clairo\n2. [movie] The Social Network\n3. [book] Normal People\n4. [food] matcha — described by the user: earthy, calm, a small daily ritual\n5. [place] Copenhagen — described by the user: bike-filled, cozy, design-obsessed city\n6. [other] rainy days — described by the user: gray quiet afternoons indoors with the window open\n</items>\nCite items by their id numbers (1 to 6). Give 3 to 5 qualities.",
+  "profile": {
+    "summary": "You are drawn to a specific brand of modern melancholy that feels deeply intimate, urban, and understated. Your taste favors muted tones, quiet introspection, and a sharp appreciation for contemporary aesthetics.",
+    "connection": "strong",
+    "connection_note": "Nearly all of your items share a cohesive atmosphere of hushed, rainy-day contemplation and modern young-adult interiority.",
+    "qualities": [
+      {
+        "name": "Muted and Earthy Palette",
+        "description": "You gravitate toward sensory experiences with a subdued, grounded color and flavor profile, from the green bitterness of your daily drink to the gray skies outside.",
+        "items": [
+          "matcha",
+          "rainy days"
+        ]
+      },
+      {
+        "name": "Intimate Modern Relational Drama",
+        "description": "You look for stories that examine the quiet friction, ambition, and misunderstandings between young people today.",
+        "items": [
+          "The Social Network",
+          "Normal People"
+        ]
+      },
+      {
+        "name": "Design-Forward Urban Quiet",
+        "description": "You appreciate spaces and sounds that balance sleek, modern urban sensibilities with a slow, domestic stillness.",
+        "items": [
+          "Clairo",
+          "Copenhagen"
+        ]
+      }
+    ]
+  }
+}

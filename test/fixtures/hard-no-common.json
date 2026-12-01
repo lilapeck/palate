@@ -1,0 +1,6 @@
+[
+  { "name": "Hereditary", "category": "movie" },
+  { "name": "Kind of Blue", "category": "other", "manual": true, "description": "Miles Davis jazz album, cool and spacious" },
+  { "name": "Tokyo", "category": "place", "manual": true, "description": "huge, neon, fast-moving city" },
+  { "name": "streetwear", "category": "other", "manual": true, "description": "sneakers, graphic tees and limited drops" }
+]
