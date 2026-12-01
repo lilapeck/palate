@@ -11,6 +11,7 @@ let currentProfile = null;
 
 function clearProfile() {
   currentProfile = null;
+  delete document.body.dataset.stage;
   profileBox.replaceChildren();
   recsBox.replaceChildren();
   recsPanel.hidden = true;
@@ -30,9 +31,28 @@ function save() {
 }
 
 function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'role' || k === 'style' || k.startsWith('aria-')) node.setAttribute(k, v);
+    else node[k] = v;
+  }
   node.append(...children);
   return node;
+}
+
+const ICONS = { x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = ICONS[name];
+  return svg;
+}
+
+function loading(text) {
+  return el('div', { className: 'loading', role: 'status' },
+    el('span', { className: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), text);
 }
 
 function render() {
@@ -43,9 +63,9 @@ function render() {
     const detail = t.match
       ? [t.match.creator, t.match.year].filter(Boolean).join(', ')
       : t.manual ? `described manually: ${t.description}` : '';
-    const label = el('span', {}, t.name, el('span', { className: 'tag' }, t.category));
+    const label = el('div', {}, el('span', { className: 'taste-name' }, t.name), el('span', { className: 'tag' }, t.category));
     if (detail) label.append(el('div', { className: 'detail' }, detail));
-    const remove = el('button', { type: 'button', textContent: 'Remove' });
+    const remove = el('button', { type: 'button', className: 'btn btn-ghost' }, icon('x'), 'Remove');
     remove.setAttribute('aria-label', `Remove ${t.name}`);
     remove.addEventListener('click', () => { tastes.splice(i, 1); save(); clearProfile(); render(); });
     return el('li', {}, label, remove);
@@ -133,23 +153,28 @@ form.addEventListener('submit', async (e) => {
 
 function showProfile(p) {
   currentProfile = p;
+  document.body.dataset.stage = 'profile';
   recsPanel.hidden = false;
   recsBox.replaceChildren();
-  const nodes = [el('h2', {}, 'Your taste profile'), el('p', {}, p.summary)];
-  nodes.push(el('p', { className: p.connection === 'weak' ? 'weak' : 'detail' },
-    `Connection: ${p.connection}. ${p.connection_note}`));
-  for (const q of p.qualities) {
-    nodes.push(el('div', { className: 'quality' },
-      el('strong', {}, q.name), el('div', {}, q.description),
-      el('div', { className: 'detail' }, `From: ${q.items.join(', ')}`)));
-  }
-  profileBox.replaceChildren(...nodes);
+  const qualities = el('div', { className: 'qualities' }, ...p.qualities.map((q, i) =>
+    el('div', { className: 'quality', style: `animation-delay: ${0.1 + i * 0.07}s` },
+      el('span', { className: 'quality-num' }, `No. ${i + 1}`),
+      el('h3', {}, q.name),
+      el('p', {}, q.description),
+      el('div', { className: 'sources' }, el('span', { className: 'label' }, 'From'),
+        ...q.items.map((name) => el('span', { className: 'chip' }, name))))));
+  profileBox.replaceChildren(
+    el('p', { className: 'profile-summary' }, p.summary),
+    el('div', { className: 'thread' },
+      el('span', { className: `pill ${p.connection === 'weak' ? 'weak' : ''}` }, `Connection: ${p.connection}`),
+      el('p', {}, p.connection_note)),
+    qualities);
 }
 
 buildBtn.addEventListener('click', async () => {
   message.textContent = '';
   buildBtn.disabled = true;
-  profileBox.replaceChildren(el('p', { className: 'detail' }, 'Reading your list\u2026 this can take up to a minute.'));
+  profileBox.replaceChildren(loading('Reading your list\u2026 this can take up to a minute.'));
   try {
     const { ok, data } = await api('/api/profile', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: tastes }),
@@ -170,13 +195,14 @@ function sliderLabel(n) { return n <= 25 ? 'familiar' : n <= 60 ? 'adjacent' : '
 
 function showRecs(recs, n) {
   recsBox.replaceChildren(
-    el('p', { className: 'detail' }, `Slider at ${n} (${sliderLabel(n)}).`),
-    ...recs.map((r) => el('div', { className: 'rec' },
-      el('strong', {}, r.title),
-      el('span', { className: 'tag' }, r.category),
+    el('p', { className: 'wander' }, `Wandering: ${sliderLabel(n)} (${n} of 100)`),
+    el('div', { className: 'rec-grid' }, ...recs.map((r, i) => el('article', { className: 'rec' },
+      el('div', { className: 'rec-top' }, el('span', { className: 'tag' }, r.category), el('span', { className: 'rec-no' }, `No. ${i + 1}`)),
+      el('h3', {}, r.title),
       el('div', { className: 'detail' }, [r.creator, r.year].filter(Boolean).join(', ')),
-      el('p', {}, el('em', {}, 'Why this fits you: '), r.why),
-      el('div', { className: 'detail' }, `Connects to: ${r.fits.join(', ')}`))));
+      el('p', { className: 'rec-why' }, el('strong', {}, 'Why this fits you'), r.why),
+      el('div', { className: 'sources' }, el('span', { className: 'label' }, 'Connects to'),
+        ...r.fits.map((name) => el('span', { className: 'chip' }, name)))))));
 }
 
 recommendBtn.addEventListener('click', async () => {
@@ -184,7 +210,7 @@ recommendBtn.addEventListener('click', async () => {
   if (!currentProfile) return;
   recommendBtn.disabled = true;
   const n = Number(slider.value);
-  recsBox.replaceChildren(el('p', { className: 'detail' }, 'Finding recommendations\u2026 this can take up to a minute.'));
+  recsBox.replaceChildren(loading('Finding recommendations\u2026 this can take up to a minute.'));
   try {
     const { ok, data } = await api('/api/recommend', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -199,6 +225,10 @@ recommendBtn.addEventListener('click', async () => {
     recommendBtn.disabled = false;
   }
 });
+
+function paintSlider() { slider.style.setProperty('--pct', `${slider.value}%`); }
+slider.addEventListener('input', paintSlider);
+paintSlider();
 
 async function init() {
   try {
