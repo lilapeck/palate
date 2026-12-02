@@ -6,6 +6,7 @@
 // Saves results/feedback-fixes-<time>.json. Never prints or saves API keys.
 const fs = require('fs');
 try { process.loadEnvFile(); } catch { /* no .env */ }
+const { provenance } = require('../lib/provenance');
 const { buildProfile } = require('../lib/profile');
 const { recommend, sharedTitles } = require('../lib/recommend');
 const { verifyRecommendation } = require('../lib/verify');
@@ -14,7 +15,7 @@ const { validateItem } = require('../lib/items');
 
 (async () => {
   const items = JSON.parse(fs.readFileSync('test/fixtures/folk-list.json', 'utf8')).map((i) => validateItem(i).item);
-  const out = { ranAt: new Date().toISOString(), model: process.env.GEMINI_MODEL || 'default', slider: {}, describe: {} };
+  const out = { ranAt: new Date().toISOString(), provenance: provenance(), model: process.env.GEMINI_MODEL || 'default', slider: {}, describe: {} };
   const profile = await buildProfile(items);
   for (const slider of [0, 50, 100]) {
     const recs = await recommend({ items, profile, category: 'book', slider }, { verifyImpl: verifyRecommendation });

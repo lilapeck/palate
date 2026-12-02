@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
+const { provenance } = require('../lib/provenance');
 const { lookup } = require('../lib/lookup');
 
 const cases = [
@@ -29,5 +30,5 @@ const cases = [
     }
   }
   fs.mkdirSync(path.join(__dirname, '..', 'results'), { recursive: true });
-  fs.writeFileSync(path.join(__dirname, '..', 'results', 'live-lookup.json'), JSON.stringify({ ranAt: new Date().toISOString(), out }, null, 2));
+  fs.writeFileSync(path.join(__dirname, '..', 'results', 'live-lookup.json'), JSON.stringify({ ranAt: new Date().toISOString(), provenance: provenance(), out }, null, 2));
 })();

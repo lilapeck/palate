@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
+const { provenance } = require('../lib/provenance');
 const { buildProfile, buildPrompt } = require('../lib/profile');
 const { validateItem } = require('../lib/items');
 
@@ -16,7 +17,7 @@ const { validateItem } = require('../lib/items');
     if (!v.ok) throw new Error(`Bad item ${JSON.stringify(i)}: ${v.error}`);
     return v.item;
   });
-  const record = { ranAt: new Date().toISOString(), model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), items, prompt: buildPrompt(items) };
+  const record = { ranAt: new Date().toISOString(), provenance: provenance(), model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), items, prompt: buildPrompt(items) };
   try {
     record.profile = await buildProfile(items);
     console.log(JSON.stringify(record.profile, null, 2));

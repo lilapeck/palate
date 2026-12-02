@@ -24,4 +24,4 @@ const data = files.map((f) => {
 });
 const out = summarize(data);
 console.log(JSON.stringify(out, null, 2));
-fs.writeFileSync(path.join(dir, 'comparison-summary.txt'), JSON.stringify({ summarizedAt: new Date().toISOString(), ...out }, null, 2));
+fs.writeFileSync(path.join(dir, 'comparison-summary.txt'), JSON.stringify({ summarizedAt: new Date().toISOString(), provenance: require('../lib/provenance').provenance(), ...out }, null, 2));

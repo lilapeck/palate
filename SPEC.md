@@ -83,3 +83,41 @@ Before the full interface exists, a script runs Lila's own list through profile 
 ## 8. Time
 
 About 11 days remain (2026-11-30 to 2026-12-11) at about 4 hours a week, so roughly 6 hours of work. The core path is issues 1–4; everything else is deferred. *(README.md still says "3 weeks at 8 hours a week" and should be updated to match.)*
+
+## 9. Evaluation questions and standards
+
+*Added 2026-12-02 (Issue #5). No acceptance criterion above was changed; this makes explicit how they are judged. The wording of the seven questions is a restatement of the proposal's success tests, for Lila to confirm.*
+
+**The seven questions** (each maps to the criteria above):
+
+1. Do I like the familiar picks? (AC6, AC8)
+2. Are some unexpected picks ones I would not have found, and am I glad to see them? (AC7)
+3. Does each "why this fits you" name a real, specific connection rather than filler? (AC4, AC6)
+4. Given a list with nothing in common, does Palate say so instead of inventing a theme? (AC5)
+5. Are obscure or unrecognized items handled honestly (asks me, never invents facts)? (AC3)
+6. Does Palate beat plain Gemini given the same list, rated blind? (AC8)
+7. When something fails, do I get a plain message, and do keys stay out of the repo and browser? (AC9, AC10)
+
+**Standards for judging a set** (1 to 5, rated blind with the answer key unopened):
+
+- **Fit:** would I actually try these? 5 = I'd try all three; 3 = one or two; 1 = none.
+- **Surprise:** would I have found these myself? Higher means less obvious. Judge only after it has been "wouldn't have found" *and* "glad to see"; surprise that I dislike does not count as a good unexpected pick.
+- **Explanation:** 5 = names a specific quality shared with specific items from my list and I agree; 3 = plausible but generic; 1 = filler or wrong about my list.
+- Repeated runs are reported as pass rates (Issue #7), and unflattering results stay in the record.
+
+## 10. Revision log
+
+Each change after the first build, with the evidence that caused it. Commits are real hashes from the git log. Result files before Issue #5 are tied to commits by timestamp only; see [`results/INDEX.md`](results/INDEX.md).
+
+| Date | Change | Why (evidence) | Commit |
+| --- | --- | --- | --- |
+| 2026-11-30 | Add and tag tastes; lookup via iTunes, Open Library, TMDB | Issues #1, #2 | 5eac5bb, 4a4c7f9 |
+| 2026-12-01 | Switch from Claude API to Gemini free tier | Lila would not pay for API credit | e54b745 |
+| 2026-12-01 | Profile and recommendations with slider | Issues #3, #4; `results/profile-*`, `early-test-*` | f903323, a2b0a5b |
+| 2026-12-01 | Editorial redesign | Lila's design brief | 055f0be |
+| 2026-12-01 | AC8 comparison, Palate vs plain Gemini (near tie) | `results/comparison-v1/` | f319739 |
+| 2026-12-01 | Catalog-verify picks; three slider stops; AI-written descriptions | Album shown as a book; Lila's feedback; `results/user-testing-2026-12-01.md` §1–3 | 01b4a8e |
+| 2026-12-01 | Require three different creators | Two of three picks by one artist; §4 | 58d68db |
+| 2026-12-01 | README status and write-up | Documentation | a1a4ce1, c9cc90c |
+| 2026-12-01 | Descriptions always populate; unique picks across slider; Clear all / Download / Upload | Lila's feedback; §5–7 | 1735ebf |
+| 2026-12-02 | Record commit and dirty flag in every live result; results index; this section | Issue #5 | *this change* |

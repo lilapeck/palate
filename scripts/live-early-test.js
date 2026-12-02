@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
+const { provenance } = require('../lib/provenance');
 const { buildProfile } = require('../lib/profile');
 const { recommend, sharedTitles } = require('../lib/recommend');
 const { verifyRecommendation } = require('../lib/verify');
@@ -31,7 +32,7 @@ const { validateItem } = require('../lib/items');
   const base = `early-test-${path.basename(file, '.json')}-${category.replace(/\s+/g, '')}-${ranAt.replace(/[:.]/g, '-')}`;
   fs.mkdirSync('results', { recursive: true });
   fs.writeFileSync(path.join('results', `${base}.json`), JSON.stringify({
-    ranAt, model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), category, items, profile,
+    ranAt, provenance: provenance(), model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), category, items, profile,
     sharedTitlesBetweenSets: shared, passesT14_atMost1Shared: shared <= 1, sets,
     judgment: { whichSetIsUnexpected: '', pickedWouldNotHaveFound_gladToSee: '', notes: '' },
   }, null, 2));

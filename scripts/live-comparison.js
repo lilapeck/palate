@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 try { process.loadEnvFile(); } catch { /* no .env */ }
+const { provenance } = require('../lib/provenance');
 const { buildProfile } = require('../lib/profile');
 const { recommend } = require('../lib/recommend');
 const { verifyRecommendation } = require('../lib/verify');
@@ -39,7 +40,7 @@ const blank = () => ({ fit: null, surprise: null, explanation: null, note: '' })
   const base = `comparison-${path.basename(file, '.json')}-${category.replace(/\s+/g, '')}-${ranAt.replace(/[:.]/g, '-')}`;
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, `${base}.json`), JSON.stringify({
-    ranAt, model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), category, paletteSlider: SLIDER,
+    ranAt, provenance: provenance(), model: process.env.GEMINI_MODEL || 'default', list: path.basename(file), category, paletteSlider: SLIDER,
     instructions: 'Rate each set 1-5 on fit (would I like these?), surprise (would I have found them myself? higher = less obvious) and explanation (convincing, specific?). Add one sentence in note. Then paste the claude.ai answer under claudeChat.answer and rate it too.',
     items, sets,
     claudeChat: { prompt, answer: '' },
