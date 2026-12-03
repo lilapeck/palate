@@ -82,7 +82,7 @@ Before the full interface exists, a script runs Lila's own list through profile 
 
 ## 8. Time
 
-About 11 days remain (2026-11-30 to 2026-12-11) at about 4 hours a week, so roughly 6 hours of work. The core path is issues 1–4; everything else is deferred. *(README.md still says "3 weeks at 8 hours a week" and should be updated to match.)*
+About 11 days remain (2026-11-30 to 2026-12-11) at about 4 hours a week, so roughly 6 hours of work. The core path is issues 1–4; everything else is deferred.
 
 ## 9. Evaluation questions and standards
 
