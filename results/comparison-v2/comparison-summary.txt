@@ -1,0 +1,42 @@
+{
+  "summarizedAt": "2026-12-03T17:53:29.835Z",
+  "provenance": {
+    "commit": "b888425",
+    "dirty": false
+  },
+  "means": {
+    "palate": {
+      "fit": 5,
+      "surprise": 3,
+      "explanation": 4
+    },
+    "plainGemini": {
+      "fit": 4,
+      "surprise": 3,
+      "explanation": 4
+    },
+    "claudeChat": {
+      "fit": null,
+      "surprise": null,
+      "explanation": null
+    }
+  },
+  "perList": [
+    {
+      "label": "hard-no-common-movie",
+      "scores": {}
+    },
+    {
+      "label": "lila-sample-movie",
+      "scores": {
+        "palate": 12,
+        "plainGemini": 11
+      },
+      "winner": "palate"
+    },
+    {
+      "label": "persona-bold-book",
+      "scores": {}
+    }
+  ]
+}

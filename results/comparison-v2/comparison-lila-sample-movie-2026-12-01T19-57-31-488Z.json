@@ -85,16 +85,16 @@
   },
   "ratings": {
     "A": {
-      "fit": null,
-      "surprise": null,
-      "explanation": null,
-      "note": ""
+      "fit": 4,
+      "surprise": 3,
+      "explanation": 4,
+      "note": "I'd genuinely watch all three, especially The Worst Person in the World and Before Sunrise. The Scandinavian aesthetic, introspective storytelling, and indie music connections are strong, although the Clairo comparison feels a little forced."
     },
     "B": {
-      "fit": null,
-      "surprise": null,
-      "explanation": null,
-      "note": ""
+      "fit": 5,
+      "surprise": 3,
+      "explanation": 4,
+      "note": "All three feel very aligned with my taste, especially Past Lives, which is probably the most compelling addition. I like the focus on understated emotion, relationships, and modern melancholy. The explanations are good, but some of the aesthetic descriptions feel a little generic."
     },
     "claudeChat": {
       "fit": null,

@@ -16,7 +16,7 @@ How to read the columns:
 | `comparison-v1/` (3 rated files) | 2026-12-01 17:56 | 055f0be | f319739 | AC8, Palate vs plain Gemini, rated. Predates catalog checks, three-stop slider and different-creators rule |
 | `feedback-fixes-…19-24-03.json`, `…19-25-31.json` | 2026-12-01 19:24–19:25 | f319739 | 01b4a8e | Live checks for the album-as-book fix and descriptions |
 | `distinct-creators-…19-36-35.json` | 2026-12-01 19:36 | 01b4a8e | 58d68db | Nine sets, no repeated creator |
-| `comparison-v2/` (3 files, **not rated**) | 2026-12-01 19:57 | c9cc90c | 1735ebf | AC8 sheets with the then-current version; awaiting ratings |
+| `comparison-v2/` (3 files; **only `lila-sample-movie` rated**, on 2026-12-03) | 2026-12-01 19:57 | c9cc90c | 1735ebf | AC8 sheets with the then-current version. Rated one list: Palate 5/3/4 vs plain Gemini 4/3/4. The other two are unrated. |
 | `unique-across-slider-…23-28-33.json` | 2026-12-01 23:28 | c9cc90c | 1735ebf | 33 picks across slider moves, 0 repeated titles |
 | `ac5-before-2026-12-02T21-34-32-971Z.json` | 2026-12-02 21:34 | e15c883 | (recorded in file; tree was dirty only with the new `scripts/live-ac5.js`) | AC5 before the fix, 5 runs per list |
 | `ac5-after-2026-12-02T21-36-18-260Z.json` | 2026-12-02 21:36 | e15c883 | (recorded in file; dirty with the fix itself, committed next) | AC5 after the fix, 5 runs per list |

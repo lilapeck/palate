@@ -47,7 +47,7 @@ The detailed results are in the [README](README.md#what-the-tests-showed) and in
 | AC9 failures handled plainly | mocked tests; live run with no key | met |
 | AC10 key stays out of repo and browser | key scans; header-only requests | met |
 
-I kept the unflattering results: Palate was not clearly better than plain Gemini, and the planned comparison with the claude.ai chat was not completed (no answers were pasted), so it is excluded. A second comparison round with the current version was generated but **not rated**, so round one stays my AC8 evidence.
+I kept the unflattering results: Palate was not clearly better than plain Gemini, and the planned comparison with the claude.ai chat was not completed (no answers were pasted), so it is excluded. A second comparison round with the current version was generated for three lists, and I rated one (movies, my sample list): Palate fit 5, surprise 3, explanation 4 versus plain Gemini 4, 3, 4. One list and one judge, with Palate again as Set B, so it does not change the near-tie; round one stays my AC8 evidence and the other two round-two lists are unrated.
 
 I also repeated the checkable rules four times on the live services: 31 of 32 sets came back (one "Gemini is busy"), and all 31 passed every rule (three picks, three creators, no repeats across slider moves, catalog-verified, explained), with 16 of 16 descriptions written ([`results/repeat-*.json`](results/)). Those are rule checks, not a judgment of quality. Four test assertions were edited on purpose after behavior changed; each is listed with its reason in [`results/edited-tests.md`](results/edited-tests.md).
 
@@ -66,7 +66,7 @@ Smaller catches along the way: a title-matching bug that made every title look i
 
 - Recommendations can still be wrong or thin: places and food are not verified, a real translated book can be wrongly rejected, and rarely a set has two picks or asks me to try again.
 - The evidence is small: one judge, three lists per test, one made-up list, no friends' lists. The blind A/B sets came out "B" every time, which is probably luck.
-- The early test and the rated Palate-vs-plain comparison ran *before* the fixes above; the rerun is generated but not rated.
+- The early test and the rated Palate-vs-plain comparison ran *before* the fixes above; the rerun was generated, and I rated only one of its three lists.
 - A comparison with a single-category (collaborative filtering) recommender, which I planned, was not done.
 - Not online, and tested in one browser only.
 
