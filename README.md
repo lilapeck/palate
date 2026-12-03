@@ -6,7 +6,9 @@
 
 ## Demo
 
-<!-- Drag the demo video file here while editing this README on GitHub; it will paste a playable link. Delete this whole Demo section if you don't add one. -->
+[![Palate demo video](https://img.youtube.com/vi/yqeQM5hAj_k/hqdefault.jpg)](https://youtu.be/yqeQM5hAj_k)
+
+*A short screen recording of Palate (click to watch on YouTube).*
 
 ## The ambition
 
