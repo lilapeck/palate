@@ -2,7 +2,7 @@
 
 *AI 1010 final project: Lila Peck*
 
-**Status (Dec 1, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
+**Status (Dec 3, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Since then I also fixed the hard-case summary (below) and repeated the checkable criteria several times. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
 
 ## The ambition
 
@@ -42,13 +42,15 @@ What I set out to show, from the proposal:
 
 Every criterion and test case is in [SPEC.md](SPEC.md). Raw outputs, ratings and keys are in [`results/`](results/).
 
-**Automated:** 81 tests pass (`npm test`), using fake Gemini and lookup responses so they run free, offline and repeatably.
+**Automated:** 83 tests pass (`npm test`), using fake Gemini and lookup responses so they run free, offline and repeatably.
 
 **Recognition (live):** "Normal People" found Sally Rooney's book; "Clairo" and "Sofia" found the right music; "Heat" returned five candidates for me to choose from; a made-up title found nothing and went to the description step. Lookups are fuzzy: an invented artist name still returned real artists, so Palate asks you to confirm rather than assuming.
 
 **Does "unexpected" really differ from "familiar"?** Yes, in this test. On three lists, the slider's two ends shared **0 titles**, and in a blind side-by-side I picked the unexpected set correctly **3 out of 3 times**, each time naming a pick I was glad to see (*Chungking Express*, *The Rings of Saturn*, *Cure*). Caveats: one judge, three lists, and the unexpected set happened to be "B" every time.
 
-**The hard case (a list with nothing in common):** the profile did say the connection was **weak** and split the items into separate groups instead of inventing one theme. But its summary sentence still reached for a loose shared theme ("absolute focus"), so it's a partial pass, not a clean one.
+**The hard case (a list with nothing in common):** the profile always said the connection was **weak** (5 of 5 runs). But the summary sentence often still reached for one loose theme ("you are drawn to intense sensory worlds"): reading five runs myself, about 3 of 5 did. That was the first result here, and I treated it as a bug. I changed the profile prompt so that with a weak connection the summary must open by saying the items share no thread, and made the model decide the connection before writing the summary ([Issue #6](https://github.com/vanderbilt-ai-studies/palate/issues/6)). After the change, 5 of 5 hard-list summaries opened with the split, and my two other lists still came back strong/partial (`results/ac5-before-*.json`, `results/ac5-after-*.json`). Small sample, and I read the summaries myself.
+
+**Repeated live checks (Issue #7):** four trials on my sample list, moving the slider 0 → 50 → 100 → 0 for movies and artists, plus descriptions. 31 of 32 sets came back (one failed with "Gemini is very busy"). Of those 31: 3 picks each, three different creators, no pick already in my list, no repeated title across slider moves, every pick confirmed in a real catalog, every pick explained: **31 of 31 on each**. Descriptions written: 16 of 16 (including "united states of america"). These are code-checkable rules, not whether the picks are *good*, which is my rating. Raw file: `results/repeat-2026-12-03T16-02-40-987Z.json`. Test assertions I changed on purpose are listed, with reasons, in [`results/edited-tests.md`](results/edited-tests.md).
 
 **Palate vs plain Gemini (my ratings, 1 to 5, three lists, blind):**
 
@@ -70,7 +72,7 @@ Palate won one list and two tied. The gaps are at most 0.33 points, which on thr
 - **Recommendations can still be wrong or thin.** The catalog check only covers movies, TV, books and artists. Places and food are not verified. It can wrongly reject a real book filed under another title (Sebald's *The Rings of Saturn* is listed under its German name), which makes Palate choose a replacement. Rarely it returns only two picks, or says it couldn't confirm the picks and asks you to try again.
 - **The profile can be generic.** On my own list every quality cited real items from my list, but the wording leaned on stock phrasing ("modern melancholy"). Whether it feels like *me* is my call, and I haven't recorded that judgment yet.
 - **The evidence is small:** one judge (me), three lists per test, no friends' lists, one made-up list. The A/B runs came out "B" every time, which is probably luck but I can't rule out something odd in the shuffle.
-- **Older results predate the fixes.** The early test and the Palate-vs-plain comparison were run before catalog checking, the three-stop slider and the different-creators rule, and they haven't been rerun.
+- **Older results predate the fixes.** The early test and the Palate-vs-plain comparison (round one, the rated one) were run before catalog checking, the three-stop slider and the different-creators rule. A second round with the current version was **generated but not rated** (`results/comparison-v2/`), so round one remains my AC8 evidence. Which commit each older result came from is only reconstructed from timestamps ([`results/INDEX.md`](results/INDEX.md)).
 - **Not online.** Putting it on the web would need a host, a per-visitor limit, and someone's API quota. I decided to keep it local and demo from my laptop.
 - **Privacy and cost:** the whole list is sent to Google Gemini and the lookup services each time. Google may use free-tier prompts to improve its products, so I only use my own or fictional lists. The free tier is rate limited and sometimes returns "high demand," so the app retries a couple of times and then shows a plain message.
 - **Tested in one browser** (the built-in preview), not Safari or Firefox.
@@ -104,7 +106,7 @@ Keys go in `.env`:
 - `GEMINI_API_KEY`: a free key from Google AI Studio. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; bigger models can be slow or busy on the free tier.
 - `TMDB_API_KEY`: a free key from themoviedb.org (movie and TV lookup). Without it, movies and TV fall back to writing a description.
 
-Live checks (real services, use quota; save to `results/`): `npm run live:lookup`, `live:profile`, `live:early-test`, `live:comparison`, `compare:summary`, `live:feedback`, `live:distinct`, `live:unique`.
+Live checks (real services, use quota; save to `results/`, each recording the git commit and a dirty flag): `npm run live:lookup`, `live:profile`, `live:early-test`, `live:comparison`, `compare:summary`, `live:feedback`, `live:distinct`, `live:unique`, `live:ac5`, `live:repeat`.
 
 ## Decisions, and how I directed the work
 
@@ -114,7 +116,23 @@ I worked from a written plan rather than asking for the whole app at once:
 - [CLAUDE.md](CLAUDE.md): short guidance for the development agent: how to run and test, what not to change, never touch keys, and to stop and ask when blocked or when a decision is mine.
 - Four bounded issues for the core path, each with acceptance criteria and a stop condition: [#1 add and tag tastes](https://github.com/vanderbilt-ai-studies/palate/issues/1), [#2 recognize or describe](https://github.com/vanderbilt-ai-studies/palate/issues/2), [#3 taste profile](https://github.com/vanderbilt-ai-studies/palate/issues/3), [#4 recommendations and slider](https://github.com/vanderbilt-ai-studies/palate/issues/4). For each, the agent built it, ran real tests, and showed me the evidence; I reviewed before anything was committed.
 
-Decisions I made: Node + Express with plain HTML/JS; tastes in the browser only (no accounts); local only for now; **Gemini free tier instead of paying for Claude**; the editorial visual redesign; checking recommendations against real catalogs; and judging and rating the outputs myself. Problems I found while using the site became fixes with evidence, not silent patches.
+Later issues, opened before the work: [#5 evidence trail](https://github.com/vanderbilt-ai-studies/palate/issues/5), [#6 AC5 fix](https://github.com/vanderbilt-ai-studies/palate/issues/6), [#7 repeated checks](https://github.com/vanderbilt-ai-studies/palate/issues/7), [#8 docs](https://github.com/vanderbilt-ai-studies/palate/issues/8). Still open, not started: [#9 hosting](https://github.com/vanderbilt-ai-studies/palate/issues/9), [#10 👍/👎 feedback](https://github.com/vanderbilt-ai-studies/palate/issues/10), [#11 collaborative filtering comparison](https://github.com/vanderbilt-ai-studies/palate/issues/11).
+
+Decisions I made, with the commit where each landed (the full log is in [SPEC.md §10](SPEC.md)):
+
+| Decision | Commit |
+| --- | --- |
+| Node + Express, plain HTML/JS; tastes in the browser only; local only | `5eac5bb` |
+| **Gemini free tier instead of paying for Claude** | `e54b745` |
+| Editorial visual redesign | `055f0be` |
+| Check recommendations against real catalogs; three slider stops; AI-written descriptions | `01b4a8e` |
+| Require three different creators per set | `58d68db` |
+| Unique picks across slider moves; Clear all / Download / Upload | `1735ebf` |
+| Record commit + dirty flag in every result; results index | `e15c883` |
+| AC5 fix (weak connection summary) | `89c8a6e` |
+| Repeated pass-rate checks; edited-tests note | `326ad7a` |
+
+I also judged and rated the outputs myself. Problems I found while using the site became fixes with evidence, not silent patches.
 
 ## Questions I started with, and where I landed
 
@@ -125,6 +143,20 @@ Decisions I made: Node + Express with plain HTML/JS; tastes in the browser only 
 
 ## Credits, sources and AI use
 
-- **Built with AI:** Claude (Claude Code) was my development agent for the specification, issues, code, tests and this README, under my direction and review. **Inside the app,** Google Gemini writes the profiles, recommendations and descriptions.
+- **Built with AI:** Claude (Claude Code) was my development agent for the specification, issues, code, tests and this README, under my direction and review. I decided the stack, storage, hosting, model provider and design, and nothing was committed until I had looked at it. The agent also wrote the first drafts of the write-up; the claims about what I did and learned are mine to confirm. **Inside the app,** Google Gemini writes the profiles, recommendations and descriptions, and I only judged its output against my own taste and the written criteria. Where the agent changed tests I did not request (four assertions), they are listed in [`results/edited-tests.md`](results/edited-tests.md).
 - **Data:** movie and TV data from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Music data from the iTunes Search API. Book data from [Open Library](https://openlibrary.org). Fonts: Cormorant Garamond and DM Sans via Google Fonts.
 - **People's information:** tests and results use my own list or fictional ones. No friends' lists are stored in this repo.
+
+## Data notice: what is sent where
+
+When you use Palate, your server (not your browser) sends these to outside services. Your list itself is stored only in your own browser.
+
+| Service | What it receives | What I do not know |
+| --- | --- | --- |
+| Google Gemini (free tier) | The names, categories and descriptions in your list, the profile built from them, and the slider position | How long Google keeps free-tier prompts. Google says free-tier prompts may be used to improve its products, so use only your own or fictional lists. |
+| TMDB (movies, TV) | The title you typed | Its retention of searches |
+| iTunes Search API (music) | The name you typed | Its retention of searches |
+| Open Library (books) | The title (and an author when checking a recommendation) | Its retention of searches |
+| Google Fonts | Your browser asks it for the fonts when the page loads, so it sees your IP address | Whether it logs this |
+
+API keys stay on the server in a git-ignored `.env`; they are never in the repo, the page or API responses. The "Download my list" file is plain text and holds your descriptions, so treat it like the list itself.

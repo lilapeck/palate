@@ -32,7 +32,7 @@ I used Claude (in Claude Code) as my development agent, and worked in the course
 
 ## Tests and what they showed
 
-The detailed results are in the [README](README.md#what-the-tests-showed) and in [`results/`](results/). 81 automated tests pass using fake Gemini and lookup responses (free, offline, repeatable); live checks call the real services.
+The detailed results are in the [README](README.md#what-the-tests-showed) and in [`results/`](results/). 83 automated tests pass using fake Gemini and lookup responses (free, offline, repeatable); live checks call the real services.
 
 | Criterion | Evidence | Result |
 | --- | --- | --- |
@@ -40,14 +40,16 @@ The detailed results are in the [README](README.md#what-the-tests-showed) and in
 | AC2 recognize, choose among matches | mocked tests; live lookups; browser | met |
 | AC3 unrecognized item handled | made-up item and food/place/other; browser | met (later improved: Palate now writes the description) |
 | AC4 profile cites real items | schema tests; live runs | met; I have not recorded my own judgment of how much the profile sounds like me |
-| AC5 list with nothing in common | live run saved in `results/` | **partial**: flagged the connection as weak, but the summary still reached for a loose theme |
+| AC5 list with nothing in common | 5 runs before and after a fix, saved in `results/ac5-*.json` | **met after a fix** on a small sample: before, the connection was always flagged weak but about 3 of 5 summaries still stated one theme; after, 5 of 5 open with the split |
 | AC6 three picks, right category, no repeats, a reason each | mocked and live | met, after fixes below |
 | AC7 unexpected differs from familiar | 0 shared titles on 3 lists; blind guess 3 of 3 | met on a small sample (one judge) |
 | AC8 Palate vs plain model | blind ratings on 3 lists | **near tie**: Palate slightly better on surprise and explanation, slightly worse on fit; gaps are at most 0.33 points |
 | AC9 failures handled plainly | mocked tests; live run with no key | met |
 | AC10 key stays out of repo and browser | key scans; header-only requests | met |
 
-I kept the unflattering results: Palate was not clearly better than plain Gemini, and the planned comparison with the claude.ai chat was not completed (no answers were pasted), so it is excluded.
+I kept the unflattering results: Palate was not clearly better than plain Gemini, and the planned comparison with the claude.ai chat was not completed (no answers were pasted), so it is excluded. A second comparison round with the current version was generated but **not rated**, so round one stays my AC8 evidence.
+
+I also repeated the checkable rules four times on the live services: 31 of 32 sets came back (one "Gemini is busy"), and all 31 passed every rule (three picks, three creators, no repeats across slider moves, catalog-verified, explained), with 16 of 16 descriptions written ([`results/repeat-*.json`](results/)). Those are rule checks, not a judgment of quality. Four test assertions were edited on purpose after behavior changed; each is listed with its reason in [`results/edited-tests.md`](results/edited-tests.md).
 
 ## Revisions the evidence caused
 
@@ -64,13 +66,17 @@ Smaller catches along the way: a title-matching bug that made every title look i
 
 - Recommendations can still be wrong or thin: places and food are not verified, a real translated book can be wrongly rejected, and rarely a set has two picks or asks me to try again.
 - The evidence is small: one judge, three lists per test, one made-up list, no friends' lists. The blind A/B sets came out "B" every time, which is probably luck.
-- The early test and the Palate-vs-plain comparison ran *before* the fixes above and have not been rerun.
+- The early test and the rated Palate-vs-plain comparison ran *before* the fixes above; the rerun is generated but not rated.
 - A comparison with a single-category (collaborative filtering) recommender, which I planned, was not done.
 - Not online, and tested in one browser only.
 
 ## Collaborative filtering (from my consult)
 
 My consultant pointed me to a [collaborative filtering tutorial](https://www.geeksforgeeks.org/machine-learning/build-a-recommendation-engine-with-collaborative-filtering/): an item-item method over a large book-ratings dataset (about 1.1 million ratings from roughly 280,000 users). I read it and decided not to build it into Palate, for reasons of fit rather than effort. It needs many people's ratings, while Palate starts from one person's list with no accounts or ratings database. It works within one catalog (books), while Palate crosses music, film, places and food. And it surfaces what similar users liked, which is the "more of the same" I wanted to get past, with no explanation of why something fits me. I did not build or test it, so I make no claim about how it would perform. It could become useful if Palate gathers 👍/👎 from many users, and it is the single-category recommender I planned to compare against, which remains undone ([README](README.md#collaborative-filtering-suggested-at-my-consult)).
+
+## Verdict
+
+Palate does what I set out to build: a mixed list becomes one profile, and recommendations come with a reason and a slider that really moves from familiar to unexpected. It is **not clearly better than asking plain Gemini** on my small comparison (a near tie; Palate slightly more surprising and better explained, slightly worse on fit), so the honest claim is "a more structured, checkable way to get similar quality, with explanations", not "better recommendations". The strongest results are about reliability: wrong picks are now caught against real catalogs, picks do not repeat, and a list with nothing in common is called out. The weakest are about evidence: one judge, small samples, local only. I would not claim more than that.
 
 ## What I learned
 
