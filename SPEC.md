@@ -125,3 +125,4 @@ Each change after the first build, with the evidence that caused it. Commits are
 | 2026-12-03 | Repeat the checkable criteria 4 times and report pass rates; note on edited tests | Issue #7; `results/repeat-2026-12-03T16-02-40-987Z.json`, `results/edited-tests.md` | 326ad7a |
 | 2026-12-03 | README and write-up: decisions linked to commits, data notice, AI-use note, Verdict, AC5 and repeat results, round two noted as unrated; issues #9–#11 opened for unresolved work | Issue #8 | *this change* |
 | 2026-12-03 | Rated one round-two AC8 sheet (movies, sample list): Palate 5/3/4 vs plain Gemini 4/3/4 (fit/surprise/explanation); near tie conclusion unchanged | `results/comparison-v2/` | *this change* |
+| 2026-12-03 | Docs corrected after review with Lila: friends tried the site informally (about four), hosting still undecided, wording on the key scan and the collaborative filtering decision | `results/friend-feedback-2026-12.md` | *this change* |

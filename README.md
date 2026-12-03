@@ -36,7 +36,7 @@ What I set out to show, from the proposal:
 - **Success looks like:** given a mixed list, the profile describes something real rather than vague praise. I like most of the "familiar" recommendations, and at least some of the "unexpected" ones are things I wouldn't have found but am glad to see, with explanations I find convincing. Typed items are recognized correctly, and unknown ones are handled gracefully.
 - **Comparison:** the same request to a plain model ("recommend me a book, I like X, Y, Z") without Palate's taste profile and structure.
 - **A case that could expose weakness:** a list with little in common (horror movies, jazz, Tokyo, streetwear), an obscure item it can't look up, and whether the "unexpected" end really differs from the familiar one.
-- **Who judges:** me. (I planned a few friends too; that didn't happen.)
+- **Who judges:** me, for all the ratings. About four friends also tried the site informally and gave feedback, but did not rate anything blind ([notes](results/friend-feedback-2026-12.md)).
 
 ## What the tests showed
 
@@ -71,9 +71,9 @@ Palate won one list and two tied. The gaps are at most 0.33 points, which on thr
 
 - **Recommendations can still be wrong or thin.** The catalog check only covers movies, TV, books and artists. Places and food are not verified. It can wrongly reject a real book filed under another title (Sebald's *The Rings of Saturn* is listed under its German name), which makes Palate choose a replacement. Rarely it returns only two picks, or says it couldn't confirm the picks and asks you to try again.
 - **The profile can be generic.** On my own list every quality cited real items from my list, but the wording leaned on stock phrasing ("modern melancholy"). Whether it feels like *me* is my call, and I haven't recorded that judgment yet.
-- **The evidence is small:** one judge (me), three lists per test, no friends' lists, one made-up list. The A/B runs came out "B" every time, which is probably luck but I can't rule out something odd in the shuffle.
+- **The evidence is small:** one judge (me) for the ratings, three lists per test, one made-up list. About four friends tried it and said it was fun and accurate (many recommendations were things they had already consumed and liked), but that is informal and self-reported, and it also hints that Palate can suggest things someone has already seen ([notes](results/friend-feedback-2026-12.md)). The A/B runs came out "B" every time, which is probably luck but I can't rule out something odd in the shuffle.
 - **Older results predate the fixes.** The early test and the Palate-vs-plain comparison (round one, the rated one) were run before catalog checking, the three-stop slider and the different-creators rule. A second round with the current version was generated for three lists, and I rated **one of them** (movies, my sample list; `results/comparison-v2/`): Palate fit 5, surprise 3, explanation 4 versus plain Gemini 4, 3, 4. That is one list and one judge, and Palate was Set B again (an odd streak I can't explain), so it does not change the conclusion: round one remains my AC8 evidence and the result is still a near tie. The other two round-two lists were not rated. Which commit each older result came from is only reconstructed from timestamps ([`results/INDEX.md`](results/INDEX.md)).
-- **Not online.** Putting it on the web would need a host, a per-visitor limit, and someone's API quota. I decided to keep it local and demo from my laptop.
+- **Not online.** Putting it on the web would need a host, a per-visitor limit, and someone's API quota. For now it runs locally; I have not decided on hosting yet ([issue #9](https://github.com/vanderbilt-ai-studies/palate/issues/9)).
 - **Privacy and cost:** the whole list is sent to Google Gemini and the lookup services each time. Google may use free-tier prompts to improve its products, so I only use my own or fictional lists. The free tier is rate limited and sometimes returns "high demand," so the app retries a couple of times and then shows a plain message.
 - **Tested in one browser** (the built-in preview), not Safari or Firefox.
 
@@ -136,16 +136,16 @@ I also judged and rated the outputs myself. Problems I found while using the sit
 
 ## Questions I started with, and where I landed
 
-1. **Letting other people use it:** I kept it local, with my key on my own machine only, and used the free Gemini tier so a mistake costs nothing. Hosting would also need a per-visitor limit.
+1. **Letting other people use it:** for now it is local, with my key on my own machine only, and I used the free Gemini tier so a mistake costs nothing. Friends tried it informally. Putting it online would need a per-visitor limit, and I have not decided on it yet (issue #9).
 2. **Memory:** the browser is enough for now (tastes survive a reload). No accounts. Feedback-driven memory wasn't built.
 3. **Scope:** I built the slider (now three stops) and not the taste map.
 4. **Evaluating "taste":** blind A/B sets, my 1 to 5 ratings on fit, surprise and explanation with a note each, hard cases on purpose, and keeping failures in `results/`.
 
 ## Credits, sources and AI use
 
-- **Built with AI:** Claude (Claude Code) was my development agent for the specification, issues, code, tests and this README, under my direction and review. I decided the stack, storage, hosting, model provider and design, and nothing was committed until I had looked at it. The agent also wrote the first drafts of the write-up; the claims about what I did and learned are mine to confirm. **Inside the app,** Google Gemini writes the profiles, recommendations and descriptions, and I only judged its output against my own taste and the written criteria. Where the agent changed tests I did not request (four assertions), they are listed in [`results/edited-tests.md`](results/edited-tests.md).
+- **Built with AI:** Claude (Claude Code) was my development agent for the specification, issues, code, tests and this README, under my direction and review. I decided the stack, storage, model provider and design (hosting is still open), and nothing was committed until I had looked at it. The agent also wrote the first drafts of the write-up; the claims about what I did and learned are mine to confirm. **Inside the app,** Google Gemini writes the profiles, recommendations and descriptions, and I only judged its output against my own taste and the written criteria. Where the agent changed tests I did not request (four assertions), they are listed in [`results/edited-tests.md`](results/edited-tests.md).
 - **Data:** movie and TV data from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Music data from the iTunes Search API. Book data from [Open Library](https://openlibrary.org). Fonts: Cormorant Garamond and DM Sans via Google Fonts.
-- **People's information:** tests and results use my own list or fictional ones. No friends' lists are stored in this repo.
+- **People's information:** tests and results use my own list or fictional ones. About four friends tried the site; their lists are not stored in this repo (the server keeps nothing). Anything a person types is sent to Gemini and the lookup services as described in the data notice below.
 
 ## Data notice: what is sent where
 
