@@ -1,6 +1,6 @@
 # Palate
 
-*AI 1010 final project: Lila Peck*
+*Lila Peck*
 
 **Status (Dec 3, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Since then I also fixed the hard-case summary (below) and repeated the checkable criteria several times. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
 
