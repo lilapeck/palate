@@ -20,5 +20,6 @@ How to read the columns:
 | `unique-across-slider-…23-28-33.json` | 2026-12-01 23:28 | c9cc90c | 1735ebf | 33 picks across slider moves, 0 repeated titles |
 | `ac5-before-2026-12-02T21-34-32-971Z.json` | 2026-12-02 21:34 | e15c883 | (recorded in file; tree was dirty only with the new `scripts/live-ac5.js`) | AC5 before the fix, 5 runs per list |
 | `ac5-after-2026-12-02T21-36-18-260Z.json` | 2026-12-02 21:36 | e15c883 | (recorded in file; dirty with the fix itself, committed next) | AC5 after the fix, 5 runs per list |
+| `repeat-2026-12-03T16-02-40-987Z.json` | 2026-12-03 16:02 | 89c8a6e | (recorded in file; dirty with the new `scripts/live-repeat.js`) | Four repeated trials of the checkable criteria (Issue #7) |
 
 Not indexed by commit: `user-testing-2026-12-01.md` (a written findings log) and `*-key.json` files (answer keys for blind rating; do not open before rating).

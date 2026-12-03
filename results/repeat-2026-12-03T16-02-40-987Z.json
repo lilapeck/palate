@@ -1,0 +1,654 @@
+{
+  "ranAt": "2026-12-03T16:02:40.987Z",
+  "provenance": {
+    "commit": "89c8a6e",
+    "dirty": true
+  },
+  "model": "default",
+  "trials": [
+    {
+      "n": 1,
+      "sets": [
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Lost in Translation / Sofia Coppola",
+            "Past Lives / Celine Song",
+            "Her / Spike Jonze"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 50,
+          "error": "Gemini is very busy right now. Please try again in a minute."
+        },
+        {
+          "category": "movie",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Chungking Express / Wong Kar-wai",
+            "Drive My Car / Ryusuke Hamaguchi",
+            "The Taste of Things / Tran Anh Hung"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "First Cow / Kelly Reichardt",
+            "Before Sunset / Richard Linklater",
+            "The Worst Person in the World / Joachim Trier"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Phoebe Bridgers / Phoebe Bridgers",
+            "Japanese Breakfast / Michelle Zauner",
+            "Arlo Parks / Arlo Parks"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Soccer Mommy / Sophie Allison",
+            "Men I Trust / Men I Trust",
+            "Beabadoobee / Beatrice Laus"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Nujabes / Seba Jun",
+            "Low / Low",
+            "Sven Wunder / Sven Wunder"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Big Thief / Big Thief",
+            "Faye Webster / Faye Webster",
+            "Fleet Foxes / Fleet Foxes"
+          ]
+        }
+      ],
+      "descriptions": [
+        {
+          "name": "united states of america",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "sushi",
+          "category": "food",
+          "described": true
+        },
+        {
+          "name": "Copenhagen",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "jazz",
+          "category": "other",
+          "described": true
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "sets": [
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Lost in Translation / Sofia Coppola",
+            "Past Lives / Celine Song",
+            "Her / Spike Jonze"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Chungking Express / Wong Kar-wai",
+            "Before Sunrise / Richard Linklater",
+            "The Worst Person in the World / Joachim Trier"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "3-Iron / Kim Ki-duk",
+            "Drive My Car / Ryusuke Hamaguchi",
+            "An Autumn Afternoon / Yasujiro Ozu"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Columbus / Kogonada",
+            "First Cow / Kelly Reichardt",
+            "Inside Llewyn Davis / Joel Coen"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Phoebe Bridgers / Phoebe Bridgers",
+            "Arlo Parks / Arlo Parks",
+            "The Japanese House / Amber Bain"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Beach House / Beach House",
+            "Men I Trust / Men I Trust",
+            "Japanese Breakfast / Japanese Breakfast"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Nils Frahm / Nils Frahm",
+            "Susumu Yokota / Susumu Yokota",
+            "Harold Budd / Harold Budd"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Snail Mail / Lindsey Jordan",
+            "beabadoobee / Bea Kristi",
+            "Faye Webster / Faye Webster"
+          ]
+        }
+      ],
+      "descriptions": [
+        {
+          "name": "united states of america",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "sushi",
+          "category": "food",
+          "described": true
+        },
+        {
+          "name": "Copenhagen",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "jazz",
+          "category": "other",
+          "described": true
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "sets": [
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Lost in Translation / Sofia Coppola",
+            "Past Lives / Celine Song",
+            "Her / Spike Jonze"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Chungking Express / Wong Kar-wai",
+            "Before Sunrise / Richard Linklater",
+            "The Worst Person in the World / Joachim Trier"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Drive My Car / Ryusuke Hamaguchi",
+            "An Autumn Afternoon / Yasujiro Ozu",
+            "Blue Valentine / Derek Cianfrance"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Paterson / Jim Jarmusch",
+            "Frances Ha / Noah Baumbach",
+            "Aftersun / Charlotte Wells"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Phoebe Bridgers / Phoebe Bridgers",
+            "Arlo Parks / Arlo Parks",
+            "Men I Trust / Men I Trust"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Beach House / Beach House",
+            "Japanese Breakfast / Japanese Breakfast",
+            "The xx / The xx"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Nils Frahm / Nils Frahm",
+            "Cigarettes After Sex / Cigarettes After Sex",
+            "Lontalius / Lontalius"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Mitski / Mitski",
+            "Faye Webster / Faye Webster",
+            "Bon Iver / Bon Iver"
+          ]
+        }
+      ],
+      "descriptions": [
+        {
+          "name": "united states of america",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "sushi",
+          "category": "food",
+          "described": true
+        },
+        {
+          "name": "Copenhagen",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "jazz",
+          "category": "other",
+          "described": true
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "sets": [
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Lost in Translation / Sofia Coppola",
+            "Ex Machina / Alex Garland",
+            "Before Sunset / Richard Linklater"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Drive My Car / Ryusuke Hamaguchi",
+            "Her / Spike Jonze",
+            "First Cow / Kelly Reichardt"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Chungking Express / Wong Kar-wai",
+            "Anatomy of a Fall / Justine Triet",
+            "The Taste of Things / Trần Anh Hùng"
+          ]
+        },
+        {
+          "category": "movie",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Past Lives / Celine Song",
+            "Aftersun / Charlotte Wells",
+            "Collateral / Michael Mann"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Phoebe Bridgers / Phoebe Bridgers",
+            "The xx / The xx",
+            "Arlo Parks / Arlo Parks"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 50,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "King Krule / Archy Marshall",
+            "Japanese Breakfast / Michelle Zauner",
+            "Feist / Leslie Feist"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 100,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Nils Frahm / Nils Frahm",
+            "Susumu Yokota / Susumu Yokota",
+            "Grouper / Liz Harris"
+          ]
+        },
+        {
+          "category": "artist",
+          "slider": 0,
+          "count": 3,
+          "threePicks": true,
+          "distinctCreators": true,
+          "notInList": true,
+          "newTitles": true,
+          "allVerified": true,
+          "explained": true,
+          "picks": [
+            "Mitski / Mitski",
+            "Bon Iver / Justin Vernon",
+            "Big Thief / Adrianne Lenker"
+          ]
+        }
+      ],
+      "descriptions": [
+        {
+          "name": "united states of america",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "sushi",
+          "category": "food",
+          "described": true
+        },
+        {
+          "name": "Copenhagen",
+          "category": "place",
+          "described": true
+        },
+        {
+          "name": "jazz",
+          "category": "other",
+          "described": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sets": {
+      "attempted": 32,
+      "returned": 31,
+      "errored": 1
+    },
+    "threePicks": {
+      "pass": 31,
+      "of": 31
+    },
+    "distinctCreators": {
+      "pass": 31,
+      "of": 31
+    },
+    "notInList": {
+      "pass": 31,
+      "of": 31
+    },
+    "newTitlesAcrossSliderMoves": {
+      "pass": 31,
+      "of": 31
+    },
+    "allPicksCatalogVerified": {
+      "pass": 31,
+      "of": 31
+    },
+    "everyPickExplainedAndCited": {
+      "pass": 31,
+      "of": 31
+    },
+    "descriptionsWritten": {
+      "pass": 16,
+      "of": 16
+    }
+  }
+}

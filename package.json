@@ -14,6 +14,7 @@
     "live:feedback": "node scripts/live-feedback-checks.js",
     "live:distinct": "node scripts/live-distinct.js",
     "live:ac5": "node scripts/live-ac5.js",
+    "live:repeat": "node scripts/live-repeat.js",
     "live:unique": "node scripts/live-unique.js"
   },
   "engines": {
