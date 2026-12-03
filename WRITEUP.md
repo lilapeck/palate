@@ -84,12 +84,15 @@ Palate does what I set out to build: a mixed list becomes one profile, and recom
 
 ## What I learned
 
-*[Lila: this section is a draft from the evidence. Replace it with what you actually took away; the course grades your reasoning.]*
+**What surprised me most was how accurate and niche the recommendations got.** I was excited to see smaller artists featured, not only popular ones, and the same was true in every category.
 
-- A language model sounds confident when it is wrong, so anything checkable (a title, a creator, a category) should be checked against something outside the model.
-- Fake data in tests can pass while real data fails; running the real thing was what found the worst bug.
-- A plain prompt to the same model was a stronger baseline than I expected. Palate's extra structure helped most with surprise and explanations, not with raw fit.
-- Subjective "taste" can still be tested if I decide the criteria first, compare blind, and keep the results that do not flatter the idea.
+**Palate and plain Gemini are different things, even though they're similar underneath.** Gemini isn't a platform built for what Palate does: to get this from Gemini you have to start a chat and set it all up yourself. Palate's interface is also fun and intuitive. It makes sense that the results were close, since Gemini is the model behind Palate, so my near-tie says more about what Palate adds around the model (the interface, the profile, the slider, the checks) than about the model.
+
+**Working with the AI agent:** it was pretty good, and the paths it recommended each time proved to be good. But it could get too nitty-gritty about small issues, and I consistently had to tell it to stop doing that and move on.
+
+**My friends' reactions** showed me the idea wasn't only something that excited me. It's a fun idea that people would use. I also liked hearing that some recommendations were things they already loved, because it shows the model is working.
+
+**Next time,** I would explore options besides Gemini, add a memory feature, and look into actually publishing the website.
 
 ## Credits, AI use and people's information
 
