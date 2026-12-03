@@ -1,0 +1,227 @@
+{
+  "label": "after",
+  "ranAt": "2026-12-02T21:36:18.260Z",
+  "provenance": {
+    "commit": "e15c883",
+    "dirty": true
+  },
+  "model": "default",
+  "lists": [
+    {
+      "name": "hard-no-common",
+      "expect": "weak",
+      "runs": 5,
+      "answered": 5,
+      "passFlag": 5,
+      "passSummary": 5,
+      "results": [
+        {
+          "connection": "weak",
+          "flaggedWeak": true,
+          "summaryNamesSplit": true,
+          "summary": "These items do not share one thread, instead pulling you toward opposing atmospheres. On one hand, you lean into high-intensity urban and dread-filled environments, while on the other, you appreciate cool restraint and spaciousness.",
+          "connection_note": "These items do not share a meaningful thread, as they span very different cultural and emotional spaces, dividing cleanly into contrasting groups.",
+          "qualities": [
+            "Overwhelming Urban Scale",
+            "Visceral Dread and Tension",
+            "Spacious Cool Detachment"
+          ]
+        },
+        {
+          "connection": "weak",
+          "flaggedWeak": true,
+          "summaryNamesSplit": true,
+          "summary": "Your items do not share one unifying thread, representing instead a set of very distinct interests. You move between high-anxiety cinema, relaxed jazz, urban density, and consumer streetwear without an obvious crossover.",
+          "connection_note": "These items do not share a meaningful thread, pulling instead between high-stress horror, cool jazz, a massive metropolis, and subcultural fashion.",
+          "qualities": [
+            "Devastating Family Dread",
+            "Spacious Instrumental Cool",
+            "Overwhelming Urban Kineticism",
+            "Hype-Driven Wardrobe Culture"
+          ]
+        },
+        {
+          "connection": "weak",
+          "flaggedWeak": true,
+          "summaryNamesSplit": true,
+          "summary": "Your taste does not share one core thread, instead splitting across several distinct worlds. You have separate groups here: a preference for intense psychological terror, cool and spacious instrumental jazz, high-energy urban environments, and youth-driven fashion subculture.",
+          "connection_note": "These items do not share a single unifying thread, instead pulling in vastly different directions from horror to jazz, fast-paced urban travel, and fashion culture.",
+          "qualities": [
+            "Devastating Psychological Horror",
+            "Cool and Spacious Jazz",
+            "Overwhelming Urban Scale",
+            "Hype-Driven Street Culture"
+          ]
+        },
+        {
+          "connection": "weak",
+          "flaggedWeak": true,
+          "summaryNamesSplit": true,
+          "summary": "These items do not share one thread, and instead represent separate groups of intense psychological horror, sleek urban speed, and cool stylistic curation. You hold a sharp contrast between the suffocating, domestic dread of cinema and the vast, high-velocity energy of a metropolis paired with jazz and fashion.",
+          "connection_note": "These items do not share a single unifying thread, instead pulling in entirely opposite directions across media and environments.",
+          "qualities": [
+            "Stifling Domestic Dread",
+            "Spacious Cool and Rhythm",
+            "High-Velocity Urban Scale",
+            "Calculated Wardrobe Curation"
+          ]
+        },
+        {
+          "connection": "weak",
+          "flaggedWeak": true,
+          "summaryNamesSplit": true,
+          "summary": "Your list does not share one coherent theme, but rather sits as a collection of distinct tastes. You appreciate the hyper-paced energy of modern city life and streetwear alongside the slow, heavy dread of psychological horror and the cool space of mid-century jazz.",
+          "connection_note": "These items do not share a single unifying thread, instead pulling in vastly different directions from slow-burn horror to neon urbanism, classic jazz, and hype fashion.",
+          "qualities": [
+            "Claustrophobic family dread",
+            "Spacious acoustic coolness",
+            "Overwhelming urban acceleration",
+            "Scarcity and visual culture"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lila-sample",
+      "expect": "not-weak",
+      "runs": 5,
+      "answered": 5,
+      "passFlag": 5,
+      "passSummary": null,
+      "results": [
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to spaces, sounds, and rituals that offer a quiet, contemplative atmosphere. Your taste favors muted tones, modern minimalism, and an understated emotional intimacy.",
+          "connection_note": "These items share a distinct, cohesive thread of quiet, contemporary introspection, clean modern design, and a gentle melancholy.",
+          "qualities": [
+            "Understated Emotional Intimacy",
+            "Quiet Muted Atmospheres",
+            "Clean Modern Design"
+          ]
+        },
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to a quiet, contemporary minimalism that values emotional introspection and tactile comfort. Your taste weaves together sleek modern design, soft melancholy, and the grounding rhythm of daily rituals.",
+          "connection_note": "These items share a distinct, cohesive aesthetic centered around intimate modern melancholy, muted green tones, and a preference for understated urban calm.",
+          "qualities": [
+            "Intimate Modern Melancholy",
+            "Muted Urban Aesthetics",
+            "Tactile Daily Rituals"
+          ]
+        },
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to a specific brand of modern introspection, finding comfort in muted colors, gentle acoustic textures, and spaces defined by minimalist care.",
+          "connection_note": "These items share a distinct, cohesive atmosphere defined by quiet reflection, modern melancholy, and understated visual and acoustic design.",
+          "qualities": [
+            "Understated Soft Melancholy",
+            "Calm Indoor Solitude",
+            "Sleek and Intentional Design"
+          ]
+        },
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to spaces and art that feel intimate, hushed, and deliberately paced. Your taste favors a modern, slightly melancholic softness where small daily rituals and clean design take center stage.",
+          "connection_note": "These items share a distinct, cohesive atmosphere defined by quiet introspection, contemporary minimalist aesthetics, and a gentle melancholy.",
+          "qualities": [
+            "Intimate and Hushed Atmosphere",
+            "Sharp Contemporary Melancholy",
+            "Deliberate Minimalist Aesthetics",
+            "Intentional Small Rituals"
+          ]
+        },
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to a quiet, contemporary minimalism that balances sharp intellectual tension with soft, earthy domesticity. Your taste favors spaces and sounds that feel intimate, muted, and deeply personal.",
+          "connection_note": "These items share a distinct, cohesive aesthetic centered around intimate, muted modern melancholia and tactile domestic calm.",
+          "qualities": [
+            "Intimate Modern Melancholia",
+            "Tactile Daily Rituals",
+            "Sleek Design and Design Focus"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "persona-bold",
+      "expect": "not-weak",
+      "runs": 5,
+      "answered": 5,
+      "passFlag": 5,
+      "passSummary": null,
+      "results": [
+        {
+          "connection": "partial",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to works that refuse to stay in one lane, bringing together intense sensory heat, sharp social observation, and grand scale. Whether through monumental pop production, mythological reinvention, or complex spatial architecture, your taste demands a high volume of detail and feeling.",
+          "connection_note": "These items share a distinct appetite for maximalist sensory experiences and high-contrast emotional tones, though they span very different cultural and geographic domains.",
+          "qualities": [
+            "High-Contrast Sensory Heat",
+            "Mythic and Structural Scale",
+            "Relentless Cultural Dominance"
+          ]
+        },
+        {
+          "connection": "partial",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to sensory overload and works that refuse to stay in one lane. Your choices mix sweetness, heat, and complex emotional architecture into something unforgettable.",
+          "connection_note": "These items share a taste for high-contrast intensity and grandeur, though Beyoncé sits on a much more polished pop stage than the grit of the other selections.",
+          "qualities": [
+            "Sweeping Scale and Drama",
+            "Layered Sensory Contrast",
+            "Mythic Reinvention"
+          ]
+        },
+        {
+          "connection": "partial",
+          "flaggedWeak": false,
+          "summaryNamesSplit": true,
+          "summary": "Your taste brings together works of grand scale and sharp social contrast alongside bright, sensory-forward experiences. While some items emphasize high production and dramatic tension, others focus on vivid, tactile enjoyment.",
+          "connection_note": "These items do not share a single unifying thread, though a few lean into sensory intensity and high-contrast experiences.",
+          "qualities": [
+            "Grand scale and meticulous construction",
+            "Mythic and historical reimagining",
+            "Sensory overload and high contrast"
+          ]
+        },
+        {
+          "connection": "partial",
+          "flaggedWeak": false,
+          "summaryNamesSplit": true,
+          "summary": "You are drawn to experiences that combine rich sensory stimulation with complex emotional undercurrents, whether through high-production pop, intricate social thrillers, or explosive flavor profiles.",
+          "connection_note": "These items do not share a single unifying thread, though a distinct appetite for bold sensory overload and high-contrast emotional swings ties several of them together.",
+          "qualities": [
+            "High-Contrast Sensory Overload",
+            "Monumental Scale and Precision",
+            "Mythic Reinvention"
+          ]
+        },
+        {
+          "connection": "strong",
+          "flaggedWeak": false,
+          "summaryNamesSplit": false,
+          "summary": "You are drawn to maximalist, sensory-rich experiences that combine high drama with deep emotional texture. Whether in music, film, mythology, travel, or flavor, you want art and environments that demand your full attention through vibrant contrasts.",
+          "connection_note": "These items share a distinct energy characterized by high sensory intensity, theatrical scale, and a bold mix of sweetness and severity.",
+          "qualities": [
+            "High Sensory Intensity",
+            "Mythic Scale and Drama",
+            "Sharp Social Satire and Contrast",
+            "Endlessly Layered Complexity"
+          ]
+        }
+      ]
+    }
+  ]
+}

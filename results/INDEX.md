@@ -18,5 +18,7 @@ How to read the columns:
 | `distinct-creators-…19-36-35.json` | 2026-12-01 19:36 | 01b4a8e | 58d68db | Nine sets, no repeated creator |
 | `comparison-v2/` (3 files, **not rated**) | 2026-12-01 19:57 | c9cc90c | 1735ebf | AC8 sheets with the then-current version; awaiting ratings |
 | `unique-across-slider-…23-28-33.json` | 2026-12-01 23:28 | c9cc90c | 1735ebf | 33 picks across slider moves, 0 repeated titles |
+| `ac5-before-2026-12-02T21-34-32-971Z.json` | 2026-12-02 21:34 | e15c883 | (recorded in file; tree was dirty only with the new `scripts/live-ac5.js`) | AC5 before the fix, 5 runs per list |
+| `ac5-after-2026-12-02T21-36-18-260Z.json` | 2026-12-02 21:36 | e15c883 | (recorded in file; dirty with the fix itself, committed next) | AC5 after the fix, 5 runs per list |
 
 Not indexed by commit: `user-testing-2026-12-01.md` (a written findings log) and `*-key.json` files (answer keys for blind rating; do not open before rating).

@@ -157,3 +157,13 @@ test('a catalog-matched item with a description sends both to the model', () => 
   const p = buildPrompt([{ name: 'Heat', category: 'movie', match: { title: 'Heat', creator: '', year: 1995 }, description: 'Patient crime drama.', aiWritten: true }, items[0], items[1]]);
   assert.match(p, /1\. \[movie\] Heat \(1995\) — description written by Palate: Patient crime drama\./);
 });
+
+test('weak-connection rule (issue #6): system prompt makes the summary open with the split, and the model decides connection first', async () => {
+  let sent;
+  const spy = async (url, opts) => { sent = JSON.parse(opts.body); return reply(goodProfile)(); };
+  await buildProfile(items, { fetchImpl: spy, env, sleep: noSleep });
+  const system = sent.systemInstruction.parts[0].text;
+  assert.match(system, /OPEN by saying plainly that these items do not share one thread/);
+  const schema = sent.generationConfig.responseSchema;
+  assert.deepEqual(schema.propertyOrdering.slice(0, 3), ['connection', 'connection_note', 'summary']);
+});

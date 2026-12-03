@@ -120,4 +120,5 @@ Each change after the first build, with the evidence that caused it. Commits are
 | 2026-12-01 | Require three different creators | Two of three picks by one artist; §4 | 58d68db |
 | 2026-12-01 | README status and write-up | Documentation | a1a4ce1, c9cc90c |
 | 2026-12-01 | Descriptions always populate; unique picks across slider; Clear all / Download / Upload | Lila's feedback; §5–7 | 1735ebf |
-| 2026-12-02 | Record commit and dirty flag in every live result; results index; this section | Issue #5 | *this change* |
+| 2026-12-02 | Record commit and dirty flag in every live result; results index; this section | Issue #5 | e15c883 |
+| 2026-12-02 | AC5 fix: with a weak connection the summary must open by saying there is no single thread; the model decides connection before writing the summary | Before: all 5 runs flagged the list weak, but by my reading 3 of 5 summaries still stated one theme. After: 5 of 5 open with the split. Strong/partial lists unchanged. `results/ac5-before-*.json`, `results/ac5-after-*.json`; Issue #6 | *this change* |
