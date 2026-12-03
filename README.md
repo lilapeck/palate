@@ -4,6 +4,10 @@
 
 **Status (Dec 3, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Since then I also fixed the hard-case summary (below) and repeated the checkable criteria several times. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
 
+## Demo
+
+<!-- Drag the demo video file here while editing this README on GitHub; it will paste a playable link. Delete this whole Demo section if you don't add one. -->
+
 ## The ambition
 
 Every app I use knows one slice of my taste. Spotify knows my music, Netflix knows my shows, and Goodreads knows my books. But my taste isn't split up like that. The same thing that makes me love a certain album is probably why I like a certain movie, city, or coffee shop. **Palate** is a website where anyone can drop in the things they love, from any category, and get recommendations based on their *whole* taste, with an explanation of why each one fits.
