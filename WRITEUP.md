@@ -68,7 +68,7 @@ Smaller catches along the way: a title-matching bug that made every title look i
 - The evidence is small: one judge for the ratings, three lists per test, one made-up list. About four friends tried the site informally, but they did not rate anything blind or on the scales, so their feedback is only an extra signal ([`results/friend-feedback-2026-12.md`](results/friend-feedback-2026-12.md)). The blind A/B sets came out "B" every time, which is probably luck.
 - The early test and the rated Palate-vs-plain comparison ran *before* the fixes above; the rerun was generated, and I rated only one of its three lists.
 - A comparison with a single-category (collaborative filtering) recommender, which I planned, was not done.
-- Not online, and tested in one browser only.
+- Not online. Systematic checks were in one browser (the built-in preview); I also used it in Chrome and Safari without recording results, and not in Firefox.
 
 ## Collaborative filtering (from my consult)
 
