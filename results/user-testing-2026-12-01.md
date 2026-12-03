@@ -1,7 +1,7 @@
 # User testing, 2026-12-01: findings and fixes
 
 Lila used the running site and reported these problems and requests (sections 1 to 4 first, then 5 to 7). Each is recorded with its cause, the change, and the evidence.
-Live outputs: `results/feedback-fixes-*.json` (run with `npm run live:feedback`). Automated tests: `npm test` (81 passing).
+Live outputs: `results/feedback-fixes-*.json` (run with `npm run live:feedback`). Automated tests: `npm test` (81 passing when this was written; 83 now).
 
 ## 1. A recommendation labeled "book" was an album
 
