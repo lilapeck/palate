@@ -1,10 +1,10 @@
 # Palate: final write-up
 
-*AI 1010 final project, Lila Peck. Repository: https://github.com/vanderbilt-ai-studies/palate*
+*AI 1010 final project, Lila Peck. Repository: https://github.com/lilapeck/palate*
 
 ## What I made
 
-**Palate** is a small web app that builds one taste profile out of things you love from *any* category (a song, a city, a bowl of something) and recommends what to try next, with a "why this fits you" for each pick and a three-stop slider from *familiar* to *unexpected*. It works end to end on my computer. It is **not online** for now: a public link would put every visitor's requests on my Gemini free-tier quota, so it runs locally and I have not decided on hosting yet ([issue #9](https://github.com/vanderbilt-ai-studies/palate/issues/9)).
+**Palate** is a small web app that builds one taste profile out of things you love from *any* category (a song, a city, a bowl of something) and recommends what to try next, with a "why this fits you" for each pick and a three-stop slider from *familiar* to *unexpected*. It works end to end on my computer. It is **not online** for now: a public link would put every visitor's requests on my Gemini free-tier quota, so it runs locally and I have not decided on hosting yet ([issue #9](https://github.com/lilapeck/palate/issues/9)).
 
 - **To try it:** the steps are in the [README](README.md#how-to-try-it) (`npm install`, add your own keys to `.env`, `npm start`, open http://localhost:3000). I can also demonstrate it live.
 - **Not built:** the 👍/👎 memory, the visual taste map, blend mode, imports, accounts and hosting. My tastes do persist in the browser.
@@ -17,7 +17,7 @@ Recommenders feed me more of the same, and each one sees only one slice of my ta
 
 I used Claude (in Claude Code) as my development agent, and worked in the course's three phases rather than asking for the whole app at once.
 
-- **Set up:** a specification with observable criteria tied to test cases (AC1 to AC10, T1 to T20), including my comparison and my three hard cases; a short [CLAUDE.md](CLAUDE.md) (how to run and test, what not to change, keep keys out of the repo, and stop and tell me when blocked); and four bounded issues for the core path, each with acceptance criteria and a stop condition: [#1](https://github.com/vanderbilt-ai-studies/palate/issues/1), [#2](https://github.com/vanderbilt-ai-studies/palate/issues/2), [#3](https://github.com/vanderbilt-ai-studies/palate/issues/3), [#4](https://github.com/vanderbilt-ai-studies/palate/issues/4).
+- **Set up:** a specification with observable criteria tied to test cases (AC1 to AC10, T1 to T20), including my comparison and my three hard cases; a short [CLAUDE.md](CLAUDE.md) (how to run and test, what not to change, keep keys out of the repo, and stop and tell me when blocked); and four bounded issues for the core path, each with acceptance criteria and a stop condition: [#1](https://github.com/lilapeck/palate/issues/1), [#2](https://github.com/lilapeck/palate/issues/2), [#3](https://github.com/lilapeck/palate/issues/3), [#4](https://github.com/lilapeck/palate/issues/4).
 - **Build:** one issue at a time. For each, the agent built it, ran real tests, showed me the output, and fixed what failed. Nothing was committed or pushed until I had looked at it.
 - **Test and improve:** I used the site myself and reported problems; each became a fix with evidence.
 
