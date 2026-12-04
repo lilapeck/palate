@@ -4,6 +4,20 @@
 
 **Status (Dec 3, 2026):** the core path works end to end: add tagged tastes, recognize them, build a taste profile, and get recommendations with a "why this fits you" and a three-stop familiar ↔ unexpected slider. It runs locally, not online. The first test results are mixed and honest: the unexpected end really is different from the familiar end, but Palate was **not clearly better than plain Gemini** on my small comparison. Since then I also fixed the hard-case summary (below) and repeated the checkable criteria several times. Details are in [What the tests showed](#what-the-tests-showed) and [Limits](#limits-and-what-is-unresolved).
 
+## Start here: key decisions and the records behind them
+
+1. **Not paying for the Claude API, so Gemini's free tier.** I rejected the planned model provider on cost; the spec and issues were updated to match. [SPEC §4](SPEC.md#4-decisions-made), commit `e54b745`.
+2. **Don't trust the model's own labels.** I reported a "book" that was an album; the first fix still let it through, and only a live check found why. Picks are now checked against real catalogs. [Findings §1](results/user-testing-2026-12-01.md), commit `01b4a8e`.
+3. **Make the slider three distinct stops and never repeat a pick.** My own use showed the same picks at every position, which led to three stops, different creators, and no repeats across moves. [Findings §2, §4, §6](results/user-testing-2026-12-01.md), commits `01b4a8e`, `58d68db`, `1735ebf`.
+4. **A list with nothing in common must not get an invented theme.** One documented fix cycle with before and after runs and a regression check. [Issue #6](https://github.com/vanderbilt-ai-studies/palate/issues/6), `results/ac5-before-*.json` and `results/ac5-after-*.json`, commit `89c8a6e`.
+5. **Standards and the evidence trail were committed before I rated round two.** [Issue #5](https://github.com/vanderbilt-ai-studies/palate/issues/5), [SPEC §9–10](SPEC.md#9-evaluation-questions-and-standards), commit `e15c883`; the verdict is in [WRITEUP.md](WRITEUP.md).
+
+## Demo
+
+[![Palate demo video](https://img.youtube.com/vi/yqeQM5hAj_k/hqdefault.jpg)](https://youtu.be/yqeQM5hAj_k)
+
+*A short screen recording of Palate (click to watch on YouTube). To run it yourself, see [How to try it](#how-to-try-it).*
+
 ## The ambition
 
 Every app I use knows one slice of my taste. Spotify knows my music, Netflix knows my shows, and Goodreads knows my books. But my taste isn't split up like that. The same thing that makes me love a certain album is probably why I like a certain movie, city, or coffee shop. **Palate** is a website where anyone can drop in the things they love, from any category, and get recommendations based on their *whole* taste, with an explanation of why each one fits.
